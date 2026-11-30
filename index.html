@@ -251,6 +251,26 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
   #place{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+/* Advent calendar card: parchment, like the conversation card */
+#advent{box-sizing:border-box;position:fixed;z-index:10;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));width:min(92vw,520px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;
+  background:var(--parchment);color:var(--ink);border:2px solid var(--gold-deep);border-radius:4px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#advent .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#advHead{font-family:var(--display);font-size:24px;font-weight:700;color:var(--prussian)}
+#advX{background:none;border:0;font-size:26px;line-height:1;color:#7a5a1e;padding:0 4px}
+#advIntro{font-size:13.5px;line-height:1.45;margin:6px 0 12px;color:#3d3a34}
+#advGrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#advGrid button{width:100%;aspect-ratio:1;font-family:var(--display);font-size:22px;font-weight:700;border:1px solid var(--gold-deep);border-radius:3px;background:var(--prussian);color:var(--gold);padding:0}
+#advGrid button:disabled{background:rgba(19,32,44,.07);color:rgba(19,32,44,.32);border-color:rgba(19,32,44,.16);cursor:default}
+#advGrid button.today{box-shadow:0 0 0 2px var(--gold)}
+@media (max-width:420px){#advGrid{grid-template-columns:repeat(4,1fr)}}
+#advNum{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a5a1e}
+#advT{font-family:var(--display);font-size:22px;margin:2px 0 0;color:var(--prussian)}
+#advP{font-size:12px;color:#6d6458;margin:2px 0 8px}
+#advS{font-family:var(--display);font-size:18px;line-height:1.45;margin:0 0 10px;text-wrap:pretty}
+#advR{font-size:11.5px;line-height:1.45;color:#6d6458;font-style:italic;border-top:1px solid rgba(185,138,42,.4);padding-top:8px;margin:0 0 12px}
+#advent .trow{display:flex;justify-content:space-between;gap:10px}
+#advent .trow button{background:var(--prussian);color:var(--parchment);border:0;border-radius:2px;padding:6px 14px;font-size:13px}
+#advent .trow button#advBack{background:none;color:var(--prussian);border:1px solid var(--prussian)}
 </style>
 
 <div id="app"></div>
@@ -295,7 +315,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
     <button id="listToggle" type="button" aria-expanded="true" aria-controls="blist"><i>▾</i> <span data-i18n="seven">The seven bridges</span></button>
     <ol id="blist"></ol>
     <p id="euler"></p>
-    <div class="row"><button id="menu" type="button" data-i18n="menu">Menu</button><button id="reset" type="button" data-i18n="reset">Start a new walk</button></div>
+    <div class="row"><button id="menu" type="button" data-i18n="menu">Menu</button><button id="reset" type="button" data-i18n="reset">Start a new walk</button><button id="advOpen" type="button" data-i18n="advBtn">Advent calendar</button></div>
     <div class="langs mini" role="group" aria-label="Language" id="langHud"></div>
     <div class="musicrow mini"><span data-i18n="music">Music</span><div class="langs mini" id="musicHud" role="group" aria-label="Music"></div></div>
     <p class="pctrl" id="ctrlHint"></p>
@@ -315,6 +335,9 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
   <div id="gearBtns" hidden><button type="button" id="landBtn" hidden data-i18n="gLand">Land</button><button type="button" id="gearHelpBtnT" aria-label="Help">?</button><div id="gasGauge" aria-hidden="true"><i id="gFillV"></i></div><div id="gSlider" role="slider" aria-label="Hook and gas" aria-valuemin="0" aria-valuemax="100"><div id="gKnob"></div></div></div>
   <div id="talk" hidden role="dialog" aria-live="polite"><div class="who"><b id="talkName"></b><span id="talkRole"></span></div><p id="talkLine"></p><div class="trow"><small data-i18n="imagined">An imagined conversation</small><button id="talkNext" type="button">Next</button></div></div>
 </div>
+<div id="advent" hidden role="dialog" aria-labelledby="advHead"><div class="who"><b id="advHead"></b><button id="advX" type="button">×</button></div>
+  <div id="advListV"><p id="advIntro"></p><ol id="advGrid"></ol></div>
+  <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer id="credit">© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></footer>
 
@@ -790,7 +813,65 @@ ru:{chTitle:'Задача Эйлера',chText:'В Кёнигсберге чет
 'zh-Hant':{chTitle:'歐拉的挑戰',chText:'柯尼斯堡有四個城區，由七座橋（I–VII）相連。走遍全城，每座橋恰好只走一次。起點和終點不限。同一座橋走兩次就算失敗。',preparing:'正在準備城市…'},
 ja:{chTitle:'オイラーの挑戦',chText:'ケーニヒスベルクには四つの地区があり、七つの橋（I–VII）で結ばれています。街を歩き、どの橋もちょうど一度ずつ渡ってください。出発点と到着点は自由です。同じ橋を二度渡ったら失敗です。',preparing:'街を準備しています…'},
 ko:{chTitle:'오일러의 挑戰',chText:'쾨니히스베르크에는 네 地區가 있고, 일곱 다리(I–VII)로 이어져 있습니다. 都市를 걸으며 모든 다리를 꼭 한 番씩 건너십시오. 出發點과 到着點은 自由입니다. 같은 다리를 두 番 건너면 失敗입니다.',preparing:'都市를 準備하는 中…'}};
-const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N];
+// Advent 2026: one door a day, 1–24 December, in the player's local date. A door stays open after its day.
+// Each door has a place in the city (x,z in metres): a lantern stands there and a gold star marks it on the map.
+// To add a door: push {n,x,z,lx,lz} to ADVENT_DOORS and add advNT / advNP / advNS (title, place, story) in all eight languages below.
+const ADVENT_DOORS=[
+  {n:1,x:90,z:-34,lx:91.2,lz:-39.4}   // the Dom's west portal, Kneiphof
+];
+const ADVENT={
+en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
+  advSoon:'The first door opens on 1 December.',advLocked:n=>`Opens on ${n} December`,advDoor:n=>`Door ${n}`,advAll:'All doors',advClose:'Close',advWhere:'Where: ',advShow:'Show on the map',
+  advGreet:n=>`<b>Advent · Door ${n} is open</b><br>Find it in the city: the gold star on the map shows the way.`,
+  advReal:'In the real world: Advent calendars came later. In the 1800s families counted the days with chalk marks and candles; printed calendars with little doors appeared in the early 1900s. This one is KBI’s gift for December 2026.',
+  adv1T:'The west portal of the Dom',adv1P:'Kneiphof · Cathedral',
+  adv1S:'Tomorrow is the first Sunday of Advent, and a new church year begins. In the Dom on the Kneiphof the cantor is rehearsing Luther’s Advent hymn, “Nun komm, der Heiden Heiland”. Far away in St Petersburg, Herr Euler has spent this year writing letters about our seven bridges. From today a door opens somewhere in the city each morning, until Christmas Eve.'},
+de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
+  advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
+  advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
+  advReal:'In Wirklichkeit: Adventskalender kamen später. Im 19. Jahrhundert zählten Familien die Tage mit Kreidestrichen und Kerzen; gedruckte Kalender mit Türchen gibt es seit Anfang des 20. Jahrhunderts. Dieser ist das Geschenk des KBI für Dezember 2026.',
+  adv1T:'Das Westportal des Doms',adv1P:'Kneiphof · Dom',
+  adv1S:'Morgen ist der erste Advent, und ein neues Kirchenjahr beginnt. Im Dom auf dem Kneiphof probt der Kantor Luthers Adventslied „Nun komm, der Heiden Heiland“. Weit weg in Sankt Petersburg hat Herr Euler in diesem Jahr Briefe über unsere sieben Brücken geschrieben. Von heute an öffnet sich jeden Morgen irgendwo in der Stadt eine Tür, bis Heiligabend.'},
+fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
+  advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
+  advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
+  advReal:'Dans la réalité : les calendriers de l’Avent sont venus plus tard. Au XIXe siècle, les familles comptaient les jours avec des traits de craie et des bougies ; les calendriers imprimés à petites portes datent du début du XXe siècle. Celui-ci est le cadeau du KBI pour décembre 2026.',
+  adv1T:'Le portail ouest de la cathédrale',adv1P:'Kneiphof · Cathédrale',
+  adv1S:'Demain, c’est le premier dimanche de l’Avent, et une nouvelle année liturgique commence. Dans la cathédrale du Kneiphof, le cantor répète le cantique de l’Avent de Luther, « Nun komm, der Heiden Heiland ». Loin d’ici, à Saint-Pétersbourg, M. Euler a passé l’année à écrire des lettres sur nos sept ponts. À partir d’aujourd’hui, une porte s’ouvre chaque matin quelque part dans la ville, jusqu’à la veille de Noël.'},
+pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
+  advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
+  advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
+  advReal:'W rzeczywistości: kalendarze adwentowe pojawiły się później. W XIX wieku rodziny odliczały dni kreskami kredy i świecami, a drukowane kalendarze z okienkami powstały na początku XX wieku. Ten jest prezentem KBI na grudzień 2026.',
+  adv1T:'Zachodni portal katedry',adv1P:'Knipawa · Katedra',
+  adv1S:'Jutro pierwsza niedziela Adwentu i zaczyna się nowy rok kościelny. W katedrze na Knipawie kantor ćwiczy adwentową pieśń Lutra „Nun komm, der Heiden Heiland”. Daleko stąd, w Petersburgu, pan Euler pisał w tym roku listy o naszych siedmiu mostach. Od dziś każdego ranka gdzieś w mieście otwierają się drzwi, aż do Wigilii.'},
+ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
+  advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
+  advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
+  advReal:'В действительности адвент-календари появились позже. В XIX веке семьи отсчитывали дни меловыми чёрточками и свечами, а печатные календари с окошками появились в начале XX века. Этот — подарок KBI на декабрь 2026 года.',
+  adv1T:'Западный портал собора',adv1P:'Кнайпхоф · Собор',
+  adv1S:'Завтра первое воскресенье Адвента, и начинается новый церковный год. В соборе на Кнайпхофе кантор разучивает адвентский хорал Лютера «Nun komm, der Heiden Heiland». Далеко отсюда, в Петербурге, господин Эйлер весь этот год писал письма о наших семи мостах. С сегодняшнего дня каждое утро где-нибудь в городе открывается дверь — до самого Сочельника.'},
+'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
+  advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
+  advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
+  advReal:'現實中：降臨節日曆出現得更晚。19世紀時，人們在家中用粉筆畫線、點蠟燭來數日子；附有小門的印刷日曆則始於20世紀初。這一份是KBI送給2026年12月的禮物。',
+  adv1T:'大教堂西門',adv1P:'克奈普霍夫・大教堂',
+  adv1S:'明天是降臨節第一主日，新的教會年度就此開始。克奈普霍夫的大教堂裡，領唱正在排練路德的降臨節聖詩〈Nun komm, der Heiden Heiland〉（來吧，外邦人的救主）。在遙遠的聖彼得堡，歐拉先生今年一直在寫信討論我們的七座橋。從今天起，直到平安夜，每天早上城中某處都會開啟一扇門。'},
+ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
+  advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
+  advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
+  advReal:'現実では：アドベントカレンダーはもっと後の時代のものです。19世紀の家庭ではチョークの線やろうそくで日を数え、小さな扉のついた印刷カレンダーは20世紀初めに登場しました。これはKBIから2026年12月への贈り物です。',
+  adv1T:'大聖堂の西正面玄関',adv1P:'クナイプホーフ・大聖堂',
+  adv1S:'明日は待降節第一主日、新しい教会暦の一年が始まります。クナイプホーフの大聖堂では、カントルがルターの待降節の賛美歌「Nun komm, der Heiden Heiland（いざ来ませ、異邦人の救い主よ）」を練習しています。遠くサンクトペテルブルクでは、オイラー先生が今年、私たちの七つの橋について手紙を書き続けていました。今日からクリスマスイブまで、毎朝街のどこかでひとつずつ扉が開きます。'},
+ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
+  advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
+  advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
+  advReal:'現實에서는: 待臨節 달력은 훨씬 뒤에 생겼습니다. 19世紀에는 家庭에서 분필 線과 초로 날을 셌고, 작은 門이 달린 印刷 달력은 20世紀 初에 처음 나왔습니다. 이것은 KBI가 2026年 12月에 드리는 膳物입니다.',
+  adv1T:'大聖堂 西쪽 正門',adv1P:'크나이프호프 · 大聖堂',
+  adv1S:'來日은 待臨節 첫 主日이며, 새 敎會曆이 始作됩니다. 크나이프호프의 大聖堂에서는 칸토르가 루터의 待臨節 讚頌歌 「Nun komm, der Heiden Heiland」(오소서, 異邦人의 救主여)를 練習하고 있습니다. 멀리 상트페테르부르크에서는 오일러 先生이 올 한 해 우리 일곱 다리에 對한 便紙를 썼습니다. 오늘부터 聖誕前夜까지 每日 아침 都市 어딘가에서 門이 하나씩 열립니다.'}};
+// The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
+let ADVENT_NOW=()=>new Date();
+function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
+const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT];
 const KB_TOUCH=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 // touch screens get their own wording where the controls differ (key k+'_t')
 function t(k){if(KB_TOUCH&&!k.endsWith('_t')){const v=tRaw(k+'_t');if(v!==undefined)return v;}return tRaw(k);}
@@ -3019,6 +3100,7 @@ function drawMap(){const W=mapC.width,H=mapC.height;if(!W)return;const big=$('ma
    if(GEAR.has)for(const st of STATIONS){const sx2=X(st.x),sz2=Z(st.z);mctx.fillStyle='#2b5c8a';mctx.fillRect(sx2-fr*0.7,sz2-fr*0.7,fr*1.4,fr*1.4);mctx.lineWidth=Math.max(1,dp);mctx.strokeStyle='#f4ecd8';mctx.strokeRect(sx2-fr*0.7,sz2-fr*0.7,fr*1.4,fr*1.4);}
    for(const c of FAMOUS.chars){const cx=X(c.x),cz=Z(c.z);mctx.beginPath();mctx.arc(cx,cz,fr,0,7);mctx.fillStyle='#f2c94c';mctx.fill();mctx.lineWidth=Math.max(1.5,dp);mctx.strokeStyle='#13202c';mctx.stroke();mctx.fillStyle='#13202c';mctx.fillText(c.initial,cx,cz+fr*0.08);}
    mctx.textBaseline='alphabetic';}
+  if(window.KB_ADV)KB_ADV.drawStars(mctx,X,Z,u);
   const px=X(P.x),pz=Z(P.z),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);const s=Math.max(5,7*u*(big?.55:1));
   mctx.fillStyle='rgba(178,58,42,.18)';mctx.beginPath();mctx.moveTo(px,pz);const a0=Math.atan2(fz,fx);mctx.arc(px,pz,s*5,a0-0.6,a0+0.6);mctx.closePath();mctx.fill();
   mctx.save();mctx.translate(px,pz);mctx.rotate(a0+Math.PI/2);mctx.fillStyle='#b23a2a';mctx.strokeStyle='#fff';mctx.lineWidth=1.5;
@@ -3167,7 +3249,7 @@ function frame(){requestAnimationFrame(frame);const rawDt=clock.getDelta();const
    if(mv!==isMoving){isMoving=mv;document.body.classList.toggle('moving',mv);if(mv&&$('hud').classList.contains('open')&&!allDone)setPanel(false);}
    if(Math.abs(op-hudOp)>0.004){hudOp=op;const card=$('pill'),mw=$('mapwrap'),mb=$('hudMenu');const coast=op>0.27&&op<1;card.style.transition=mw.style.transition=mb.style.transition=coast?'none':'';mb.style.opacity=op<1?Math.max(op,0.3).toFixed(3):'';
      const f=(1-op)/0.73,mop=1-0.3*f;card.style.opacity=op<1?Math.max(op,0.3).toFixed(3):'';mw.style.opacity=op<1&&!mw.classList.contains('big')?mop.toFixed(3):'';}}
-  if(started){updatePlace(onB);mapTick+=dt;if(mapTick>1/20){mapTick=0;drawMap();}}
+  if(started){updatePlace(onB);if(window.KB_ADV)KB_ADV.tick();mapTick+=dt;if(mapTick>1/20){mapTick=0;drawMap();}}
   renderer.shadowMap.needsUpdate=true; // shadows every frame (half-rate shadows looked steppy while moving)
   renderer.render(scene,camera);if(POST)POST.render();}
 let ambTick=0;
@@ -3197,7 +3279,53 @@ document.addEventListener('dblclick',e=>{if(started)e.preventDefault();},{passiv
     const mm=new THREE.Mesh(geo,list[0].material);mm.castShadow=list[0].castShadow;mm.receiveShadow=list[0].receiveShadow;mm.userData.hook=true;scene.add(mm);
     for(const m of list)m.parent.remove(m);}
   console.info('Static meshes batched:',before,'→',after);})();
-window.__kb={flightStep,GEAR,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
+/* ---------------- Advent doors (December 2026) ----------------
+   A calendar card (menu → Advent calendar) with 24 doors. A door opens on its day in the player's local date and stays open.
+   Each open door has a lantern at its place in the city and a gold star on the map; walking up to it opens its card.
+   Nothing is stored: which doors are open follows from the date alone. */
+const ADV=(function(){
+  const ironM=lambert({color:'#2b2b2b',roughness:0.6}),glowM=new THREE.MeshBasicMaterial({color:'#ffd27a'});
+  for(const d of ADVENT_DOORS){const g=new THREE.Group();
+    const add=(geo,m,y)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;g.add(o);return o;};
+    add(new THREE.BoxGeometry(0.14,2.3,0.14),ironM,1.15);add(new THREE.BoxGeometry(0.4,0.06,0.4),ironM,2.3);
+    add(new THREE.BoxGeometry(0.3,0.44,0.3),glowM,2.55);add(new THREE.ConeGeometry(0.3,0.3,4),ironM,2.92).rotation.y=Math.PI/4;
+    g.position.set(d.lx,groundH(d.lx,d.lz),d.lz);g.visible=false;scene.add(g);d.mesh=g;}
+  const byN=n=>ADVENT_DOORS.find(d=>d.n===n),avail=n=>adventOpen(n)&&!!byN(n);
+  const dlg=$('advent'),grid=$('advGrid');let cur=0,near=0,greeted=false;const seen=new Set();
+  function render(){$('advHead').textContent=t('advTitle');$('advX').setAttribute('aria-label',t('advClose'));
+    $('advIntro').textContent=t('advIntro')+(adventOpen(1)?'':' '+t('advSoon'));
+    grid.innerHTML='';const today=ADVENT_NOW();
+    for(let n=1;n<=24;n++){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n;
+      const ok=avail(n);b.disabled=!ok;b.title=ok||adventOpen(n)?t('advDoor')(n):t('advLocked')(n);b.setAttribute('aria-label',b.title);
+      if(ok&&today.getFullYear()===2026&&today.getMonth()===11&&today.getDate()===n)b.classList.add('today');
+      if(ok)b.addEventListener('click',()=>show(n));li.appendChild(b);grid.appendChild(li);}
+    $('advListV').hidden=!!cur;$('advDoorV').hidden=!cur;
+    if(cur){$('advNum').textContent=t('advDoor')(cur);$('advT').textContent=t('adv'+cur+'T');$('advP').textContent=t('advWhere')+t('adv'+cur+'P');
+      $('advS').textContent=t('adv'+cur+'S');$('advR').textContent=t('advReal');$('advBack').textContent=t('advAll');$('advMap').textContent=t('advShow');}
+    for(const d of ADVENT_DOORS)if(d.mesh)d.mesh.visible=adventOpen(d.n);}
+  function open(n){cur=n&&avail(n)?n:0;render();dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}}
+  function show(n){cur=n;render();}
+  function close(){dlg.hidden=true;near=0;}
+  $('advOpen').addEventListener('click',()=>{setPanel(false);open(0);});
+  $('advX').addEventListener('click',close);
+  $('advBack').addEventListener('click',()=>show(0));
+  $('advMap').addEventListener('click',()=>{close();if(!$('mapwrap').classList.contains('big'))toggleMap();});
+  window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!dlg.hidden)close();});
+  LANG_HOOKS.push(render);
+  // called every frame while walking: a greeting once a session, and a door's card when you reach its place
+  function tick(){
+    if(!greeted){greeted=true;let last=0;for(let n=1;n<=24;n++)if(avail(n))last=n;if(last)setTimeout(()=>toast(t('advGreet')(last),6500),5200);}
+    if(near){const d=byN(near);if(Math.hypot(P.x-d.x,P.z-d.z)>25)close();return;}
+    for(const d of ADVENT_DOORS)if(!seen.has(d.n)&&avail(d.n)&&Math.hypot(P.x-d.x,P.z-d.z)<9){seen.add(d.n);open(d.n);near=d.n;break;}}
+  // gold stars on the map, for every open door
+  function drawStars(ctx,X,Z,u){for(const d of ADVENT_DOORS){if(!avail(d.n))continue;const cx=X(d.x),cz=Z(d.z),r=Math.max(6,4.2*u);
+    ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;ctx.lineTo(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr);}ctx.closePath();
+    ctx.fillStyle='#f2c94c';ctx.fill();ctx.lineWidth=Math.max(1.2,u*0.5);ctx.strokeStyle='#13202c';ctx.stroke();}}
+  render();
+  return{render,open,close,tick,drawStars,setDate(s){ADVENT_NOW=()=>new Date(s);greeted=false;seen.clear();render();}};
+})();
+window.KB_ADV=ADV;
+window.__kb={advent:ADV,flightStep,GEAR,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
 });
 </script>
 

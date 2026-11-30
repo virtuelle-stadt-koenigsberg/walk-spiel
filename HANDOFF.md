@@ -96,7 +96,15 @@ Line numbers are for `index.htm` v76 and will drift. The main script has its own
 
 ## 6. Advent
 
-**Nothing exists in this build.** There is no door system, no doors and no Advent code in `index.htm` v76. I was not given an Advent spec in this conversation. If Advent work was done elsewhere (another session or the repo), it is not in this file. Door 1 (1 December) is **not done**.
+Added in Claude Code on 30 Nov 2026 (Door 1).
+
+- **Calendar:** menu → "Advent calendar" opens a parchment card with 24 doors. Door *n* opens on *n* December 2026 in the player's local date and stays open after. Before 1 December all doors are closed and the card says when the first opens.
+- **In the city:** every open door has a lantern at its place and a gold star on the map. Walking within 9 m of it opens its card once per session; walking 25 m away closes it. A toast names the newest open door about 5 s after Begin.
+- **No storage:** which doors are open follows from the date alone. No localStorage key, no Groschen yet (Advent Groschen → KBT needs the server; not built).
+- **Code:** `ADVENT_DOORS`, `ADVENT` (strings, in `T_CHAIN`), `ADVENT_NOW`, `adventOpen()` in the first script; `ADV` (lanterns, card, `tick()`, `drawStars()`) just before `window.__kb`.
+- **Add a door:** push `{n,x,z,lx,lz}` to `ADVENT_DOORS` (`x,z` = trigger point, `lx,lz` = lantern) and add `adv{n}T`, `adv{n}P`, `adv{n}S` (title, place, story) to `ADVENT` in all eight languages. A day whose door is missing shows as a closed door.
+- **Test another date:** `__kb.advent.setDate('2026-12-05T09:00')` in the console. Lanterns follow the date; the greeting and walk-up card reset.
+- **Doors built:** 1 — the Dom's west portal, Kneiphof (eve of the first Sunday of Advent, 1 Dec 1736 was a Saturday).
 
 ## 7. Known bugs and rough edges
 
@@ -113,7 +121,7 @@ Line numbers are for `index.htm` v76 and will drift. The main script has its own
 
 ## 8. Open requests (not done)
 
-- Advent doors (see §6).
+- Advent doors 2–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
