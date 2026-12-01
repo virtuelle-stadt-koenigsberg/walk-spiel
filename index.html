@@ -818,7 +818,8 @@ ko:{chTitle:'오일러의 挑戰',chText:'쾨니히스베르크에는 네 地區
 // To add a door: push {n,x,z,lx,lz} to ADVENT_DOORS and add advNT / advNP / advNS (title, place, story) in all eight languages below.
 const ADVENT_DOORS=[
   {n:1,x:90,z:-34,lx:91.2,lz:-39.4},  // the Dom's west portal, Kneiphof
-  {n:2,x:-118,z:-243,lx:-117,lz:-248.5} // the Altstadt Church's tower door
+  {n:2,x:-118,z:-243,lx:-117,lz:-248.5},// the Altstadt Church's tower door
+  {n:3,x:337,z:-210,lx:332.6,lz:-207.6}  // the old Löbenicht Town Hall, on the Löbenicht Market
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -828,7 +829,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv1T:'The west portal of the Dom',adv1P:'Kneiphof · Cathedral',
   adv1S:'Tomorrow is the first Sunday of Advent, and a new church year begins. In the Dom on the Kneiphof the cantor is rehearsing Luther’s Advent hymn, “Nun komm, der Heiden Heiland”. Far away in St Petersburg, Herr Euler has spent this year writing letters about our seven bridges. From today a door opens somewhere in the city each morning, until Christmas Eve.',
   adv2T:'The tower door of the Altstadt Church',adv2P:'Altstadt · Altstadt Church',
-  adv2S:'The first Sunday of Advent. The bells of the Altstadt Church are ringing, and people stream in under the tower. The stalls by the Shopkeepers’ Bridge stay shut, for it is Sunday. Many families have come over from the Kneiphof, and after the sermon they will go home the way they came, over the same bridge. Herr Euler’s walker may not do that: each bridge only once. If you came here from Door 1, which bridge did you cross?'},
+  adv2S:'The first Sunday of Advent. The bells of the Altstadt Church are ringing, and people stream in under the tower. The stalls by the Shopkeepers’ Bridge stay shut, for it is Sunday. Many families have come over from the Kneiphof, and after the sermon they will go home the way they came, over the same bridge. Herr Euler’s walker may not do that: each bridge only once. If you came here from Door 1, which bridge did you cross?',
+  adv3T:'The door of the old Löbenicht Town Hall',adv3P:'Löbenicht · Stadtkämmerei',
+  adv3S:'Monday morning in the Löbenicht, the smallest of the three old towns. In 1724 the King joined the Altstadt, the Kneiphof and the Löbenicht into one city, Königsberg; the bridges had joined them long before. This was the Löbenicht’s own town hall. Now the city’s treasury is kept here, and the clerks are closing the year’s books. One clerk is counting bridges instead: three touch this bank of the Pregel. Herr Euler says counts like this hold the key to his puzzle.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -836,7 +839,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv1T:'Das Westportal des Doms',adv1P:'Kneiphof · Dom',
   adv1S:'Morgen ist der erste Advent, und ein neues Kirchenjahr beginnt. Im Dom auf dem Kneiphof probt der Kantor Luthers Adventslied „Nun komm, der Heiden Heiland“. Weit weg in Sankt Petersburg hat Herr Euler in diesem Jahr Briefe über unsere sieben Brücken geschrieben. Von heute an öffnet sich jeden Morgen irgendwo in der Stadt eine Tür, bis Heiligabend.',
   adv2T:'Die Turmtür der Altstädtischen Kirche',adv2P:'Altstadt · Altstädtische Kirche',
-  adv2S:'Der erste Advent. Die Glocken der Altstädtischen Kirche läuten, und die Leute strömen unter dem Turm hinein. Die Buden an der Krämerbrücke bleiben heute zu, denn es ist Sonntag. Viele Familien sind vom Kneiphof herübergekommen, und nach der Predigt gehen sie den Weg zurück, den sie gekommen sind, über dieselbe Brücke. Herrn Eulers Spaziergänger darf das nicht: jede Brücke nur einmal. Wenn Sie von Tür 1 hierhergekommen sind: Über welche Brücke sind Sie gegangen?'},
+  adv2S:'Der erste Advent. Die Glocken der Altstädtischen Kirche läuten, und die Leute strömen unter dem Turm hinein. Die Buden an der Krämerbrücke bleiben heute zu, denn es ist Sonntag. Viele Familien sind vom Kneiphof herübergekommen, und nach der Predigt gehen sie den Weg zurück, den sie gekommen sind, über dieselbe Brücke. Herrn Eulers Spaziergänger darf das nicht: jede Brücke nur einmal. Wenn Sie von Tür 1 hierhergekommen sind: Über welche Brücke sind Sie gegangen?',
+  adv3T:'Die Tür des alten Löbenichtschen Rathauses',adv3P:'Löbenicht · Stadtkämmerei',
+  adv3S:'Montagmorgen im Löbenicht, der kleinsten der drei alten Städte. 1724 hat der König Altstadt, Kneiphof und Löbenicht zu einer Stadt vereint, Königsberg; die Brücken hatten sie schon lange verbunden. Dies war das eigene Rathaus des Löbenicht. Heute wird hier die Stadtkasse verwahrt, und die Schreiber schließen die Bücher des Jahres ab. Ein Schreiber zählt stattdessen Brücken: Drei berühren dieses Ufer des Pregels. Herr Euler sagt, in solchen Zählungen liegt der Schlüssel zu seinem Rätsel.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -844,7 +849,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv1T:'Le portail ouest de la cathédrale',adv1P:'Kneiphof · Cathédrale',
   adv1S:'Demain, c’est le premier dimanche de l’Avent, et une nouvelle année liturgique commence. Dans la cathédrale du Kneiphof, le cantor répète le cantique de l’Avent de Luther, « Nun komm, der Heiden Heiland ». Loin d’ici, à Saint-Pétersbourg, M. Euler a passé l’année à écrire des lettres sur nos sept ponts. À partir d’aujourd’hui, une porte s’ouvre chaque matin quelque part dans la ville, jusqu’à la veille de Noël.',
   adv2T:'La porte de la tour de l’église de l’Altstadt',adv2P:'Altstadt · Église de l’Altstadt',
-  adv2S:'Premier dimanche de l’Avent. Les cloches de l’église de l’Altstadt sonnent, et les fidèles entrent sous la tour. Les échoppes près du Pont des Marchands restent fermées, car c’est dimanche. Bien des familles sont venues du Kneiphof ; après le sermon, elles rentreront par où elles sont venues, par le même pont. Le promeneur de M. Euler n’en a pas le droit : chaque pont une seule fois. Si vous êtes venu de la porte 1, quel pont avez-vous traversé ?'},
+  adv2S:'Premier dimanche de l’Avent. Les cloches de l’église de l’Altstadt sonnent, et les fidèles entrent sous la tour. Les échoppes près du Pont des Marchands restent fermées, car c’est dimanche. Bien des familles sont venues du Kneiphof ; après le sermon, elles rentreront par où elles sont venues, par le même pont. Le promeneur de M. Euler n’en a pas le droit : chaque pont une seule fois. Si vous êtes venu de la porte 1, quel pont avez-vous traversé ?',
+  adv3T:'La porte de l’ancien hôtel de ville du Löbenicht',adv3P:'Löbenicht · Stadtkämmerei',
+  adv3S:'Lundi matin au Löbenicht, la plus petite des trois anciennes villes. En 1724, le roi a réuni l’Altstadt, le Kneiphof et le Löbenicht en une seule ville, Königsberg ; les ponts les reliaient depuis longtemps. C’était l’hôtel de ville du Löbenicht. On y garde aujourd’hui le trésor de la ville, et les commis arrêtent les comptes de l’année. L’un d’eux compte plutôt les ponts : trois touchent cette rive du Pregel. M. Euler dit que de tels comptes sont la clé de son énigme.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -852,7 +859,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv1T:'Zachodni portal katedry',adv1P:'Knipawa · Katedra',
   adv1S:'Jutro pierwsza niedziela Adwentu i zaczyna się nowy rok kościelny. W katedrze na Knipawie kantor ćwiczy adwentową pieśń Lutra „Nun komm, der Heiden Heiland”. Daleko stąd, w Petersburgu, pan Euler pisał w tym roku listy o naszych siedmiu mostach. Od dziś każdego ranka gdzieś w mieście otwierają się drzwi, aż do Wigilii.',
   adv2T:'Drzwi wieży Kościoła Staromiejskiego',adv2P:'Stare Miasto · Kościół Staromiejski',
-  adv2S:'Pierwsza niedziela Adwentu. Dzwonią dzwony Kościoła Staromiejskiego, a ludzie wchodzą pod wieżą. Kramy przy Moście Kramarskim są dziś zamknięte, bo to niedziela. Wiele rodzin przyszło z Knipawy, a po kazaniu wrócą tą samą drogą, przez ten sam most. Spacerowiczowi pana Eulera tak nie wolno: każdy most tylko raz. Jeśli przyszedłeś tu od drzwi 1, to przez który most?'},
+  adv2S:'Pierwsza niedziela Adwentu. Dzwonią dzwony Kościoła Staromiejskiego, a ludzie wchodzą pod wieżą. Kramy przy Moście Kramarskim są dziś zamknięte, bo to niedziela. Wiele rodzin przyszło z Knipawy, a po kazaniu wrócą tą samą drogą, przez ten sam most. Spacerowiczowi pana Eulera tak nie wolno: każdy most tylko raz. Jeśli przyszedłeś tu od drzwi 1, to przez który most?',
+  adv3T:'Drzwi dawnego ratusza Lipnika',adv3P:'Lipnik · Skarbiec Miejski',
+  adv3S:'Poniedziałkowy poranek na Lipniku, najmniejszym z trzech dawnych miast. W 1724 roku król połączył Stare Miasto, Knipawę i Lipnik w jedno miasto, Królewiec; mosty łączyły je już dawno. To był własny ratusz Lipnika. Dziś przechowuje się tu miejski skarb, a pisarze zamykają księgi roku. Jeden z nich liczy za to mosty: trzy dotykają tego brzegu Pregoły. Pan Euler mówi, że w takich rachunkach kryje się klucz do jego zagadki.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -860,7 +869,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv1T:'Западный портал собора',adv1P:'Кнайпхоф · Собор',
   adv1S:'Завтра первое воскресенье Адвента, и начинается новый церковный год. В соборе на Кнайпхофе кантор разучивает адвентский хорал Лютера «Nun komm, der Heiden Heiland». Далеко отсюда, в Петербурге, господин Эйлер весь этот год писал письма о наших семи мостах. С сегодняшнего дня каждое утро где-нибудь в городе открывается дверь — до самого Сочельника.',
   adv2T:'Дверь башни Альтштадтской кирхи',adv2P:'Альтштадт · Альтштадтская кирха',
-  adv2S:'Первое воскресенье Адвента. Звонят колокола Альтштадтской кирхи, и люди входят под башню. Лавки у Лавочного моста сегодня закрыты: воскресенье. Многие семьи пришли с Кнайпхофа, а после проповеди вернутся тем же путём, по тому же мосту. Путнику господина Эйлера так нельзя: каждый мост только один раз. Если вы пришли сюда от первой двери, по какому мосту вы шли?'},
+  adv2S:'Первое воскресенье Адвента. Звонят колокола Альтштадтской кирхи, и люди входят под башню. Лавки у Лавочного моста сегодня закрыты: воскресенье. Многие семьи пришли с Кнайпхофа, а после проповеди вернутся тем же путём, по тому же мосту. Путнику господина Эйлера так нельзя: каждый мост только один раз. Если вы пришли сюда от первой двери, по какому мосту вы шли?',
+  adv3T:'Дверь старой ратуши Лёбенихта',adv3P:'Лёбенихт · Городская казна',
+  adv3S:'Утро понедельника в Лёбенихте, самом маленьком из трёх старых городов. В 1724 году король объединил Альтштадт, Кнайпхоф и Лёбенихт в один город — Кёнигсберг; мосты связывали их задолго до того. Это была собственная ратуша Лёбенихта. Теперь здесь хранится городская казна, и писари сводят счета за год. Один писарь вместо этого считает мосты: к этому берегу Прегеля подходят три. Господин Эйлер говорит, что в таких подсчётах ключ к его задаче.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -868,7 +879,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv1T:'大教堂西門',adv1P:'克奈普霍夫・大教堂',
   adv1S:'明天是降臨節第一主日，新的教會年度就此開始。克奈普霍夫的大教堂裡，領唱正在排練路德的降臨節聖詩〈Nun komm, der Heiden Heiland〉（來吧，外邦人的救主）。在遙遠的聖彼得堡，歐拉先生今年一直在寫信討論我們的七座橋。從今天起，直到平安夜，每天早上城中某處都會開啟一扇門。',
   adv2T:'舊城教堂的塔門',adv2P:'舊城・舊城教堂',
-  adv2S:'降臨節第一主日。舊城教堂的鐘聲響起，人們從塔下魚貫而入。今天是主日，商人橋旁的攤子都沒開。許多人家從克奈普霍夫過河而來，聽完講道後，會循原路、走同一座橋回家。歐拉先生謎題裡的行者可不能這樣：每座橋只能走一次。如果你是從第1扇門走來的，你走過的是哪一座橋？'},
+  adv2S:'降臨節第一主日。舊城教堂的鐘聲響起，人們從塔下魚貫而入。今天是主日，商人橋旁的攤子都沒開。許多人家從克奈普霍夫過河而來，聽完講道後，會循原路、走同一座橋回家。歐拉先生謎題裡的行者可不能這樣：每座橋只能走一次。如果你是從第1扇門走來的，你走過的是哪一座橋？',
+  adv3T:'勒貝尼希特舊市政廳的大門',adv3P:'勒貝尼希特・市財政局',
+  adv3S:'星期一早晨，勒貝尼希特，三座老城中最小的一座。1724年，國王把舊城、克奈普霍夫和勒貝尼希特合併為一座城市：柯尼斯堡；而橋樑早就把它們連在一起了。這裡原是勒貝尼希特自己的市政廳，如今存放著全城的財庫，書記們正在結算一年的帳目。有位書記卻在數橋：連到普雷格爾河這一岸的橋共有三座。歐拉先生說，這樣的計數正是解開他謎題的關鍵。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -876,7 +889,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv1T:'大聖堂の西正面玄関',adv1P:'クナイプホーフ・大聖堂',
   adv1S:'明日は待降節第一主日、新しい教会暦の一年が始まります。クナイプホーフの大聖堂では、カントルがルターの待降節の賛美歌「Nun komm, der Heiden Heiland（いざ来ませ、異邦人の救い主よ）」を練習しています。遠くサンクトペテルブルクでは、オイラー先生が今年、私たちの七つの橋について手紙を書き続けていました。今日からクリスマスイブまで、毎朝街のどこかでひとつずつ扉が開きます。',
   adv2T:'旧市街教会の塔の扉',adv2P:'アルトシュタット・旧市街教会',
-  adv2S:'待降節第一主日。旧市街教会の鐘が鳴り、人々が塔の下から中へ入っていきます。今日は日曜日なので、商人橋のそばの露店は閉まっています。クナイプホーフから来た家族も多く、説教が終われば来た道を、同じ橋を渡って帰ります。オイラー先生の謎の旅人には、それは許されません。どの橋も一度きりです。1番目の扉からここへ来たなら、どの橋を渡りましたか？'},
+  adv2S:'待降節第一主日。旧市街教会の鐘が鳴り、人々が塔の下から中へ入っていきます。今日は日曜日なので、商人橋のそばの露店は閉まっています。クナイプホーフから来た家族も多く、説教が終われば来た道を、同じ橋を渡って帰ります。オイラー先生の謎の旅人には、それは許されません。どの橋も一度きりです。1番目の扉からここへ来たなら、どの橋を渡りましたか？',
+  adv3T:'旧レーベニヒト市庁舎の扉',adv3P:'レーベニヒト・市財務局',
+  adv3S:'月曜日の朝、三つの古い町のうちいちばん小さなレーベニヒト。1724年、国王はアルトシュタット、クナイプホーフ、レーベニヒトをひとつの町、ケーニヒスベルクにまとめました。橋はそのずっと前から三つの町をつないでいました。ここはかつてレーベニヒトの市庁舎で、今は町の財庫が置かれ、書記たちが一年の帳簿を締めています。ひとりの書記は代わりに橋を数えています。プレーゲル川のこちら岸に架かる橋は三つ。オイラー先生は、こうした数え方こそ謎を解く鍵だと言います。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -884,7 +899,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv1T:'大聖堂 西쪽 正門',adv1P:'크나이프호프 · 大聖堂',
   adv1S:'來日은 待臨節 첫 主日이며, 새 敎會曆이 始作됩니다. 크나이프호프의 大聖堂에서는 칸토르가 루터의 待臨節 讚頌歌 「Nun komm, der Heiden Heiland」(오소서, 異邦人의 救主여)를 練習하고 있습니다. 멀리 상트페테르부르크에서는 오일러 先生이 올 한 해 우리 일곱 다리에 對한 便紙를 썼습니다. 오늘부터 聖誕前夜까지 每日 아침 都市 어딘가에서 門이 하나씩 열립니다.',
   adv2T:'舊市街 敎會의 塔門',adv2P:'알트슈타트 · 舊市街 敎會',
-  adv2S:'待臨節 첫 主日입니다. 舊市街 敎會의 鐘이 울리고, 사람들이 塔 아래로 들어갑니다. 오늘은 主日이라 商人橋 옆 가게들은 문을 닫았습니다. 크나이프호프에서 건너온 家族도 많은데, 說敎가 끝나면 온 길 그대로 같은 다리를 건너 돌아갑니다. 오일러 先生의 수수께끼 속 나그네는 그럴 수 없습니다. 모든 다리는 꼭 한 番만. 1番 門에서 여기로 왔다면, 어느 다리를 건넜습니까?'}};
+  adv2S:'待臨節 첫 主日입니다. 舊市街 敎會의 鐘이 울리고, 사람들이 塔 아래로 들어갑니다. 오늘은 主日이라 商人橋 옆 가게들은 문을 닫았습니다. 크나이프호프에서 건너온 家族도 많은데, 說敎가 끝나면 온 길 그대로 같은 다리를 건너 돌아갑니다. 오일러 先生의 수수께끼 속 나그네는 그럴 수 없습니다. 모든 다리는 꼭 한 番만. 1番 門에서 여기로 왔다면, 어느 다리를 건넜습니까?',
+  adv3T:'옛 뢰베니히트 市廳舍의 門',adv3P:'뢰베니히트 · 市財務廳',
+  adv3S:'月曜日 아침, 세 옛 都市 가운데 가장 작은 뢰베니히트입니다. 1724年 國王은 알트슈타트, 크나이프호프, 뢰베니히트를 한 都市 쾨니히스베르크로 合쳤습니다. 다리들은 그보다 훨씬 前부터 세 都市를 이어 왔습니다. 이곳은 본래 뢰베니히트의 市廳舍였고, 只今은 都市의 財庫가 있어 書記들이 한 해의 帳簿를 마감하고 있습니다. 한 書記는 그 代身 다리를 세고 있습니다. 프레겔江의 이쪽 江岸에 닿는 다리는 세 個. 오일러 先生은 이런 셈이 수수께끼를 푸는 열쇠라고 말합니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
