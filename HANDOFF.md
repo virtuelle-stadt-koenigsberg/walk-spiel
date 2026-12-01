@@ -108,6 +108,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 1 — the Dom's west portal, Kneiphof (eve of the first Sunday of Advent, 1 Dec 1736 was a Saturday).
   - 2 — the Altstadt Church's tower door (first Sunday of Advent, 2 Dec 1736; asks which bridge the player crossed from Door 1).
   - 3 — the old Löbenicht Town Hall (Stadtkämmerei) on the Löbenicht Market (Monday 3 Dec 1736; the 1724 union of the three towns, and a first hint at Euler's counting: three bridges touch the north bank).
+  - 4 — the Exchange's arcade by the Green Bridge, Kneiphof (Tuesday 4 Dec 1736; a merchant draws the city as four dots and seven lines, Euler's abstraction).
 
 ## 7. Known bugs and rough edges
 
@@ -124,7 +125,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 4–24 (see §6).
+- Advent doors 5–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
