@@ -829,7 +829,8 @@ const ADVENT_DOORS=[
   {n:10,x:10,z:170,lx:16.5,lz:166},         // the Vorstadt Langgasse, south of the Green Bridge
   {n:11,x:-120,z:-127,lx:-114.5,lz:-121.5}, // the Altstadt end of the Blacksmiths' Bridge
   {n:12,x:525,z:-285,lx:523.6,lz:-279},     // the Sackheim church's east door
-  {n:13,x:-222,z:-72,lx:-232,lz:-76.5}      // the Packhof's quay on the Pregel
+  {n:13,x:-222,z:-72,lx:-232,lz:-76.5},     // the Packhof's quay on the Pregel
+  {n:14,x:-25,z:-246,lx:-27.6,lz:-251.6}    // the Altstadt Latin school's east door
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -861,7 +862,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv12T:'By the Sackheim church',adv12P:'Sackheim · Sackheimer Kirche',
   adv12S:'Wednesday in the Sackheim, halfway to Christmas. In a bakery by the church the baker is shaping gingerbread for the holidays, spiced the way they do it in Thorn. For his children he bakes a Königsberg of dough: four pieces of land and seven little bridges of icing. “Eat a bridge each time you cross it,” he says. “Whoever eats all seven in one walk gets the last piece.” Nobody has won it yet.',
   adv13T:'The Packhof quay',adv13P:'North bank · Packhof',
-  adv13S:'Thursday at the Packhof, where every barrel and bale that comes up the Pregel is weighed and taxed. The customs crane creaks over the quay. At the back of his ledger a young clerk keeps a page of his own. North bank: three bridges. Lomse: three. Vorstadt: three. Kneiphof: he has left the line empty. “Another day,” he says, and blows out his candle.'},
+  adv13S:'Thursday at the Packhof, where every barrel and bale that comes up the Pregel is weighed and taxed. The customs crane creaks over the quay. At the back of his ledger a young clerk keeps a page of his own. North bank: three bridges. Lomse: three. Vorstadt: three. Kneiphof: he has left the line empty. “Another day,” he says, and blows out his candle.',
+  adv14T:'The door of the Latin school',adv14P:'Altstadt · Altstädtische Schule',
+  adv14S:'Friday at the Altstadt Latin school. Between Latin verbs the schoolmaster sets the boys the riddle the whole town talks about: walk through Königsberg and cross each of the seven bridges exactly once. Slates squeak. One boy starts on the Lomse, another by the castle. Every time, one bridge is left over. “Then try harder,” says the schoolmaster, but he is smiling.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -891,7 +894,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv12T:'An der Sackheimer Kirche',adv12P:'Sackheim · Sackheimer Kirche',
   adv12S:'Mittwoch auf dem Sackheim, auf halbem Weg nach Weihnachten. In einer Bäckerei bei der Kirche formt der Bäcker Pfefferkuchen für die Feiertage, gewürzt wie in Thorn. Für seine Kinder bäckt er ein Königsberg aus Teig: vier Stücke Land und sieben kleine Brücken aus Zuckerguss. „Esst eine Brücke, wenn ihr sie überquert“, sagt er. „Wer auf einem Weg alle sieben isst, bekommt das letzte Stück.“ Gewonnen hat es noch niemand.',
   adv13T:'Der Kai am Packhof',adv13P:'Nordufer · Packhof',
-  adv13S:'Donnerstag am Packhof, wo jedes Fass und jeder Ballen, der den Pregel heraufkommt, gewogen und verzollt wird. Der Zollkran knarrt über dem Kai. Hinten in seinem Kontobuch führt ein junger Schreiber eine eigene Seite. Nordufer: drei Brücken. Lomse: drei. Vorstadt: drei. Kneiphof: Die Zeile hat er leer gelassen. „Ein andermal“, sagt er und bläst seine Kerze aus.'},
+  adv13S:'Donnerstag am Packhof, wo jedes Fass und jeder Ballen, der den Pregel heraufkommt, gewogen und verzollt wird. Der Zollkran knarrt über dem Kai. Hinten in seinem Kontobuch führt ein junger Schreiber eine eigene Seite. Nordufer: drei Brücken. Lomse: drei. Vorstadt: drei. Kneiphof: Die Zeile hat er leer gelassen. „Ein andermal“, sagt er und bläst seine Kerze aus.',
+  adv14T:'Die Tür der Lateinschule',adv14P:'Altstadt · Altstädtische Schule',
+  adv14S:'Freitag in der Lateinschule der Altstadt. Zwischen lateinischen Verben gibt der Schulmeister den Jungen das Rätsel auf, über das die ganze Stadt spricht: Geh durch Königsberg und überquere jede der sieben Brücken genau einmal. Die Schiefertafeln quietschen. Einer beginnt auf der Lomse, ein anderer am Schloss. Jedes Mal bleibt eine Brücke übrig. „Dann gebt euch mehr Mühe“, sagt der Schulmeister, aber er lächelt.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -921,7 +926,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv12T:'Près de l’église du Sackheim',adv12P:'Sackheim · Église du Sackheim',
   adv12S:'Mercredi au Sackheim, à mi-chemin de Noël. Dans une boulangerie près de l’église, le boulanger façonne du pain d’épices pour les fêtes, épicé comme on le fait à Thorn. Pour ses enfants, il cuit un Königsberg en pâte : quatre morceaux de terre et sept petits ponts de glaçage. « Mangez un pont chaque fois que vous le traversez, dit-il. Celui qui les mange tous les sept en une seule promenade aura le dernier morceau. » Personne ne l’a encore gagné.',
   adv13T:'Le quai du Packhof',adv13P:'Rive nord · Packhof',
-  adv13S:'Jeudi au Packhof, où chaque tonneau et chaque ballot qui remonte le Pregel est pesé et taxé. La grue de la douane grince au-dessus du quai. Au dos de son registre, un jeune commis tient une page à lui. Rive nord : trois ponts. Lomse : trois. Vorstadt : trois. Kneiphof : il a laissé la ligne vide. « Un autre jour », dit-il, et il souffle sa chandelle.'},
+  adv13S:'Jeudi au Packhof, où chaque tonneau et chaque ballot qui remonte le Pregel est pesé et taxé. La grue de la douane grince au-dessus du quai. Au dos de son registre, un jeune commis tient une page à lui. Rive nord : trois ponts. Lomse : trois. Vorstadt : trois. Kneiphof : il a laissé la ligne vide. « Un autre jour », dit-il, et il souffle sa chandelle.',
+  adv14T:'La porte de l’école latine',adv14P:'Altstadt · École de l’Altstadt',
+  adv14S:'Vendredi à l’école latine de l’Altstadt. Entre deux verbes latins, le maître donne aux garçons l’énigme dont toute la ville parle : traverser Königsberg en passant chacun des sept ponts exactement une fois. Les ardoises grincent. Un garçon part de la Lomse, un autre du château. Chaque fois, il reste un pont. « Alors, cherchez mieux », dit le maître, mais il sourit.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -951,7 +958,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv12T:'Przy kościele na Sackheimie',adv12P:'Sackheim · Kościół na Sackheimie',
   adv12S:'Środa na Sackheimie, połowa drogi do Bożego Narodzenia. W piekarni przy kościele piekarz formuje pierniki na święta, przyprawione tak jak w Toruniu. Dla swoich dzieci piecze Królewiec z ciasta: cztery kawałki lądu i siedem małych mostów z lukru. „Zjedzcie most, kiedy przez niego przechodzicie — mówi. — Kto podczas jednego spaceru zje wszystkie siedem, dostanie ostatni kawałek”. Jeszcze nikt go nie wygrał.',
   adv13T:'Nabrzeże przy Packhofie',adv13P:'Północny brzeg · Packhof',
-  adv13S:'Czwartek w Packhofie, gdzie każdą beczkę i każdą belę, która przypływa Pregołą, waży się i oclą. Nad nabrzeżem skrzypi dźwig celny. Na końcu swojej księgi młody pisarz prowadzi własną stronę. Północny brzeg: trzy mosty. Lomse: trzy. Przedmieście: trzy. Knipawa: tę linijkę zostawił pustą. „Innym razem” — mówi i zdmuchuje świecę.'},
+  adv13S:'Czwartek w Packhofie, gdzie każdą beczkę i każdą belę, która przypływa Pregołą, waży się i oclą. Nad nabrzeżem skrzypi dźwig celny. Na końcu swojej księgi młody pisarz prowadzi własną stronę. Północny brzeg: trzy mosty. Lomse: trzy. Przedmieście: trzy. Knipawa: tę linijkę zostawił pustą. „Innym razem” — mówi i zdmuchuje świecę.',
+  adv14T:'Drzwi szkoły łacińskiej',adv14P:'Stare Miasto · Szkoła Staromiejska',
+  adv14S:'Piątek w staromiejskiej szkole łacińskiej. Między łacińskimi czasownikami nauczyciel zadaje chłopcom zagadkę, o której mówi całe miasto: przejdź przez Królewiec i przejdź każdy z siedmiu mostów dokładnie raz. Skrzypią tabliczki. Jeden chłopiec zaczyna na Lomse, drugi przy zamku. Za każdym razem zostaje jeden most. „To starajcie się bardziej” — mówi nauczyciel, ale się uśmiecha.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -981,7 +990,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv12T:'У Закхаймской кирхи',adv12P:'Закхайм · Закхаймская кирха',
   adv12S:'Среда в Закхайме, полпути до Рождества. В пекарне у кирхи пекарь лепит пряники к праздникам, с пряностями, как делают в Торне. Для своих детей он печёт Кёнигсберг из теста: четыре куска земли и семь маленьких мостов из глазури. «Съедайте мост, когда переходите его, — говорит он. — Кто за одну прогулку съест все семь, получит последний кусок». Пока никто его не выиграл.',
   adv13T:'Набережная у Пакгауза',adv13P:'Северный берег · Пакгауз',
-  adv13S:'Четверг у Пакгауза, где каждую бочку и каждый тюк, что приходит вверх по Прегелю, взвешивают и облагают пошлиной. Над набережной скрипит таможенный кран. В конце своей книги молодой писарь ведёт собственную страницу. Северный берег: три моста. Ломзе: три. Форштадт: три. Кнайпхоф: эту строку он оставил пустой. «В другой раз», — говорит он и задувает свечу.'},
+  adv13S:'Четверг у Пакгауза, где каждую бочку и каждый тюк, что приходит вверх по Прегелю, взвешивают и облагают пошлиной. Над набережной скрипит таможенный кран. В конце своей книги молодой писарь ведёт собственную страницу. Северный берег: три моста. Ломзе: три. Форштадт: три. Кнайпхоф: эту строку он оставил пустой. «В другой раз», — говорит он и задувает свечу.',
+  adv14T:'Дверь латинской школы',adv14P:'Альтштадт · Альтштадтская школа',
+  adv14S:'Пятница в альтштадтской латинской школе. Между латинскими глаголами учитель задаёт мальчикам загадку, о которой говорит весь город: пройти по Кёнигсбергу и перейти каждый из семи мостов ровно один раз. Скрипят грифельные доски. Один мальчик начинает на Ломзе, другой у замка. Каждый раз один мост остаётся лишним. «Тогда старайтесь лучше», — говорит учитель, но улыбается.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1011,7 +1022,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv12T:'薩克海姆教堂旁',adv12P:'薩克海姆・薩克海姆教堂',
   adv12S:'星期三，薩克海姆，離聖誕節剛好過了一半。教堂旁的麵包店裡，麵包師正在為節日捏製薑餅，用的是托倫的香料配方。他為孩子們用麵團烤了一座柯尼斯堡：四塊陸地，七座糖霜小橋。「走過一座橋，就吃掉那座橋，」他說，「誰能一趟走下來把七座都吃掉，最後一塊就歸誰。」到現在還沒有人贏過。',
   adv13T:'海關倉庫碼頭',adv13P:'北岸・海關倉庫',
-  adv13S:'星期四，海關倉庫。每一桶、每一包沿普雷格爾河運上來的貨物，都要在這裡過秤、繳稅。海關的吊車在碼頭上方嘎吱作響。一位年輕的書記在帳簿最後幾頁，留了一頁給自己。北岸：三座橋。洛姆塞：三座。前城區：三座。克奈普霍夫：這一行他還空著。「改天吧。」他說，吹熄了蠟燭。'},
+  adv13S:'星期四，海關倉庫。每一桶、每一包沿普雷格爾河運上來的貨物，都要在這裡過秤、繳稅。海關的吊車在碼頭上方嘎吱作響。一位年輕的書記在帳簿最後幾頁，留了一頁給自己。北岸：三座橋。洛姆塞：三座。前城區：三座。克奈普霍夫：這一行他還空著。「改天吧。」他說，吹熄了蠟燭。',
+  adv14T:'拉丁學校的大門',adv14P:'舊城・舊城學校',
+  adv14S:'星期五，舊城的拉丁學校。在拉丁文動詞之間，老師給男孩們出了全城都在談論的那道謎題：走遍柯尼斯堡，七座橋每座恰好走一次。石板吱吱作響。一個男孩從洛姆塞出發，另一個從城堡旁出發。每一次，總是剩下一座橋。「那就再努力一點。」老師說，臉上卻帶著笑。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1041,7 +1054,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv12T:'ザックハイム教会のそば',adv12P:'ザックハイム・ザックハイム教会',
   adv12S:'水曜日、ザックハイム。クリスマスまでちょうど半分です。教会のそばのパン屋で、主人が祝日用のレープクーヘンを、トルンの流儀で香辛料をきかせて形作っています。子どもたちのために、生地でケーニヒスベルクを焼きました。四つの土地と、砂糖がけの小さな七つの橋。「橋を渡ったら、その橋を食べるんだ」と主人。「一度の散歩で七つ全部食べた者が、最後のひと切れをもらえる」。まだ誰も勝っていません。',
   adv13T:'パックホーフの河岸',adv13P:'北岸・パックホーフ',
-  adv13S:'木曜日、パックホーフ。プレーゲル川をさかのぼってくる樽や梱は、ひとつ残らずここで量られ、税をかけられます。税関のクレーンが河岸の上できしみます。若い書記は帳簿の最後に、自分だけのページを持っています。北岸、橋三つ。ロムゼ、三つ。フォアシュタット、三つ。クナイプホーフ、その行は空けたまま。「また今度」と言って、彼はろうそくを吹き消します。'},
+  adv13S:'木曜日、パックホーフ。プレーゲル川をさかのぼってくる樽や梱は、ひとつ残らずここで量られ、税をかけられます。税関のクレーンが河岸の上できしみます。若い書記は帳簿の最後に、自分だけのページを持っています。北岸、橋三つ。ロムゼ、三つ。フォアシュタット、三つ。クナイプホーフ、その行は空けたまま。「また今度」と言って、彼はろうそくを吹き消します。',
+  adv14T:'ラテン語学校の扉',adv14P:'アルトシュタット・アルトシュタット学校',
+  adv14S:'金曜日、アルトシュタットのラテン語学校。ラテン語の動詞の合間に、先生は町じゅうで話題のなぞを出します。ケーニヒスベルクを歩いて、七つの橋をどれもちょうど一度ずつ渡りなさい。石板がきしみます。ある少年はロムゼから、別の少年は城のそばから歩き始めます。でも毎回、橋がひとつ余ります。「では、もっとがんばりなさい」と先生。でもその顔は笑っています。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1071,7 +1086,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv12T:'자크하임 敎會 옆',adv12P:'자크하임 · 자크하임 敎會',
   adv12S:'水曜日, 자크하임입니다. 聖誕節까지 꼭 折半이 왔습니다. 敎會 옆 빵집에서 主人이 토룬式으로 香辛料를 넣은 名節 生薑과자를 빚고 있습니다. 아이들을 위해서는 반죽으로 쾨니히스베르크를 구웠습니다. 땅 네 조각과 설탕옷을 입힌 작은 다리 일곱 個. 「다리를 건널 때마다 그 다리를 먹으렴.」 主人이 말합니다. 「한 番 散策에 일곱 個를 다 먹는 사람이 마지막 조각을 갖는다.」 아직 아무도 이기지 못했습니다.',
   adv13T:'팍호프 埠頭',adv13P:'北쪽 江岸 · 팍호프',
-  adv13S:'木曜日, 팍호프입니다. 프레겔江을 거슬러 올라오는 술통과 짐짝은 모두 여기서 무게를 달고 稅金을 매깁니다. 稅關 起重機가 埠頭 위에서 삐걱거립니다. 젊은 書記는 帳簿 맨 뒤에 自己만의 한 張을 두고 있습니다. 北쪽 江岸: 다리 세 個. 롬제: 세 個. 포어슈타트: 세 個. 크나이프호프: 그 줄은 비워 두었습니다. 「다음에.」 그는 그렇게 말하고 촛불을 끕니다.'}};
+  adv13S:'木曜日, 팍호프입니다. 프레겔江을 거슬러 올라오는 술통과 짐짝은 모두 여기서 무게를 달고 稅金을 매깁니다. 稅關 起重機가 埠頭 위에서 삐걱거립니다. 젊은 書記는 帳簿 맨 뒤에 自己만의 한 張을 두고 있습니다. 北쪽 江岸: 다리 세 個. 롬제: 세 個. 포어슈타트: 세 個. 크나이프호프: 그 줄은 비워 두었습니다. 「다음에.」 그는 그렇게 말하고 촛불을 끕니다.',
+  adv14T:'라틴語 學校의 門',adv14P:'알트슈타트 · 알트슈타트 學校',
+  adv14S:'金曜日, 알트슈타트의 라틴語 學校입니다. 라틴語 動詞 사이사이에 先生님이 少年들에게 온 都市가 이야기하는 수수께끼를 냅니다. 쾨니히스베르크를 걸으며 일곱 다리를 모두 꼭 한 番씩 건너라. 石板이 삑삑 소리를 냅니다. 한 少年은 롬제에서, 다른 少年은 城 옆에서 出發합니다. 每番 다리 하나가 남습니다. 「그럼 더 애써 보거라.」 先生님은 그렇게 말하지만 웃고 있습니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
