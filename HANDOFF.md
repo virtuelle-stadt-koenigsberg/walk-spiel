@@ -104,7 +104,9 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 - **Code:** `ADVENT_DOORS`, `ADVENT` (strings, in `T_CHAIN`), `ADVENT_NOW`, `adventOpen()` in the first script; `ADV` (lanterns, card, `tick()`, `drawStars()`) just before `window.__kb`.
 - **Add a door:** push `{n,x,z,lx,lz}` to `ADVENT_DOORS` (`x,z` = trigger point, `lx,lz` = lantern) and add `adv{n}T`, `adv{n}P`, `adv{n}S` (title, place, story) to `ADVENT` in all eight languages. A day whose door is missing shows as a closed door.
 - **Test another date:** `__kb.advent.setDate('2026-12-05T09:00')` in the console. Lanterns follow the date; the greeting and walk-up card reset.
-- **Doors built:** 1 — the Dom's west portal, Kneiphof (eve of the first Sunday of Advent, 1 Dec 1736 was a Saturday).
+- **Doors built:**
+  - 1 — the Dom's west portal, Kneiphof (eve of the first Sunday of Advent, 1 Dec 1736 was a Saturday).
+  - 2 — the Altstadt Church's tower door (first Sunday of Advent, 2 Dec 1736; asks which bridge the player crossed from Door 1).
 
 ## 7. Known bugs and rough edges
 
@@ -121,7 +123,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 2–24 (see §6).
+- Advent doors 3–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
