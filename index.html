@@ -827,7 +827,8 @@ const ADVENT_DOORS=[
   {n:8,x:264,z:0,lx:259.5,lz:-6},           // the Lomse end of the Honey Bridge
   {n:9,x:-357,z:-288,lx:-358.6,lz:-281.5},  // the Steindamm church's tower door, in the lane on its west side
   {n:10,x:10,z:170,lx:16.5,lz:166},         // the Vorstadt Langgasse, south of the Green Bridge
-  {n:11,x:-120,z:-127,lx:-114.5,lz:-121.5}  // the Altstadt end of the Blacksmiths' Bridge
+  {n:11,x:-120,z:-127,lx:-114.5,lz:-121.5}, // the Altstadt end of the Blacksmiths' Bridge
+  {n:12,x:525,z:-285,lx:523.6,lz:-279}      // the Sackheim church's east door
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -855,7 +856,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv10T:'The Langgasse in the Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
   adv10S:'Monday on the Langgasse, the long main street of the Vorstadt. Bakers, carters and harness-makers are at work. Somewhere near here a harness-maker named Kant is stitching leather; his son Immanuel, the boy from the University gate, is at school. A baker’s apprentice counts the bridges off the south bank: the Green Bridge, the Giblets Bridge and the High Bridge. Three, odd like the Lomse and the north bank.',
   adv11T:'The end of the Blacksmiths’ Bridge',adv11P:'Altstadt · Blacksmiths’ Bridge',
-  adv11S:'Tuesday at the Altstadt end of the Blacksmiths’ Bridge. Hammers ring in the forges: the smiths are making runners for sledges and blades for skates, because the Pregel is starting to freeze at the edges. The boys can hardly wait. “When the ice is thick,” says one, “we can cross anywhere we like.” True, but then it would no longer be Herr Euler’s puzzle. His walker may cross the river only by the seven bridges.'},
+  adv11S:'Tuesday at the Altstadt end of the Blacksmiths’ Bridge. Hammers ring in the forges: the smiths are making runners for sledges and blades for skates, because the Pregel is starting to freeze at the edges. The boys can hardly wait. “When the ice is thick,” says one, “we can cross anywhere we like.” True, but then it would no longer be Herr Euler’s puzzle. His walker may cross the river only by the seven bridges.',
+  adv12T:'By the Sackheim church',adv12P:'Sackheim · Sackheimer Kirche',
+  adv12S:'Wednesday in the Sackheim, halfway to Christmas. In a bakery by the church the baker is shaping gingerbread for the holidays, spiced the way they do it in Thorn. For his children he bakes a Königsberg of dough: four pieces of land and seven little bridges of icing. “Eat a bridge each time you cross it,” he says. “Whoever eats all seven in one walk gets the last piece.” Nobody has won it yet.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -881,7 +884,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv10T:'Die Langgasse in der Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
   adv10S:'Montag auf der Langgasse, der langen Hauptstraße der Vorstadt. Bäcker, Fuhrleute und Riemer sind bei der Arbeit. Irgendwo hier in der Nähe näht ein Riemer namens Kant Leder; sein Sohn Immanuel, der Junge vom Universitätstor, ist in der Schule. Ein Bäckerlehrling zählt die Brücken vom Südufer: die Grüne Brücke, die Köttelbrücke und die Hohe Brücke. Drei, ungerade wie bei der Lomse und am Nordufer.',
   adv11T:'Am Ende der Schmiedebrücke',adv11P:'Altstadt · Schmiedebrücke',
-  adv11S:'Dienstag am altstädtischen Ende der Schmiedebrücke. In den Schmieden klingen die Hämmer: Die Schmiede machen Kufen für Schlitten und Eisen für Schlittschuhe, denn der Pregel beginnt an den Rändern zuzufrieren. Die Jungen können es kaum erwarten. „Wenn das Eis dick ist“, sagt einer, „können wir überall hinüber, wo wir wollen.“ Stimmt, aber dann wäre es nicht mehr Herrn Eulers Rätsel. Sein Spaziergänger darf den Fluss nur über die sieben Brücken queren.'},
+  adv11S:'Dienstag am altstädtischen Ende der Schmiedebrücke. In den Schmieden klingen die Hämmer: Die Schmiede machen Kufen für Schlitten und Eisen für Schlittschuhe, denn der Pregel beginnt an den Rändern zuzufrieren. Die Jungen können es kaum erwarten. „Wenn das Eis dick ist“, sagt einer, „können wir überall hinüber, wo wir wollen.“ Stimmt, aber dann wäre es nicht mehr Herrn Eulers Rätsel. Sein Spaziergänger darf den Fluss nur über die sieben Brücken queren.',
+  adv12T:'An der Sackheimer Kirche',adv12P:'Sackheim · Sackheimer Kirche',
+  adv12S:'Mittwoch auf dem Sackheim, auf halbem Weg nach Weihnachten. In einer Bäckerei bei der Kirche formt der Bäcker Pfefferkuchen für die Feiertage, gewürzt wie in Thorn. Für seine Kinder bäckt er ein Königsberg aus Teig: vier Stücke Land und sieben kleine Brücken aus Zuckerguss. „Esst eine Brücke, wenn ihr sie überquert“, sagt er. „Wer auf einem Weg alle sieben isst, bekommt das letzte Stück.“ Gewonnen hat es noch niemand.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -907,7 +912,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv10T:'La Langgasse de la Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
   adv10S:'Lundi sur la Langgasse, la longue grand-rue de la Vorstadt. Boulangers, charretiers et bourreliers sont à l’ouvrage. Quelque part près d’ici, un bourrelier nommé Kant coud du cuir ; son fils Immanuel, le garçon de la porte de l’université, est à l’école. Un apprenti boulanger compte les ponts qui quittent la rive sud : le Pont Vert, le Pont des Tripes et le Pont Haut. Trois, un nombre impair, comme pour la Lomse et la rive nord.',
   adv11T:'Au bout du Pont des Forgerons',adv11P:'Altstadt · Pont des Forgerons',
-  adv11S:'Mardi, au bout du Pont des Forgerons, côté Altstadt. Les marteaux sonnent dans les forges : les forgerons font des patins de traîneau et des lames de patins à glace, car le Pregel commence à geler sur les bords. Les garçons ont hâte. « Quand la glace sera épaisse, dit l’un d’eux, on pourra traverser où on voudra. » C’est vrai, mais alors ce ne serait plus l’énigme de M. Euler. Son promeneur ne peut traverser le fleuve que par les sept ponts.'},
+  adv11S:'Mardi, au bout du Pont des Forgerons, côté Altstadt. Les marteaux sonnent dans les forges : les forgerons font des patins de traîneau et des lames de patins à glace, car le Pregel commence à geler sur les bords. Les garçons ont hâte. « Quand la glace sera épaisse, dit l’un d’eux, on pourra traverser où on voudra. » C’est vrai, mais alors ce ne serait plus l’énigme de M. Euler. Son promeneur ne peut traverser le fleuve que par les sept ponts.',
+  adv12T:'Près de l’église du Sackheim',adv12P:'Sackheim · Église du Sackheim',
+  adv12S:'Mercredi au Sackheim, à mi-chemin de Noël. Dans une boulangerie près de l’église, le boulanger façonne du pain d’épices pour les fêtes, épicé comme on le fait à Thorn. Pour ses enfants, il cuit un Königsberg en pâte : quatre morceaux de terre et sept petits ponts de glaçage. « Mangez un pont chaque fois que vous le traversez, dit-il. Celui qui les mange tous les sept en une seule promenade aura le dernier morceau. » Personne ne l’a encore gagné.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -933,7 +940,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv10T:'Langgasse na Przedmieściu',adv10P:'Przedmieście · Vorstädtische Langgasse',
   adv10S:'Poniedziałek na Langgasse, długiej głównej ulicy Przedmieścia. Piekarze, woźnice i rymarze są przy pracy. Gdzieś niedaleko rymarz nazwiskiem Kant zszywa skórę; jego syn Immanuel, chłopiec spod bramy uniwersytetu, jest w szkole. Uczeń piekarski liczy mosty z południowego brzegu: Most Zielony, Most Flaczany i Most Wysoki. Trzy, nieparzyście, tak jak na Lomse i na północnym brzegu.',
   adv11T:'Przy końcu Mostu Kowalskiego',adv11P:'Stare Miasto · Most Kowalski',
-  adv11S:'Wtorek przy staromiejskim końcu Mostu Kowalskiego. W kuźniach dzwonią młoty: kowale robią płozy do sań i ostrza do łyżew, bo Pregoła zaczyna zamarzać przy brzegach. Chłopcy nie mogą się doczekać. „Kiedy lód będzie gruby — mówi jeden — przejdziemy, gdzie zechcemy”. To prawda, ale wtedy nie byłaby to już zagadka pana Eulera. Jego spacerowicz może przejść przez rzekę tylko siedmioma mostami.'},
+  adv11S:'Wtorek przy staromiejskim końcu Mostu Kowalskiego. W kuźniach dzwonią młoty: kowale robią płozy do sań i ostrza do łyżew, bo Pregoła zaczyna zamarzać przy brzegach. Chłopcy nie mogą się doczekać. „Kiedy lód będzie gruby — mówi jeden — przejdziemy, gdzie zechcemy”. To prawda, ale wtedy nie byłaby to już zagadka pana Eulera. Jego spacerowicz może przejść przez rzekę tylko siedmioma mostami.',
+  adv12T:'Przy kościele na Sackheimie',adv12P:'Sackheim · Kościół na Sackheimie',
+  adv12S:'Środa na Sackheimie, połowa drogi do Bożego Narodzenia. W piekarni przy kościele piekarz formuje pierniki na święta, przyprawione tak jak w Toruniu. Dla swoich dzieci piecze Królewiec z ciasta: cztery kawałki lądu i siedem małych mostów z lukru. „Zjedzcie most, kiedy przez niego przechodzicie — mówi. — Kto podczas jednego spaceru zje wszystkie siedem, dostanie ostatni kawałek”. Jeszcze nikt go nie wygrał.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -959,7 +968,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv10T:'Ланггассе в Форштадте',adv10P:'Форштадт · Форштадтская Ланггассе',
   adv10S:'Понедельник на Ланггассе, длинной главной улице Форштадта. Пекари, возчики и шорники за работой. Где-то здесь поблизости шорник по фамилии Кант шьёт кожу; его сын Иммануил, мальчик от ворот университета, сейчас в школе. Ученик пекаря считает мосты с южного берега: Зелёный мост, Потроховый мост и Высокий мост. Три — нечётно, как у Ломзе и на северном берегу.',
   adv11T:'У конца Кузнечного моста',adv11P:'Альтштадт · Кузнечный мост',
-  adv11S:'Вторник у альтштадтского конца Кузнечного моста. В кузницах звенят молоты: кузнецы куют полозья для саней и лезвия для коньков, ведь Прегель у берегов начинает замерзать. Мальчишки ждут не дождутся. «Когда лёд станет толстым, — говорит один, — перейдём где захотим». Это правда, но тогда это уже не была бы задача господина Эйлера. Его путник может переходить реку только по семи мостам.'},
+  adv11S:'Вторник у альтштадтского конца Кузнечного моста. В кузницах звенят молоты: кузнецы куют полозья для саней и лезвия для коньков, ведь Прегель у берегов начинает замерзать. Мальчишки ждут не дождутся. «Когда лёд станет толстым, — говорит один, — перейдём где захотим». Это правда, но тогда это уже не была бы задача господина Эйлера. Его путник может переходить реку только по семи мостам.',
+  adv12T:'У Закхаймской кирхи',adv12P:'Закхайм · Закхаймская кирха',
+  adv12S:'Среда в Закхайме, полпути до Рождества. В пекарне у кирхи пекарь лепит пряники к праздникам, с пряностями, как делают в Торне. Для своих детей он печёт Кёнигсберг из теста: четыре куска земли и семь маленьких мостов из глазури. «Съедайте мост, когда переходите его, — говорит он. — Кто за одну прогулку съест все семь, получит последний кусок». Пока никто его не выиграл.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -985,7 +996,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv10T:'前城區的長街',adv10P:'前城區・前城長街',
   adv10S:'星期一，前城長街，前城區那條長長的主街。麵包師、車夫和馬具匠都在幹活。附近某處，一位姓康德的馬具匠正在縫皮革；他的兒子伊曼努爾，就是大學校門前那個男孩，正在上學。一個麵包學徒數著離開南岸的橋：綠橋、內臟橋和高橋。三座，和洛姆塞、北岸一樣，是奇數。',
   adv11T:'鐵匠橋的橋頭',adv11P:'舊城・鐵匠橋',
-  adv11S:'星期二，鐵匠橋靠舊城的那一頭。鐵匠鋪裡錘聲叮噹：鐵匠們在打雪橇的滑板和冰鞋的冰刀，因為普雷格爾河的岸邊已經開始結冰了。男孩們等不及了。「等冰夠厚，」其中一個說，「我們想從哪裡過河都行。」沒錯，但那樣就不再是歐拉先生的謎題了。他謎題裡的行者只能走那七座橋過河。'},
+  adv11S:'星期二，鐵匠橋靠舊城的那一頭。鐵匠鋪裡錘聲叮噹：鐵匠們在打雪橇的滑板和冰鞋的冰刀，因為普雷格爾河的岸邊已經開始結冰了。男孩們等不及了。「等冰夠厚，」其中一個說，「我們想從哪裡過河都行。」沒錯，但那樣就不再是歐拉先生的謎題了。他謎題裡的行者只能走那七座橋過河。',
+  adv12T:'薩克海姆教堂旁',adv12P:'薩克海姆・薩克海姆教堂',
+  adv12S:'星期三，薩克海姆，離聖誕節剛好過了一半。教堂旁的麵包店裡，麵包師正在為節日捏製薑餅，用的是托倫的香料配方。他為孩子們用麵團烤了一座柯尼斯堡：四塊陸地，七座糖霜小橋。「走過一座橋，就吃掉那座橋，」他說，「誰能一趟走下來把七座都吃掉，最後一塊就歸誰。」到現在還沒有人贏過。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1011,7 +1024,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv10T:'フォアシュタットのラングガッセ',adv10P:'フォアシュタット・ラングガッセ',
   adv10S:'月曜日、フォアシュタットの長い目抜き通り、ラングガッセ。パン屋や御者、馬具職人が働いています。この近くのどこかで、カントという馬具職人が革を縫っています。息子のイマヌエル、あの大学の門の少年は、今は学校です。パン屋の見習いが南岸から出る橋を数えます。緑の橋、臓物橋、高い橋。三つ、ロムゼや北岸と同じく奇数です。',
   adv11T:'鍛冶屋橋のたもと',adv11P:'アルトシュタット・鍛冶屋橋',
-  adv11S:'火曜日、鍛冶屋橋のアルトシュタット側のたもと。鍛冶場では槌の音が響いています。プレーゲル川の岸辺が凍り始めたので、鍛冶屋たちはそりの滑り木やスケートの刃を作っているのです。少年たちは待ちきれません。「氷が厚くなったら、どこでも好きなところを渡れるぞ」とひとりが言います。その通り。でもそれでは、もうオイラー先生の謎ではありません。先生の旅人が川を渡れるのは、七つの橋だけなのです。'},
+  adv11S:'火曜日、鍛冶屋橋のアルトシュタット側のたもと。鍛冶場では槌の音が響いています。プレーゲル川の岸辺が凍り始めたので、鍛冶屋たちはそりの滑り木やスケートの刃を作っているのです。少年たちは待ちきれません。「氷が厚くなったら、どこでも好きなところを渡れるぞ」とひとりが言います。その通り。でもそれでは、もうオイラー先生の謎ではありません。先生の旅人が川を渡れるのは、七つの橋だけなのです。',
+  adv12T:'ザックハイム教会のそば',adv12P:'ザックハイム・ザックハイム教会',
+  adv12S:'水曜日、ザックハイム。クリスマスまでちょうど半分です。教会のそばのパン屋で、主人が祝日用のレープクーヘンを、トルンの流儀で香辛料をきかせて形作っています。子どもたちのために、生地でケーニヒスベルクを焼きました。四つの土地と、砂糖がけの小さな七つの橋。「橋を渡ったら、その橋を食べるんだ」と主人。「一度の散歩で七つ全部食べた者が、最後のひと切れをもらえる」。まだ誰も勝っていません。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1037,7 +1052,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv10T:'포어슈타트의 랑가세',adv10P:'포어슈타트 · 포어슈타트 랑가세',
   adv10S:'月曜日, 포어슈타트의 긴 큰길 랑가세입니다. 빵 굽는 이, 마부, 馬具匠이 일하고 있습니다. 이 近處 어딘가에서 칸트라는 馬具匠이 가죽을 꿰매고 있습니다. 그의 아들 임마누엘, 大學 正門의 그 少年은 學校에 있습니다. 빵집 見習生이 南岸에서 나가는 다리를 셉니다. 綠橋, 內臟橋, 高橋. 세 個, 롬제와 北쪽 江岸처럼 奇數입니다.',
   adv11T:'鍛冶橋 끝',adv11P:'알트슈타트 · 鍛冶橋',
-  adv11S:'火曜日, 鍛冶橋의 알트슈타트 쪽 끝입니다. 대장간마다 망치 소리가 울립니다. 프레겔江 가장자리가 얼기 始作해서, 대장장이들이 썰매 날과 스케이트 날을 만들고 있습니다. 少年들은 기다릴 수가 없습니다. 「얼음이 두꺼워지면 아무 데로나 건널 수 있어.」 한 아이가 말합니다. 맞는 말이지만, 그러면 더는 오일러 先生의 수수께끼가 아닙니다. 그의 나그네는 오직 일곱 다리로만 江을 건널 수 있습니다.'}};
+  adv11S:'火曜日, 鍛冶橋의 알트슈타트 쪽 끝입니다. 대장간마다 망치 소리가 울립니다. 프레겔江 가장자리가 얼기 始作해서, 대장장이들이 썰매 날과 스케이트 날을 만들고 있습니다. 少年들은 기다릴 수가 없습니다. 「얼음이 두꺼워지면 아무 데로나 건널 수 있어.」 한 아이가 말합니다. 맞는 말이지만, 그러면 더는 오일러 先生의 수수께끼가 아닙니다. 그의 나그네는 오직 일곱 다리로만 江을 건널 수 있습니다.',
+  adv12T:'자크하임 敎會 옆',adv12P:'자크하임 · 자크하임 敎會',
+  adv12S:'水曜日, 자크하임입니다. 聖誕節까지 꼭 折半이 왔습니다. 敎會 옆 빵집에서 主人이 토룬式으로 香辛料를 넣은 名節 生薑과자를 빚고 있습니다. 아이들을 위해서는 반죽으로 쾨니히스베르크를 구웠습니다. 땅 네 조각과 설탕옷을 입힌 작은 다리 일곱 個. 「다리를 건널 때마다 그 다리를 먹으렴.」 主人이 말합니다. 「한 番 散策에 일곱 個를 다 먹는 사람이 마지막 조각을 갖는다.」 아직 아무도 이기지 못했습니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}

@@ -116,6 +116,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 9 — the Steindamm church's tower door, in the lane on its west side (second Sunday of Advent, 9 Dec 1736; Gospel of signs in sun, moon and stars; a breather: the boy counts stars instead of bridges).
   - 10 — the Vorstadt Langgasse, south of the Green Bridge (Monday 10 Dec 1736; Kant's father, a harness-maker, works nearby; three bridges off the south bank, odd again).
   - 11 — the Altstadt end of the Blacksmiths' Bridge (Tuesday 11 Dec 1736; smiths forge sledge runners and skates as the Pregel starts to freeze; on ice you could cross anywhere, but Euler's walker uses only the seven bridges).
+  - 12 — the Sackheim church's east door (Wednesday 12 Dec 1736, halfway; a baker's gingerbread Königsberg: eat each bridge as you cross it, all seven in one walk wins the last piece; nobody has won it yet).
 
 ## 7. Known bugs and rough edges
 
@@ -132,7 +133,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 12–24 (see §6).
+- Advent doors 13–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
