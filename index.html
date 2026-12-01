@@ -2727,11 +2727,14 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
       else if(!n.stand){
         if(n.pause>0)n.pause-=dt;
         else if((n.blk=aheadBlocked(n,n.p.ux*n.dir,n.p.uz*n.dir))){n.pause=0.25+R()*0.35;
-          if(n.blk===2){const p=n.p,lim=p.bridge?Math.max(0,(p.bridge.W-2.4)/2):Math.max(0,p.hw-1.2);n.lat=clamp(n.lat+n.dir*0.5,-lim,lim);}}
-        else{const p=n.p;n.t+=n.dir*n.sp*dt;
+          if(n.blk===2){const p=n.p,lim=p.bridge?Math.max(0,(p.bridge.W-2.4)/2):Math.max(0,p.hw-1.2);n.lat=clamp(n.lat+n.dir*0.5,-lim,lim);}
+          // in a narrow lane there may be no room to step aside: after about three seconds held up, turn back the other way
+          if((n.held=(n.held||0)+1)>7){n.dir*=-1;n.held=0;}}
+        else{const p=n.p;n.held=0;n.t+=n.dir*n.sp*dt;
           if(n.t<0||n.t>p.len){const had=n.porter&&(n.dir===1)===n.carryIn;n.dir*=-1;n.t=clamp(n.t,0,p.len);if(n.porter)startXfer(n,n.t>0,had);else if(R()<.35)n.pause=1+R()*4;}
           const x=p.ax+p.ux*n.t-p.uz*n.lat;let z=p.az+p.uz*n.t+p.ux*n.lat;
-          if(!p.bridge&&!p.pier&&sdWater(x,z)<1.2){n.dir*=-1;n.t+=n.dir*n.sp*dt*2;}else{n.x=x;n.z=z;}
+          // at the water's edge turn back, and step back until on dry ground (a walker that starts over the water must not flicker on the spot)
+          if(!p.bridge&&!p.pier&&sdWater(x,z)<1.2){n.dir*=-1;for(let k=0;k<40&&n.t>=0&&n.t<=p.len;k++){n.t+=n.dir*0.5;if(sdWater(p.ax+p.ux*n.t-p.uz*n.lat,p.az+p.uz*n.t+p.ux*n.lat)>=1.2)break;}n.t=clamp(n.t,0,p.len);}else{n.x=x;n.z=z;}
           n.yaw=Math.atan2(p.ux*n.dir,p.uz*n.dir);moving=true;if(R()<dt*0.02)n.pause=2+R()*5;}
         if(n.p.bridge){const l=bLocal(n.p.bridge,n.x,n.z);n.y=deckY(n.p.bridge,clamp(l.t,-n.p.bridge.L/2,n.p.bridge.L/2));}else if(n.p.pier)n.y=Math.max(groundH(n.x,n.z),n.p.pier.y);else n.y=groundH(n.x,n.z);
       }else if(!n.y){n.y=groundH(n.x,n.z);}
