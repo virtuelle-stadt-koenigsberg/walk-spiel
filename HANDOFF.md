@@ -122,6 +122,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 15 — the Altstadt market, by the old town hall (Stadtgericht) (Saturday 15 Dec 1736; an apple-seller: a walk has one beginning and one end, and only there may a bridge be left without a partner).
   - 16 — the Vorstadt end of the Giblets Bridge (third Sunday of Advent, 16 Dec 1736; a Danzig traveller: Mayor Ehler wrote to Euler this spring and Euler replied (real letters, March–April 1736); the answer itself is kept for later).
   - 17 — the Löbenicht end of the Wooden Bridge (Monday 17 Dec 1736; a master carpenter: give me timber for an eighth bridge and I'll make your walk possible, which is true, since an eighth bridge leaves two odd lands).
+  - 18 — the Rossgarten market (Tuesday 18 Dec 1736; first snow; a girl never steps in her own tracks: the rule of the bridges; no new hint).
 
 ## 7. Known bugs and rough edges
 
@@ -138,7 +139,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 18–24 (see §6).
+- Advent doors 19–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
