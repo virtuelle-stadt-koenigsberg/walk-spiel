@@ -362,26 +362,66 @@ const KNEIP_EXT=[[-185,-40],[-160,-66],[-120,-76],[-60,-84],[0,-87],[100,-87],[1
 function sdKneipExt(x,z){if(x<-195||x>215||z<-100||z>0)return 99;const P=KNEIP_EXT;let inside=false,d=1e9;
   for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,az]=P[j],[bx,bz]=P[i];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside;
     const dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(ax+dx*t-x,az+dz*t-z));}return inside?-d:d;}
+// Widths after Merian's engraving of Königsberg: main streets 8 m, side streets 6 m, lanes 5 m; the Vorstädtische Langgasse stays broad (14 m)
 const STREETS=[
   // Kneiphof
-  {hw:5,p:[[-195,0],[205,0]]},{hw:6,p:[[10,-84],[10,70]]},{hw:4,name:'collegium',p:[[75,-58],[131,-58]]},{hw:5,p:[[-120,-74],[-110,62]]},{hw:9,p:[[84,-50],[84,-6]]},
+  {hw:4,p:[[-195,0],[205,0]]},{hw:4.5,p:[[10,-84],[10,70]]},{hw:3,name:'collegium',p:[[75,-58],[131,-58]]},{hw:4,p:[[-120,-74],[-110,62]]},{hw:6,p:[[84,-50],[84,-6]]},
   // North bank: Altstadt, Löbenicht, castle
-  {hw:5,p:[[-480,-138],[200,-138],[360,-152],[650,-168]]},
-  {hw:5,p:[[-120,-118],[-120,-370]]},{hw:6,p:[[10,-125],[10,-236]]},{hw:14,p:[[-10,-248],[162,-248]]},
-  {hw:5,p:[[-480,-205],[10,-205]]},{hw:5,p:[[157,-205],[650,-215]]},
-  {hw:5,p:[[310,-120],[310,-375]]},{hw:5,p:[[-260,-140],[-260,-375]]},{hw:4.5,p:[[-380,-140],[-380,-375]]},
-  {hw:4.5,p:[[450,-158],[450,-375]]},{hw:5,p:[[-480,-375],[650,-375]]},{hw:4.5,p:[[560,-162],[560,-375]]},
-  {hw:5,p:[[162,-200],[162,-375]]},{hw:4,p:[[-120,-300],[0,-300]]},{hw:5,p:[[-227,-134],[-227,-98]]},
+  {hw:4,p:[[-480,-138],[200,-138],[360,-152],[650,-168]]},
+  {hw:4,p:[[-120,-118],[-120,-370]]},{hw:4,p:[[10,-125],[10,-236]]},{hw:14,p:[[-10,-248],[162,-248]]},
+  {hw:3,p:[[-480,-205],[10,-205]]},{hw:3,p:[[157,-205],[650,-215]]},
+  {hw:4,p:[[310,-120],[310,-375]]},{hw:3,p:[[-260,-140],[-260,-375]]},{hw:3,p:[[-380,-140],[-380,-375]]},
+  {hw:4,p:[[450,-158],[450,-375]]},{hw:3,p:[[-480,-375],[650,-375]]},{hw:3,p:[[560,-162],[560,-375]]},
+  {hw:4,p:[[162,-200],[162,-375]]},{hw:3,p:[[-120,-300],[0,-300]]},{hw:3,p:[[-227,-134],[-227,-98]]},
   // South bank: Vorstadt
-  {hw:5,p:[[-480,140],[240,140],[360,150],[650,158]]},
-  {hw:5,p:[[-110,122],[-110,400]]},{hw:7,name:'langgasse',p:[[10,128],[10,420]]},{hw:5,p:[[420,140],[420,385]]},
-  {hw:5,p:[[-480,240],[650,240]]},{hw:5,p:[[-480,340],[650,340]]},
-  {hw:4.5,p:[[-250,140],[-250,400]]},{hw:4.5,p:[[150,140],[150,400]]},{hw:4.5,p:[[260,141.7],[260,400]]},
-  {hw:4.5,p:[[-370,140],[-370,385]]},{hw:4.5,p:[[560,156],[560,385]]},
+  {hw:4,p:[[-480,140],[240,140],[360,150],[650,158]]},
+  {hw:4,p:[[-110,122],[-110,400]]},{hw:7,name:'langgasse',p:[[10,128],[10,420]]},{hw:4,p:[[420,140],[420,385]]},
+  {hw:3,p:[[-480,240],[650,240]]},{hw:3,p:[[-480,340],[650,340]]},
+  {hw:3,p:[[-250,140],[-250,400]]},{hw:3,p:[[150,140],[150,400]]},{hw:3,p:[[260,141.7],[260,400]]},
+  {hw:3,p:[[-370,140],[-370,385]]},{hw:3,p:[[560,156],[560,385]]},
   // Lomse
-  {hw:5,p:[[250,0],[700,0]]},{hw:5,p:[[310,-63],[310,0]]},{hw:5,p:[[420,0],[420,74]]},{hw:4.5,p:[[550,-60],[550,64]]},
+  {hw:4,p:[[250,0],[700,0]]},{hw:4,p:[[310,-63],[310,0]]},{hw:4,p:[[420,0],[420,74]]},{hw:3,p:[[550,-60],[550,64]]},
   // Lastadie quay in front of the Speicher, with a lane up to the main street
-  {hw:4,p:[[-460,-46],[-271.5,-46]]},{hw:4.5,p:[[-276,-42],[-276,-134]]}
+  {hw:4,p:[[-460,-46],[-271.5,-46]]},{hw:3,p:[[-276,-42],[-276,-134]]},
+  // Narrow lanes between the streets, clipped around water, landmarks and markets (the Lomse east of the channel stays fields and orchards)
+  {hw:2.5,lane:1,p:[[-440,-140],[-440,-375]]},
+  {hw:2.5,lane:1,p:[[-320,-140],[-320,-274]]},
+  {hw:2.5,lane:1,p:[[-320,-306],[-320,-375]]},
+  {hw:2.5,lane:1,p:[[-190,-140],[-190,-375]]},
+  {hw:2.5,lane:1,p:[[-60,-140],[-60,-224]]},
+  {hw:2.5,lane:1,p:[[-60,-264],[-60,-375]]},
+  {hw:2.5,lane:1,p:[[236,-150],[236,-304]]},
+  {hw:2.5,lane:1,p:[[380,-155],[380,-375]]},
+  {hw:2.5,lane:1,p:[[505,-160],[505,-268]]},
+  {hw:2.5,lane:1,p:[[505,-300],[505,-375]]},
+  {hw:2.5,lane:1,p:[[605,-165],[605,-375]]},
+  {hw:2.5,lane:1,p:[[-480,-172],[12,-172]]},
+  {hw:2.5,lane:1,p:[[112,-172],[650,-172]]},
+  {hw:2.5,lane:1,p:[[-480,-290],[-360,-290]]},
+  {hw:2.5,lane:1,p:[[-294,-290],[-16,-290]]},
+  {hw:2.5,lane:1,p:[[156,-290],[463,-290]]},
+  {hw:2.5,lane:1,p:[[528,-290],[650,-290]]},
+  {hw:2.5,lane:1,p:[[-480,-338],[-16,-338]]},
+  {hw:2.5,lane:1,p:[[238,-338],[650,-338]]},
+  {hw:2.5,lane:1,p:[[-173,-45],[54,-45]]},
+  {hw:2.5,lane:1,p:[[-168,40],[14,40]]},
+  {hw:2.5,lane:1,p:[[50,40],[185,40]]},
+  {hw:2.5,lane:1,p:[[-55,-79],[-55,59]]},
+  {hw:2.5,lane:1,p:[[125,-4],[125,53]]},
+  {hw:2.5,lane:1,p:[[-165,-40],[-165,42]]},
+  {hw:2.5,lane:1,p:[[-430,140],[-430,387]]},
+  {hw:2.5,lane:1,p:[[-310,140],[-310,400]]},
+  {hw:2.5,lane:1,p:[[-180,140],[-180,400]]},
+  {hw:2.5,lane:1,p:[[-50,140],[-50,400]]},
+  {hw:2.5,lane:1,p:[[80,140],[80,400]]},
+  {hw:2.5,lane:1,p:[[205,140],[205,400]]},
+  {hw:2.5,lane:1,p:[[340,150],[340,400]]},
+  {hw:2.5,lane:1,p:[[490,155],[490,400]]},
+  {hw:2.5,lane:1,p:[[610,158],[610,361]]},
+  {hw:2.5,lane:1,p:[[-480,190],[650,190]]},
+  {hw:2.5,lane:1,p:[[-480,290],[650,290]]},
+  {hw:2.5,lane:1,p:[[-421,390],[541,390]]},
+  {hw:2.5,lane:1,p:[[255,-45],[500,-45]]}
 ];
 /* City walls: the bastioned ring of 1626–1634, drawn as a rounded rectangle (superellipse) around the whole town.
    wallG(x,z) is 1 on the wall line, below 1 inside. The gates are shut: nobody leaves the city. */
@@ -403,7 +443,7 @@ const GATES=[['steindamm',-480,-138,-1,0],['tragheim',-120,-370,0,-1],['ross',16
       b[0]=a[0]+(b[0]-a[0])*lo;b[1]=a[1]+(b[1]-a[1])*lo;break;}}
   // the ring road (Wallgasse) just inside the ramparts
   const ring=[];for(let i=0;i<=120;i++){const q=wallPt(i/120*Math.PI*2,WALL.ring);ring.push([q.x,q.z]);}
-  STREETS.push({hw:5,name:'ring',p:ring});})();
+  STREETS.push({hw:3.5,name:'ring',p:ring});})();
 /* Market squares (cobbled) with statues honouring the scientists of the age */
 const MARKETS=[
   {key:'kneip',r:[56,92,-54,-4.5],st:[{who:'goldbach',x:68,z:-31,yaw:-Math.PI/2,item:'scroll'}]},
@@ -1812,7 +1852,7 @@ R.seed(10001);const houses=[],trees=[];
 for(let gx=-720;gx<800;gx+=10)for(let gz=-500;gz<490;gz+=10){
   R.seed(((gx+1000)*73856093)^((gz+1000)*19349663)^10001);
   const cx=gx+5,cz=gz+5;if(!inCity(cx,cz))continue;
-  const ns=nearestStreet(cx,cz);if(ns.d<5.5)continue;
+  const ns=nearestStreet(cx,cz);if(ns.d<4.6)continue;
   if(LANDMARKS.some(l=>inRect(cx,cz,l.ex,0)))continue;
   if(inMarket(cx,cz,5))continue;
   if(nearBridge(cx,cz,7))continue;
@@ -1824,8 +1864,16 @@ for(let gx=-720;gx<800;gx+=10)for(let gz=-500;gz<490;gz+=10){
     const w=7.4+R()*1.8,d=8.6+R()*1.0;const along=Math.abs(Math.sin(th))<0.5;
     const hx=along?w/2:d/2,hz=along?d/2:w/2;
     const lg=ns.s.name==='langgasse'&&ns.d<10;const pl=lg?R()<0.8:R()<0.36;const h=lg?12+R()*5:pl?9.5+R()*4.5:7.2+R()*5;
-    const y=minGround(cx-hx,cx+hx,cz-hz,cz+hz)-0.25;
-    const rh=w*(0.75+R()*0.3);const hs={x:cx,z:cz,th,w,d,h,y,pl,rh,hx,hz};houses.push(hs);addSolid(cx,cz,hx,hz,y+h+rh);grid.get(Math.floor(cx/10)+','+Math.floor(cz/10)).slice(-1)[0].house=hs;
+    // the front row moves up to the street, its front about 0.8 m from the paving, as in the old town; it backs off if that would touch
+    // another street, a landmark, a market, a bridge, the river or a house already placed
+    let x=cx,z=cz;if(ns.d<14.6){const want=ns.d-((fx?hx:hz)+0.8);
+      const fits=(px,pz)=>{for(const[a,b]of[[-hx,-hz],[hx,-hz],[-hx,hz],[hx,hz],[0,-hz],[0,hz],[-hx,0],[hx,0]]){const qx=px+a,qz=pz+b;
+          if(nearestStreet(qx,qz).d<0.2||LANDMARKS.some(l=>inRect(qx,qz,l.ex,0))||inMarket(qx,qz,0.5)||nearBridge(qx,qz,4)||sdWater(qx,qz)<1)return false;}
+        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=grid.get((Math.floor(px/10)+i)+','+(Math.floor(pz/10)+j));if(a)for(const o of a)if(Math.abs(px-o.x)<hx+o.hx-0.1&&Math.abs(pz-o.z)<hz+o.hz-0.1)return false;}
+        return true;};
+      if(want>0.3)for(const k of[1,0.66,0.33]){const px=cx+fx*want*k,pz=cz+fz*want*k;if(fits(px,pz)){x=px;z=pz;break;}}}
+    const y=minGround(x-hx,x+hx,z-hz,z+hz)-0.25;
+    const rh=w*(0.75+R()*0.3);const hs={x,z,th,w,d,h,y,pl,rh,hx,hz};houses.push(hs);addSolid(x,z,hx,hz,y+h+rh);grid.get(Math.floor(x/10)+','+Math.floor(z/10)).slice(-1)[0].house=hs;
   }else if(R()<0.42){const x=cx+(R()-.5)*5,z=cz+(R()-.5)*5;trees.push({x,z,y:groundH(x,z)});addSolid(x,z,.45,.45,groundH(x,z)+7);}
 }
 for(let gx=-1150;gx<1150;gx+=13)for(let gz=-780;gz<780;gz+=13){const x=gx+R()*9,z=gz+R()*9;if(wallG(x,z)<1.1||R()>0.05||sdWater(x,z)<5)continue;trees.push({x,z,y:groundH(x,z)});addSolid(x,z,.45,.45,groundH(x,z)+7);}
@@ -2568,7 +2616,7 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
       coat:kind==='man'?pick(MEN):kind==='woman'?pick(GOWN):kind==='burgher'?pick(BCOAT):pick(SILK),vest:kind==='burgher'?pick(VEST):pick(PETTI),leg:kind==='man'?pick(BREECH):STOCK,x:gx+Math.cos(a)*1.1,z:gz+Math.sin(a)*1.1,y:0,yaw:Math.atan2(-Math.cos(a),-Math.sin(a)),pause:0};
       npcs.push(n);}});
   // squads of Prussian soldiers (4-8 men, two files) marching in step on the wider streets
-  const squads=[];const long=paths.filter(p=>!p.bridge&&p.hw>=5&&p.hw<=6&&p.len>=80&&inCity(p.ax+p.ux*p.len/2,p.az+p.uz*p.len/2));
+  const squads=[];const long=paths.filter(p=>!p.bridge&&p.hw>=4&&p.hw<=6&&p.len>=80&&inCity(p.ax+p.ux*p.len/2,p.az+p.uz*p.len/2));
   [4,6,8,4,6,4,8].forEach((size,si)=>{const p=long[(si*5+3)%long.length];const rows=size/2;const half=(rows-1)*0.8+1;
     const sq={p,t:half+R()*(p.len-2*half),dir:R()<.5?1:-1,sp:1.35,ph:0,halt:0,half,members:[]};
     for(let k=0;k<size;k++){const r=Math.floor(k/2),c=k%2;const n={kind:'soldier',squad:sq,ra:(r-(rows-1)/2)*1.6,la:(c-0.5)*1.3,sc:0.97+R()*0.06,
@@ -2713,11 +2761,11 @@ const horseUpdate=(function(){
   for(const c of cand){if(spots.length>=12)break;if(spots.every(s=>Math.hypot(s.x-c.x,s.z-c.z)>110))spots.push(c);}
   for(const sp of spots)horses.push({x:sp.x,z:sp.z,y:0,yaw:sp.yaw,energy:1,coat:pick(COATS),cloth:pick(CLOTH),ph:R()*6,onGrass:true,patrol:null,warned:false});
   // mounted patrols: pairs of dragoons (light blue) and cuirassiers (white, black breastplate)
-  const pats=[];const long=SSEG.filter(s=>s.hw>=5&&s.hw<=6&&s.len>=150&&inCity(s.ax+s.ux*s.len/2,s.az+s.uz*s.len/2));
+  const pats=[];const long=SSEG.filter(s=>s.hw>=4&&s.hw<=6&&s.len>=150&&inCity(s.ax+s.ux*s.len/2,s.az+s.uz*s.len/2));
   for(let k=0;k<5&&long.length;k++){const p=long[(k*7+2)%long.length];const pt={p,t:20+R()*(p.len-40),dir:R()<.5?1:-1,sp:3.4,halt:0,ph:R()*6,kind:k%2?'cuirassier':'dragoon',moving:true};pats.push(pt);
     for(const lat of[-1.1,1.1])horses.push({x:0,z:0,y:0,yaw:0,energy:1,coat:pick(DARK),cloth:pt.kind==='dragoon'?C('#7b2230'):C('#1b2d55'),ph:0,patrol:pt,lat,onGrass:false});}
   // Crown Prince Frederick (24) wanders through town on a grey horse, leading an escort of four dragoons in two files
-  const FR=SSEG.filter(s=>s.hw>=4.5&&s.hw<=7&&inCity(s.ax+s.ux*s.len/2,s.az+s.uz*s.len/2));
+  const FR=SSEG.filter(s=>s.hw>=4&&s.hw<=7&&inCity(s.ax+s.ux*s.len/2,s.az+s.uz*s.len/2));
   const fz={kind:'fritz',sp:3.0,halt:0,ph:0,moving:true,trail:[],dir:1,turnIn:8};
   {const c=FR.filter(q=>q.len>=150);const p0=c.find(q=>Math.abs(q.az+138)<4&&Math.abs(q.uz)<0.2)||c[0]||FR[0];fz.p=p0;fz.t=Math.min(p0.len-20,Math.max(20,p0.len*0.6));
    for(let d=14;d>=0;d-=0.3){const tt=fz.t-fz.dir*d;fz.trail.push({x:p0.ax+p0.ux*tt,z:p0.az+p0.uz*tt});}}

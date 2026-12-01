@@ -54,6 +54,8 @@ Line numbers are for `index.htm` v76 and will drift. The main script has its own
 | 3034–3088 | **Player controls**: keyboard, mouse, touch stick |
 | 3089–3205 | Static-mesh batching, frame loop, `window.__kb` debug handle |
 
+**Streets (Dec 2026):** after Merian's engraving of Königsberg, streets are narrow and dense: main streets `hw:4` (8 m), side streets `hw:3`, generated lanes `hw:2.5, lane:1` (clipped around water, landmarks and markets; the Lomse east of the channel is left as fields), the Vorstädtische Langgasse `hw:7`, the Schlossplatz `hw:14`. The front row of houses moves up to about 0.8 m from the paving, unless that would touch another street, a landmark, a market, a bridgehead (4 m), the river or a house. Patrols, squads and the Crown Prince ride on streets with `hw` 4–6 (4–7 for the prince).
+
 ## 3. Dependencies
 
 | What | Version | Loaded from |
