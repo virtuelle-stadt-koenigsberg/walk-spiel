@@ -1852,8 +1852,10 @@ function pavedAt(x,z,skipSeg,skipRect){for(const o of SSEG){if(o!==skipSeg&&onSe
 await nextFrame();
 /* ---------------- Houses & trees on lots ---------------- */
 const grid=new Map();
-// does a round body of radius r at (x,z) touch the box (centre o.x,o.z, half sizes o.hx,o.hz)? corners are rounded
-function boxHit(x,z,o,r){const dx=Math.max(Math.abs(x-o.x)-o.hx,0),dz=Math.max(Math.abs(z-o.z)-o.hz,0);return dx*dx+dz*dz<r*r;}
+// does a round body of radius r at (x,z) touch the box (centre o.x,o.z, half sizes o.hx,o.hz)? corners are rounded.
+// A turned house (on a bent street) is tested in its own frame: half sizes o.lx,o.lz, turned by o.c,o.s (cos and sin of its heading)
+function boxHit(x,z,o,r){let ax=x-o.x,az=z-o.z,hx=o.hx,hz=o.hz;if(o.lx!==undefined){const u=ax*o.c-az*o.s;az=ax*o.s+az*o.c;ax=u;hx=o.lx;hz=o.lz;}
+  const dx=Math.max(Math.abs(ax)-hx,0),dz=Math.max(Math.abs(az)-hz,0);return dx*dx+dz*dz<r*r;}
 function addSolid(x,z,hx,hz,top){const k=Math.floor(x/10)+','+Math.floor(z/10);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push({x,z,hx,hz,top:top===undefined?1e9:top});}
 const inRect=(x,z,r,m)=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m;
 function nearBridge(x,z,m){for(const b of BR){const l=bLocal(b,x,z);if(Math.abs(l.t)<b.L/2+m&&Math.abs(l.s)<b.W/2+m)return true;}return false;}
@@ -1875,14 +1877,30 @@ for(let gx=-720;gx<800;gx+=10)for(let gz=-500;gz<490;gz+=10){
     const lg=ns.s.name==='langgasse'&&ns.d<10;const pl=lg?R()<0.8:R()<0.36;const h=lg?12+R()*5:pl?9.5+R()*4.5:7.2+R()*5;
     // the front row moves up to the street, its front about 0.8 m from the paving, as in the old town; it backs off if that would touch
     // another street, a landmark, a market, a bridge, the river or a house already placed
-    let x=cx,z=cz;if(ns.d<14.6){const want=ns.d-((fx?hx:hz)+0.8);
-      const fits=(px,pz)=>{for(const[a,b]of[[-hx,-hz],[hx,-hz],[-hx,hz],[hx,hz],[0,-hz],[0,hz],[-hx,0],[hx,0]]){const qx=px+a,qz=pz+b;
-          if(nearestStreet(qx,qz).d<0.2||LANDMARKS.some(l=>inRect(qx,qz,l.ex,0))||inMarket(qx,qz,0.5)||nearBridge(qx,qz,4)||sdWater(qx,qz)<1)return false;}
-        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=grid.get((Math.floor(px/10)+i)+','+(Math.floor(pz/10)+j));if(a)for(const o of a)if(Math.abs(px-o.x)<hx+o.hx-0.1&&Math.abs(pz-o.z)<hz+o.hz-0.1)return false;}
-        return true;};
-      if(want>0.3)for(const k of[1,0.66,0.33]){const px=cx+fx*want*k,pz=cz+fz*want*k;if(fits(px,pz)){x=px;z=pz;break;}}}
-    const y=minGround(x-hx,x+hx,z-hz,z+hz)-0.25;
-    const rh=w*(0.75+R()*0.3);const hs={x,z,th,w,d,h,y,pl,rh,hx,hz};houses.push(hs);addSolid(x,z,hx,hz,y+h+rh);grid.get(Math.floor(x/10)+','+Math.floor(z/10)).slice(-1)[0].house=hs;
+    // On a bent street (not square to the grid) the front-row house turns to face it; if a turned house does not fit, it stays square.
+    // hx,hz are always the house's world-aligned bounds; a turned house also keeps its own half sizes (lx,lz) and turn (c,s) for collisions.
+    let x=cx,z=cz,TH=th,ex=hx,ez=hz,turn=null;if(ns.d<14.6){
+      let nx=ns.px-cx,nz=ns.pz-cz;{const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;}
+      const opts=[];if(Math.abs(ns.s.ux)>0.03&&Math.abs(ns.s.uz)>0.03)opts.push({th:Math.atan2(nx,nz)+(eaves?Math.PI/2:0),dx:nx,dz:nz,depth:eaves?w/2:d/2});
+      opts.push({th,dx:fx,dz:fz,depth:fx?hx:hz,square:true});
+      search:for(const o of opts){const c=Math.cos(o.th),s=Math.sin(o.th),bx=o.square?hx:Math.abs(c)*w/2+Math.abs(s)*d/2,bz=o.square?hz:Math.abs(s)*w/2+Math.abs(c)*d/2;
+        const pts=[];for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]]){const lx=a*w/2,lz=b*d/2;pts.push(o.square?[a*hx,b*hz]:[lx*c+lz*s,-lx*s+lz*c]);}
+        const fits=(px,pz)=>{for(const[a,b]of pts){const qx=px+a,qz=pz+b;
+            if(nearestStreet(qx,qz).d<0.2||LANDMARKS.some(l=>inRect(qx,qz,l.ex,0))||inMarket(qx,qz,0.5)||nearBridge(qx,qz,4)||sdWater(qx,qz)<1)return false;}
+          for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=grid.get((Math.floor(px/10)+i)+','+(Math.floor(pz/10)+j));if(a)for(const q of a)if(Math.abs(px-q.x)<bx+q.hx-0.1&&Math.abs(pz-q.z)<bz+q.hz-0.1)return false;}
+          return true;};
+        const want=ns.d-(o.depth+0.8);
+        for(const k of want>0.3?[1,0.66,0.33,0]:[0]){const px=cx+o.dx*Math.max(0,want)*k,pz=cz+o.dz*Math.max(0,want)*k;
+          if((o.square&&k===0)||fits(px,pz)){x=px;z=pz;TH=o.th;ex=bx;ez=bz;turn=o.square?null:{lx:w/2,lz:d/2,c,s};break search;}}}}
+    // a square house must not cut into a turned one placed before it; if it would, the plot stays open
+    if(!turn){let hit=false;for(let i=-2;i<=2&&!hit;i++)for(let j=-2;j<=2&&!hit;j++){const a=grid.get((Math.floor(x/10)+i)+','+(Math.floor(z/10)+j));if(a)for(const q of a){if(q.lx===undefined)continue;
+        for(const[u,v]of[[0,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]])if(boxHit(x+u*ex,z+v*ez,q,0.05)){hit=true;break;}
+        if(!hit)for(const[u,v]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const lx=u*q.lx,lz=v*q.lz;if(Math.abs(q.x+lx*q.c+lz*q.s-x)<ex&&Math.abs(q.z-lx*q.s+lz*q.c-z)<ez){hit=true;break;}}
+        if(hit)break;}}
+      if(hit)continue;}
+    const y=minGround(x-ex,x+ex,z-ez,z+ez)-0.25;
+    const rh=w*(0.75+R()*0.3);const hs={x,z,th:TH,w,d,h,y,pl,rh,hx:ex,hz:ez};if(turn)Object.assign(hs,turn);houses.push(hs);addSolid(x,z,ex,ez,y+h+rh);
+    {const so=grid.get(Math.floor(x/10)+','+Math.floor(z/10)).slice(-1)[0];so.house=hs;if(turn)Object.assign(so,turn);}
   }else if(R()<0.42){const x=cx+(R()-.5)*5,z=cz+(R()-.5)*5;trees.push({x,z,y:groundH(x,z)});addSolid(x,z,.45,.45,groundH(x,z)+7);}
 }
 for(let gx=-1150;gx<1150;gx+=13)for(let gz=-780;gz<780;gz+=13){const x=gx+R()*9,z=gz+R()*9;if(wallG(x,z)<1.1||R()>0.05||sdWater(x,z)<5)continue;trees.push({x,z,y:groundH(x,z)});addSolid(x,z,.45,.45,groundH(x,z)+7);}
@@ -3018,7 +3036,7 @@ const aimR=new THREE.Vector3(),aimU=new THREE.Vector3(),aimD=new THREE.Vector3()
 /* Where can a hook bite? The same solids you collide with: houses (up to their pitched roofs), trees, landmark parts, walls, gates,
    bridges and piers. Testing points against these is far cheaper than ray-casting thousands of triangles, so aiming stays smooth at speed. */
 function hookSolidAt(x,y,z,skip){const ix=Math.floor(x/10),iz=Math.floor(z/10);
-  for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((ix+a)+','+(iz+c));if(L)for(const o of L){if(Math.abs(x-o.x)>=o.hx||Math.abs(z-o.z)>=o.hz)continue;
+  for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((ix+a)+','+(iz+c));if(L)for(const o of L){if(!boxHit(x,z,o,1e-6))continue;
     if(o.house){if(y>=o.house.y&&y<=houseTop(o.house,x,z))return true;}else if(y<=o.top&&y>=o.top-12)return true;}}
   const wt=wallTop(x,z);if(wt!==null&&y<=wt&&y>=wt-14&&wt>groundH(x,z)+1)return true;
   const b=bridgeAt(x,z);if(b){const dy=deckY(b.b,b.t);if(y<=dy+1.3&&y>=dy-1.2)return true;}
@@ -3506,7 +3524,8 @@ const base=document.createElement('canvas');base.width=816;base.height=544;
   g.fillStyle='#8a7350';for(const m of MARKETS)for(const q of m.st){g.beginPath();g.arc(X(q.x),Z(q.z),Math.max(1.5,1.6*sx),0,7);g.fill();}
   if(WALL.poly){const wp=WALL.poly;for(const[col,w]of[['#7d9aa3',24],['#8a4c37',7]]){g.strokeStyle=col;g.lineWidth=w*sx;g.lineJoin='miter';g.beginPath();wp.forEach((q,i)=>i?g.lineTo(X(q.x),Z(q.z)):g.moveTo(X(q.x),Z(q.z)));g.closePath();g.stroke();}
     g.fillStyle='#3a2a20';for(const q of GATES){g.beginPath();g.arc(X(q.x),Z(q.z),5*sx+2,0,7);g.fill();}g.strokeStyle='#f8f2e2';}
-  g.fillStyle='rgba(120,92,62,.55)';for(const h of houses)g.fillRect(X(h.x-h.hx),Z(h.z-h.hz),h.hx*2*sx,h.hz*2*sz);
+  g.fillStyle='rgba(120,92,62,.55)';for(const h of houses){if(h.lx===undefined){g.fillRect(X(h.x-h.hx),Z(h.z-h.hz),h.hx*2*sx,h.hz*2*sz);continue;}
+    g.beginPath();for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const lx=a*h.lx,lz=b*h.lz;g.lineTo(X(h.x+lx*h.c+lz*h.s),Z(h.z-lx*h.s+lz*h.c));}g.closePath();g.fill();}
   g.fillStyle='rgba(84,120,64,.5)';for(const t of trees){g.beginPath();g.arc(X(t.x),Z(t.z),1.6,0,7);g.fill();}
   g.fillStyle='#9a4a33';for(const l of LANDMARKS)g.fillRect(X(l.x0),Z(l.z0),(l.x1-l.x0)*sx,(l.z1-l.z0)*sz);
   g.fillStyle='rgba(19,32,44,.62)';g.textAlign='center';g.font='italic 600 22px "Cormorant Garamond", Georgia, serif';
