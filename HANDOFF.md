@@ -112,6 +112,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 5 — the castle's main gate on the Schlossplatz (Wednesday 5 Dec 1736; the 1701 coronation, and a guard's riddle: every time you go onto an island you must come off it again).
   - 6 — the grain warehouses (Speicher) on the Lastadie quay (Thursday 6 Dec 1736, St Nicholas, patron of seafarers; a breather: the boy from Door 5 traces four dots and seven lines, no new hint).
   - 7 — the University's gate on the Collegium Platz, Kneiphof (Friday 7 Dec 1736; young Immanuel Kant, 12, reads a chalked line: a land you only pass through needs its bridges in pairs).
+  - 8 — the Lomse end of the Honey Bridge (Saturday 8 Dec 1736; a carter counts three bridges off the Lomse, like the north bank: an odd number again).
 
 ## 7. Known bugs and rough edges
 
@@ -128,7 +129,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 8–24 (see §6).
+- Advent doors 9–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
