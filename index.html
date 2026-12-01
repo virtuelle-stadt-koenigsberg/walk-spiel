@@ -836,7 +836,8 @@ const ADVENT_DOORS=[
   {n:17,x:310,z:-139,lx:316,lz:-135},       // the Löbenicht end of the Wooden Bridge
   {n:18,x:216,z:-329,lx:221,lz:-325},       // the Rossgarten market
   {n:19,x:420,z:150,lx:426,lz:146.5},       // the Vorstadt end of the High Bridge
-  {n:20,x:10,z:-74,lx:16,lz:-78.5}          // the Kneiphof end of the Shopkeepers' Bridge
+  {n:20,x:10,z:-74,lx:16,lz:-78.5},         // the Kneiphof end of the Shopkeepers' Bridge
+  {n:21,x:57,z:-19,lx:53.6,lz:-12.4}        // the Kneiphof Town Hall, facing the Kneiphof market
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -882,7 +883,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv19T:'The end of the High Bridge',adv19P:'Vorstadt · High Bridge',
   adv19S:'Wednesday at the High Bridge, on the eastern edge of the city. The river carries the first floes of ice down from the meadows. Two boys meet in the middle of the bridge: the boy from the castle gate and Immanuel from the University gate. They compare their notes. North bank, three. Lomse, three. Vorstadt, three. “Only the Kneiphof is left,” says Immanuel. They agree to count it together, on the shortest day of the year.',
   adv20T:'The end of the Shopkeepers’ Bridge',adv20P:'Kneiphof · Shopkeepers’ Bridge',
-  adv20S:'Thursday at the Kneiphof end of the Shopkeepers’ Bridge. The stalls are full of things for Christmas: ribbons, candles, tin soldiers. A pedlar sells a little wooden puzzle: four blocks of land, seven bridges and a pewter walker. By noon three customers have brought it back. “It doesn’t work,” they say. The pedlar shrugs and sells it again. Tomorrow is the shortest day of the year.'},
+  adv20S:'Thursday at the Kneiphof end of the Shopkeepers’ Bridge. The stalls are full of things for Christmas: ribbons, candles, tin soldiers. A pedlar sells a little wooden puzzle: four blocks of land, seven bridges and a pewter walker. By noon three customers have brought it back. “It doesn’t work,” they say. The pedlar shrugs and sells it again. Tomorrow is the shortest day of the year.',
+  adv21T:'The Kneiphof Town Hall',adv21P:'Kneiphof · Kneiphof Town Hall',
+  adv21S:'The shortest day of the year. At first light the two boys meet at the Kneiphof Town Hall and walk around the island, counting. The Honey Bridge to the Lomse. The Green Bridge and the Giblets Bridge to the Vorstadt. The Shopkeepers’ Bridge and the Blacksmiths’ Bridge to the Altstadt. They are back at the town hall as the light fails in the middle of the afternoon. Five. Odd, like all the others. Immanuel says nothing for a long time.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -926,7 +929,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv19T:'Am Ende der Hohen Brücke',adv19P:'Vorstadt · Hohe Brücke',
   adv19S:'Mittwoch an der Hohen Brücke, am Ostrand der Stadt. Der Fluss trägt die ersten Eisschollen von den Wiesen herab. Zwei Jungen treffen sich mitten auf der Brücke: der Junge vom Schlosstor und Immanuel vom Universitätstor. Sie vergleichen ihre Notizen. Nordufer: drei. Lomse: drei. Vorstadt: drei. „Nur der Kneiphof fehlt noch“, sagt Immanuel. Sie verabreden sich, ihn gemeinsam zu zählen, am kürzesten Tag des Jahres.',
   adv20T:'Am Ende der Krämerbrücke',adv20P:'Kneiphof · Krämerbrücke',
-  adv20S:'Donnerstag am kneiphöfschen Ende der Krämerbrücke. Die Buden sind voller Dinge für Weihnachten: Bänder, Kerzen, Zinnsoldaten. Ein Hausierer verkauft ein kleines Holzrätsel: vier Klötze Land, sieben Brücken und ein Wanderer aus Zinn. Bis Mittag haben es drei Kunden zurückgebracht. „Es geht nicht“, sagen sie. Der Hausierer zuckt die Achseln und verkauft es wieder. Morgen ist der kürzeste Tag des Jahres.'},
+  adv20S:'Donnerstag am kneiphöfschen Ende der Krämerbrücke. Die Buden sind voller Dinge für Weihnachten: Bänder, Kerzen, Zinnsoldaten. Ein Hausierer verkauft ein kleines Holzrätsel: vier Klötze Land, sieben Brücken und ein Wanderer aus Zinn. Bis Mittag haben es drei Kunden zurückgebracht. „Es geht nicht“, sagen sie. Der Hausierer zuckt die Achseln und verkauft es wieder. Morgen ist der kürzeste Tag des Jahres.',
+  adv21T:'Das Kneiphöfsche Rathaus',adv21P:'Kneiphof · Kneiphöfsches Rathaus',
+  adv21S:'Der kürzeste Tag des Jahres. Im ersten Licht treffen sich die beiden Jungen am Kneiphöfschen Rathaus und gehen zählend um die Insel. Die Honigbrücke zur Lomse. Die Grüne Brücke und die Köttelbrücke zur Vorstadt. Die Krämerbrücke und die Schmiedebrücke zur Altstadt. Als mitten am Nachmittag das Licht schwindet, sind sie wieder am Rathaus. Fünf. Ungerade, wie alle anderen. Immanuel sagt lange nichts.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -970,7 +975,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv19T:'Au bout du Pont Haut',adv19P:'Vorstadt · Pont Haut',
   adv19S:'Mercredi au Pont Haut, à la lisière est de la ville. Le fleuve charrie les premiers glaçons descendus des prairies. Deux garçons se retrouvent au milieu du pont : le garçon de la porte du château et Immanuel, de la porte de l’université. Ils comparent leurs notes. Rive nord : trois. Lomse : trois. Vorstadt : trois. « Il ne reste que le Kneiphof », dit Immanuel. Ils conviennent de le compter ensemble, le jour le plus court de l’année.',
   adv20T:'Au bout du Pont des Marchands',adv20P:'Kneiphof · Pont des Marchands',
-  adv20S:'Jeudi, au bout du Pont des Marchands, côté Kneiphof. Les échoppes regorgent de choses pour Noël : rubans, chandelles, soldats de plomb. Un colporteur vend un petit casse-tête en bois : quatre blocs de terre, sept ponts et un promeneur en étain. À midi, trois clients l’ont déjà rapporté. « Ça ne marche pas », disent-ils. Le colporteur hausse les épaules et le revend. Demain, c’est le jour le plus court de l’année.'},
+  adv20S:'Jeudi, au bout du Pont des Marchands, côté Kneiphof. Les échoppes regorgent de choses pour Noël : rubans, chandelles, soldats de plomb. Un colporteur vend un petit casse-tête en bois : quatre blocs de terre, sept ponts et un promeneur en étain. À midi, trois clients l’ont déjà rapporté. « Ça ne marche pas », disent-ils. Le colporteur hausse les épaules et le revend. Demain, c’est le jour le plus court de l’année.',
+  adv21T:'L’hôtel de ville du Kneiphof',adv21P:'Kneiphof · Hôtel de ville du Kneiphof',
+  adv21S:'Le jour le plus court de l’année. Aux premières lueurs, les deux garçons se retrouvent devant l’hôtel de ville du Kneiphof et font le tour de l’île en comptant. Le Pont du Miel vers la Lomse. Le Pont Vert et le Pont des Tripes vers la Vorstadt. Le Pont des Marchands et le Pont des Forgerons vers l’Altstadt. Ils sont de retour à l’hôtel de ville quand le jour tombe, au milieu de l’après-midi. Cinq. Impair, comme tous les autres. Immanuel reste longtemps silencieux.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -1014,7 +1021,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv19T:'Przy końcu Mostu Wysokiego',adv19P:'Przedmieście · Most Wysoki',
   adv19S:'Środa przy Moście Wysokim, na wschodnim skraju miasta. Rzeka niesie z łąk pierwsze kry. Na środku mostu spotyka się dwóch chłopców: chłopiec spod bramy zamkowej i Immanuel spod bramy uniwersytetu. Porównują notatki. Północny brzeg: trzy. Lomse: trzy. Przedmieście: trzy. „Została tylko Knipawa” — mówi Immanuel. Umawiają się, że policzą ją razem, w najkrótszy dzień roku.',
   adv20T:'Przy końcu Mostu Kramarskiego',adv20P:'Knipawa · Most Kramarski',
-  adv20S:'Czwartek przy knipawskim końcu Mostu Kramarskiego. Kramy są pełne rzeczy na święta: wstążek, świec, cynowych żołnierzyków. Domokrążca sprzedaje małą drewnianą łamigłówkę: cztery klocki lądu, siedem mostów i cynowego wędrowca. Do południa trzech klientów ją zwróciło. „To nie działa” — mówią. Domokrążca wzrusza ramionami i sprzedaje ją znowu. Jutro najkrótszy dzień roku.'},
+  adv20S:'Czwartek przy knipawskim końcu Mostu Kramarskiego. Kramy są pełne rzeczy na święta: wstążek, świec, cynowych żołnierzyków. Domokrążca sprzedaje małą drewnianą łamigłówkę: cztery klocki lądu, siedem mostów i cynowego wędrowca. Do południa trzech klientów ją zwróciło. „To nie działa” — mówią. Domokrążca wzrusza ramionami i sprzedaje ją znowu. Jutro najkrótszy dzień roku.',
+  adv21T:'Ratusz Knipawy',adv21P:'Knipawa · Ratusz Knipawy',
+  adv21S:'Najkrótszy dzień roku. O świcie dwaj chłopcy spotykają się przy ratuszu Knipawy i obchodzą wyspę, licząc. Most Miodowy na Lomse. Most Zielony i Most Flaczany na Przedmieście. Most Kramarski i Most Kowalski na Stare Miasto. Wracają pod ratusz, gdy w środku popołudnia gaśnie światło. Pięć. Nieparzyście, jak wszystkie inne. Immanuel długo nic nie mówi.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -1058,7 +1067,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv19T:'У конца Высокого моста',adv19P:'Форштадт · Высокий мост',
   adv19S:'Среда у Высокого моста, на восточной окраине города. Река несёт с лугов первые льдины. Посреди моста встречаются двое мальчиков: мальчик от ворот замка и Иммануил от ворот университета. Они сверяют записи. Северный берег: три. Ломзе: три. Форштадт: три. «Остался только Кнайпхоф», — говорит Иммануил. Они договариваются сосчитать его вместе, в самый короткий день года.',
   adv20T:'У конца Лавочного моста',adv20P:'Кнайпхоф · Лавочный мост',
-  adv20S:'Четверг у кнайпхофского конца Лавочного моста. Лавки полны всего к Рождеству: ленты, свечи, оловянные солдатики. Разносчик продаёт маленькую деревянную головоломку: четыре куска земли, семь мостов и оловянный путник. К полудню её вернули трое покупателей. «Не выходит», — говорят они. Разносчик пожимает плечами и продаёт её снова. Завтра самый короткий день в году.'},
+  adv20S:'Четверг у кнайпхофского конца Лавочного моста. Лавки полны всего к Рождеству: ленты, свечи, оловянные солдатики. Разносчик продаёт маленькую деревянную головоломку: четыре куска земли, семь мостов и оловянный путник. К полудню её вернули трое покупателей. «Не выходит», — говорят они. Разносчик пожимает плечами и продаёт её снова. Завтра самый короткий день в году.',
+  adv21T:'Ратуша Кнайпхофа',adv21P:'Кнайпхоф · Ратуша Кнайпхофа',
+  adv21S:'Самый короткий день в году. На рассвете двое мальчиков встречаются у ратуши Кнайпхофа и обходят остров, считая. Медовый мост — на Ломзе. Зелёный и Потроховый мосты — в Форштадт. Лавочный и Кузнечный мосты — в Альтштадт. Они возвращаются к ратуше, когда свет гаснет посреди дня. Пять. Нечётно, как и все остальные. Иммануил долго молчит.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1102,7 +1113,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv19T:'高橋的橋頭',adv19P:'前城區・高橋',
   adv19S:'星期三，城市東緣的高橋。河水從草地那頭帶下了第一批浮冰。兩個男孩在橋中央碰面：城堡大門前的那個男孩，和大學校門前的伊曼努爾。他們對照彼此的筆記。北岸：三座。洛姆塞：三座。前城區：三座。「只剩克奈普霍夫了。」伊曼努爾說。他們約好在一年中白晝最短的那一天，一起去數。',
   adv20T:'商人橋的橋頭',adv20P:'克奈普霍夫・商人橋',
-  adv20S:'星期四，商人橋靠克奈普霍夫的那一頭。攤子上擺滿了聖誕節的東西：緞帶、蠟燭、錫兵。一個小販在賣一種小小的木製益智玩具：四塊陸地、七座橋，還有一個錫做的行者。到中午，已經有三個客人拿回來退了。「根本走不通。」他們說。小販聳聳肩，又把它賣了出去。明天是一年中白晝最短的一天。'},
+  adv20S:'星期四，商人橋靠克奈普霍夫的那一頭。攤子上擺滿了聖誕節的東西：緞帶、蠟燭、錫兵。一個小販在賣一種小小的木製益智玩具：四塊陸地、七座橋，還有一個錫做的行者。到中午，已經有三個客人拿回來退了。「根本走不通。」他們說。小販聳聳肩，又把它賣了出去。明天是一年中白晝最短的一天。',
+  adv21T:'克奈普霍夫市政廳',adv21P:'克奈普霍夫・克奈普霍夫市政廳',
+  adv21S:'一年中白晝最短的一天。天剛亮，兩個男孩在克奈普霍夫市政廳前碰面，繞著小島一邊走一邊數。蜂蜜橋通往洛姆塞。綠橋和內臟橋通往前城區。商人橋和鐵匠橋通往舊城。下午才過一半，天色就暗了，他們回到市政廳。五座。和其他地方一樣，是奇數。伊曼努爾很久都沒有說話。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1146,7 +1159,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv19T:'高い橋のたもと',adv19P:'フォアシュタット・高い橋',
   adv19S:'水曜日、町の東のはずれの高い橋。川は牧草地のほうから最初の流氷を運んできます。橋の真ん中で二人の少年が出会います。城の門の少年と、大学の門のイマヌエルです。二人はメモを見せ合います。北岸、三つ。ロムゼ、三つ。フォアシュタット、三つ。「残るはクナイプホーフだけだね」とイマヌエル。二人は、一年でいちばん昼の短い日に、いっしょに数えようと約束します。',
   adv20T:'商人橋のたもと',adv20P:'クナイプホーフ・商人橋',
-  adv20S:'木曜日、商人橋のクナイプホーフ側のたもと。露店にはクリスマスの品があふれています。リボン、ろうそく、錫の兵隊。行商人が小さな木のパズルを売っています。四つの土地の木片と七つの橋、それに錫の旅人。昼までに三人の客が返しに来ました。「できやしない」と彼らは言います。行商人は肩をすくめて、また売ります。明日は一年でいちばん昼の短い日です。'},
+  adv20S:'木曜日、商人橋のクナイプホーフ側のたもと。露店にはクリスマスの品があふれています。リボン、ろうそく、錫の兵隊。行商人が小さな木のパズルを売っています。四つの土地の木片と七つの橋、それに錫の旅人。昼までに三人の客が返しに来ました。「できやしない」と彼らは言います。行商人は肩をすくめて、また売ります。明日は一年でいちばん昼の短い日です。',
+  adv21T:'クナイプホーフ市庁舎',adv21P:'クナイプホーフ・クナイプホーフ市庁舎',
+  adv21S:'一年でいちばん昼の短い日。夜明けに二人の少年はクナイプホーフ市庁舎の前で落ち合い、数えながら島をひと回りします。蜂蜜橋はロムゼへ。緑の橋と臓物橋はフォアシュタットへ。商人橋と鍛冶屋橋はアルトシュタットへ。午後の半ばに日が暮れるころ、二人は市庁舎に戻ってきます。五つ。ほかと同じく奇数です。イマヌエルは長いあいだ黙っています。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1190,7 +1205,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv19T:'高橋 끝',adv19P:'포어슈타트 · 高橋',
   adv19S:'水曜日, 都市 東쪽 끝의 高橋입니다. 江물이 풀밭 쪽에서 첫 流氷을 실어 옵니다. 다리 한가운데서 두 少年이 만납니다. 城門 앞의 그 少年과 大學 正門의 임마누엘입니다. 둘은 메모를 맞춰 봅니다. 北쪽 江岸: 세 個. 롬제: 세 個. 포어슈타트: 세 個. 「크나이프호프만 남았네.」 임마누엘이 말합니다. 둘은 한 해 中 낮이 가장 짧은 날에 함께 세기로 約束합니다.',
   adv20T:'商人橋 끝',adv20P:'크나이프호프 · 商人橋',
-  adv20S:'木曜日, 商人橋의 크나이프호프 쪽 끝입니다. 가게마다 聖誕節 物件이 가득합니다. 리본, 초, 朱錫 兵丁. 行商人이 작은 나무 퍼즐을 팝니다. 땅 네 조각, 다리 일곱 個, 그리고 朱錫으로 만든 나그네. 正午까지 손님 셋이 그것을 물리러 왔습니다. 「안 돼요.」 그들이 말합니다. 行商人은 어깨를 으쓱하고 또 팝니다. 來日은 한 해 中 낮이 가장 짧은 날입니다.'}};
+  adv20S:'木曜日, 商人橋의 크나이프호프 쪽 끝입니다. 가게마다 聖誕節 物件이 가득합니다. 리본, 초, 朱錫 兵丁. 行商人이 작은 나무 퍼즐을 팝니다. 땅 네 조각, 다리 일곱 個, 그리고 朱錫으로 만든 나그네. 正午까지 손님 셋이 그것을 물리러 왔습니다. 「안 돼요.」 그들이 말합니다. 行商人은 어깨를 으쓱하고 또 팝니다. 來日은 한 해 中 낮이 가장 짧은 날입니다.',
+  adv21T:'크나이프호프 市廳舍',adv21P:'크나이프호프 · 크나이프호프 市廳舍',
+  adv21S:'한 해 中 낮이 가장 짧은 날입니다. 새벽빛에 두 少年이 크나이프호프 市廳舍 앞에서 만나, 섬을 돌며 셉니다. 蜜橋는 롬제로. 綠橋와 內臟橋는 포어슈타트로. 商人橋와 鍛冶橋는 알트슈타트로. 午後 한가운데 해가 질 무렵, 둘은 市廳舍로 돌아옵니다. 다섯 個. 다른 곳들처럼 奇數입니다. 임마누엘은 오랫동안 아무 말도 하지 않습니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
