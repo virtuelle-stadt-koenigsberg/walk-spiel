@@ -127,6 +127,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 20 — the Kneiphof end of the Shopkeepers' Bridge (Thursday 20 Dec 1736; Christmas stalls; a pedlar's wooden seven-bridge puzzle keeps coming back: "it doesn't work"; no new hint).
   - 21 — the Kneiphof Town Hall, facing the Kneiphof market (Friday 21 Dec 1736, the shortest day; the two boys walk round the island and count five bridges: odd like the others).
   - 22 — the orchards on the east of the Lomse (Saturday 22 Dec 1736; the boys draw the graph in the snow, 3/3/3/5, and Immanuel concludes: at most two odd lands, we have four, so nobody can do it, not even the King).
+  - 23 — the Kneiphof end of the Honey Bridge (fourth Sunday of Advent, 23 Dec 1736; the Danzig traveller returns with Euler's answer, paraphrased: if more than two lands have an odd number of bridges there is no such walk; a new geometry of what is joined to what; "We know," says Immanuel).
 
 ## 7. Known bugs and rough edges
 
@@ -143,7 +144,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 23–24 (see §6).
+- Advent door 24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
