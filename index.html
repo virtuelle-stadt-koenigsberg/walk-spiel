@@ -839,7 +839,8 @@ const ADVENT_DOORS=[
   {n:20,x:10,z:-74,lx:16,lz:-78.5},         // the Kneiphof end of the Shopkeepers' Bridge
   {n:21,x:57,z:-19,lx:53.6,lz:-12.4},       // the Kneiphof Town Hall, facing the Kneiphof market
   {n:22,x:612,z:50,lx:607,lz:45.5},         // the orchards on the east of the Lomse
-  {n:23,x:190,z:0,lx:194.5,lz:-5.5}         // the Kneiphof end of the Honey Bridge
+  {n:23,x:190,z:0,lx:194.5,lz:-5.5},        // the Kneiphof end of the Honey Bridge
+  {n:24,x:128,z:-10,lx:121.2,lz:-12.5}      // the Dom's south side, under its candlelit windows (Christmas Eve)
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -891,7 +892,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv22T:'The Lomse orchards',adv22P:'Lomse · Gardens',
   adv22S:'Saturday in the snowy orchards on the Lomse. With a stick, the two boys draw four dots and seven lines in the snow and write the counts beside them: three, three, three, five. Immanuel remembers the apple-seller. “Only the beginning and the end may have a bridge without a partner,” he says. “That is two lands at most. We have four.” The other boy stares at the snow. “So nobody can do it?” “Nobody,” says Immanuel. “Not even the King.”',
   adv23T:'The Kneiphof end of the Honey Bridge',adv23P:'Kneiphof · Honey Bridge',
-  adv23S:'The fourth Sunday of Advent. The traveller from Danzig is back, on his way home for Christmas, and he has seen Herr Euler’s answer. “The walk cannot be done,” he reads from his notes. “Count the bridges at each piece of land. If more than two lands have an odd number, there is no such walk.” Herr Euler calls it a new geometry, where only what is joined to what matters. The two boys grin at each other. “We know,” says Immanuel.'},
+  adv23S:'The fourth Sunday of Advent. The traveller from Danzig is back, on his way home for Christmas, and he has seen Herr Euler’s answer. “The walk cannot be done,” he reads from his notes. “Count the bridges at each piece of land. If more than two lands have an odd number, there is no such walk.” Herr Euler calls it a new geometry, where only what is joined to what matters. The two boys grin at each other. “We know,” says Immanuel.',
+  adv24T:'The candlelit windows of the Dom',adv24P:'Kneiphof · Cathedral',
+  adv24S:'Christmas Eve. The Dom’s windows glow with candles, and half the city has come: the cantor, the baker from the Sackheim, the apple-seller, the carpenter in his Sunday coat. The boys tell the carpenter he was right. With an eighth bridge only two lands would be odd, and the walk could begin at one and end at the other. He nods as if he had always known. In a few years Herr Euler’s answer will be printed in St Petersburg, and the world will learn from our seven bridges. And Immanuel? Many years from now, people will come to Königsberg because of him. Merry Christmas.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -941,7 +944,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv22T:'Die Gärten auf der Lomse',adv22P:'Lomse · Gärten',
   adv22S:'Samstag in den verschneiten Obstgärten auf der Lomse. Mit einem Stock zeichnen die beiden Jungen vier Punkte und sieben Linien in den Schnee und schreiben die Zahlen daneben: drei, drei, drei, fünf. Immanuel denkt an die Apfelfrau. „Nur Anfang und Ende dürfen eine Brücke ohne Partner haben“, sagt er. „Das sind höchstens zwei Länder. Wir haben vier.“ Der andere Junge starrt in den Schnee. „Dann kann es also niemand?“ „Niemand“, sagt Immanuel. „Nicht einmal der König.“',
   adv23T:'Das kneiphöfsche Ende der Honigbrücke',adv23P:'Kneiphof · Honigbrücke',
-  adv23S:'Der vierte Advent. Der Reisende aus Danzig ist wieder da, auf dem Heimweg zu Weihnachten, und er hat Herrn Eulers Antwort gesehen. „Der Weg ist unmöglich“, liest er aus seinen Notizen vor. „Zählt die Brücken an jedem Stück Land. Haben mehr als zwei Länder eine ungerade Zahl, gibt es keinen solchen Weg.“ Herr Euler nennt es eine neue Geometrie, in der nur zählt, was mit was verbunden ist. Die beiden Jungen grinsen einander an. „Wissen wir“, sagt Immanuel.'},
+  adv23S:'Der vierte Advent. Der Reisende aus Danzig ist wieder da, auf dem Heimweg zu Weihnachten, und er hat Herrn Eulers Antwort gesehen. „Der Weg ist unmöglich“, liest er aus seinen Notizen vor. „Zählt die Brücken an jedem Stück Land. Haben mehr als zwei Länder eine ungerade Zahl, gibt es keinen solchen Weg.“ Herr Euler nennt es eine neue Geometrie, in der nur zählt, was mit was verbunden ist. Die beiden Jungen grinsen einander an. „Wissen wir“, sagt Immanuel.',
+  adv24T:'Die Kerzenfenster des Doms',adv24P:'Kneiphof · Dom',
+  adv24S:'Heiligabend. Die Fenster des Doms leuchten von Kerzen, und die halbe Stadt ist gekommen: der Kantor, der Bäcker vom Sackheim, die Apfelfrau, der Zimmermann im Sonntagsrock. Die Jungen sagen dem Zimmermann, dass er recht hatte. Mit einer achten Brücke wären nur zwei Länder ungerade, und der Weg könnte im einen beginnen und im anderen enden. Er nickt, als hätte er es immer gewusst. In ein paar Jahren wird Herrn Eulers Antwort in Sankt Petersburg gedruckt, und die Welt wird von unseren sieben Brücken lernen. Und Immanuel? In vielen Jahren werden Menschen seinetwegen nach Königsberg kommen. Frohe Weihnachten.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -991,7 +996,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv22T:'Les vergers de la Lomse',adv22P:'Lomse · Jardins',
   adv22S:'Samedi, dans les vergers enneigés de la Lomse. Avec un bâton, les deux garçons tracent dans la neige quatre points et sept traits, et inscrivent les nombres à côté : trois, trois, trois, cinq. Immanuel se souvient de la marchande de pommes. « Seuls le début et la fin peuvent avoir un pont sans partenaire, dit-il. Cela fait deux terres au plus. Nous en avons quatre. » L’autre garçon fixe la neige. « Alors personne ne peut le faire ? » « Personne, dit Immanuel. Pas même le roi. »',
   adv23T:'Le bout du Pont du Miel, côté Kneiphof',adv23P:'Kneiphof · Pont du Miel',
-  adv23S:'Quatrième dimanche de l’Avent. Le voyageur de Dantzig est de retour, en route vers chez lui pour Noël, et il a vu la réponse de M. Euler. « La promenade est impossible », lit-il dans ses notes. « Comptez les ponts de chaque terre. Si plus de deux terres en ont un nombre impair, une telle promenade n’existe pas. » M. Euler parle d’une géométrie nouvelle, où seul compte ce qui est relié à quoi. Les deux garçons échangent un sourire. « On le savait », dit Immanuel.'},
+  adv23S:'Quatrième dimanche de l’Avent. Le voyageur de Dantzig est de retour, en route vers chez lui pour Noël, et il a vu la réponse de M. Euler. « La promenade est impossible », lit-il dans ses notes. « Comptez les ponts de chaque terre. Si plus de deux terres en ont un nombre impair, une telle promenade n’existe pas. » M. Euler parle d’une géométrie nouvelle, où seul compte ce qui est relié à quoi. Les deux garçons échangent un sourire. « On le savait », dit Immanuel.',
+  adv24T:'Les fenêtres illuminées de la cathédrale',adv24P:'Kneiphof · Cathédrale',
+  adv24S:'Veille de Noël. Les fenêtres de la cathédrale brillent de chandelles, et la moitié de la ville est venue : le cantor, le boulanger du Sackheim, la marchande de pommes, le charpentier dans son habit du dimanche. Les garçons disent au charpentier qu’il avait raison. Avec un huitième pont, seules deux terres seraient impaires, et la promenade pourrait commencer dans l’une et finir dans l’autre. Il hoche la tête comme s’il l’avait toujours su. Dans quelques années, la réponse de M. Euler sera imprimée à Saint-Pétersbourg, et le monde apprendra de nos sept ponts. Et Immanuel ? Dans bien des années, on viendra à Königsberg à cause de lui. Joyeux Noël.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -1041,7 +1048,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv22T:'Sady na Lomse',adv22P:'Lomse · Ogrody',
   adv22S:'Sobota w zaśnieżonych sadach na Lomse. Patykiem dwaj chłopcy rysują na śniegu cztery kropki i siedem kresek, a obok wypisują liczby: trzy, trzy, trzy, pięć. Immanuel przypomina sobie sprzedawczynię jabłek. „Tylko początek i koniec mogą mieć most bez pary — mówi. — To najwyżej dwa lądy. My mamy cztery”. Drugi chłopiec wpatruje się w śnieg. „Czyli nikt tego nie zrobi?” „Nikt — mówi Immanuel. — Nawet król”.',
   adv23T:'Knipawski koniec Mostu Miodowego',adv23P:'Knipawa · Most Miodowy',
-  adv23S:'Czwarta niedziela Adwentu. Podróżny z Gdańska wrócił, w drodze do domu na święta, i widział odpowiedź pana Eulera. „Takiego spaceru nie da się odbyć” — czyta ze swoich notatek. — „Policzcie mosty przy każdym kawałku lądu. Jeśli więcej niż dwa lądy mają liczbę nieparzystą, takiego spaceru nie ma”. Pan Euler nazywa to nową geometrią, w której liczy się tylko to, co z czym jest połączone. Dwaj chłopcy uśmiechają się do siebie. „Wiemy” — mówi Immanuel.'},
+  adv23S:'Czwarta niedziela Adwentu. Podróżny z Gdańska wrócił, w drodze do domu na święta, i widział odpowiedź pana Eulera. „Takiego spaceru nie da się odbyć” — czyta ze swoich notatek. — „Policzcie mosty przy każdym kawałku lądu. Jeśli więcej niż dwa lądy mają liczbę nieparzystą, takiego spaceru nie ma”. Pan Euler nazywa to nową geometrią, w której liczy się tylko to, co z czym jest połączone. Dwaj chłopcy uśmiechają się do siebie. „Wiemy” — mówi Immanuel.',
+  adv24T:'Rozświetlone okna katedry',adv24P:'Knipawa · Katedra',
+  adv24S:'Wigilia. Okna katedry jaśnieją od świec, a przyszła połowa miasta: kantor, piekarz z Sackheimu, sprzedawczyni jabłek, cieśla w odświętnym surducie. Chłopcy mówią cieśli, że miał rację. Z ósmym mostem tylko dwa lądy byłyby nieparzyste i spacer mógłby się zacząć w jednym, a skończyć w drugim. Kiwa głową, jakby zawsze to wiedział. Za kilka lat odpowiedź pana Eulera zostanie wydrukowana w Petersburgu i świat będzie się uczył od naszych siedmiu mostów. A Immanuel? Za wiele lat ludzie będą przyjeżdżać do Królewca z jego powodu. Wesołych Świąt.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -1091,7 +1100,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv22T:'Сады на Ломзе',adv22P:'Ломзе · Сады',
   adv22S:'Суббота в заснеженных садах на Ломзе. Палкой двое мальчиков рисуют на снегу четыре точки и семь линий и пишут рядом числа: три, три, три, пять. Иммануил вспоминает яблочницу. «Только у начала и у конца может быть мост без пары, — говорит он. — Значит, не больше двух земель. А у нас четыре». Другой мальчик смотрит на снег. «Значит, никто не сможет?» — «Никто, — говорит Иммануил. — Даже король».',
   adv23T:'Кнайпхофский конец Медового моста',adv23P:'Кнайпхоф · Медовый мост',
-  adv23S:'Четвёртое воскресенье Адвента. Путешественник из Данцига вернулся — он едет домой на Рождество — и видел ответ господина Эйлера. «Такая прогулка невозможна», — читает он из своих записей. — «Сосчитайте мосты у каждого куска земли. Если больше чем у двух земель их нечётное число, такой прогулки нет». Господин Эйлер называет это новой геометрией, где важно лишь, что с чем соединено. Мальчики переглядываются и улыбаются. «Мы знаем», — говорит Иммануил.'},
+  adv23S:'Четвёртое воскресенье Адвента. Путешественник из Данцига вернулся — он едет домой на Рождество — и видел ответ господина Эйлера. «Такая прогулка невозможна», — читает он из своих записей. — «Сосчитайте мосты у каждого куска земли. Если больше чем у двух земель их нечётное число, такой прогулки нет». Господин Эйлер называет это новой геометрией, где важно лишь, что с чем соединено. Мальчики переглядываются и улыбаются. «Мы знаем», — говорит Иммануил.',
+  adv24T:'Окна собора в свечах',adv24P:'Кнайпхоф · Собор',
+  adv24S:'Сочельник. Окна собора светятся свечами, и пришла половина города: кантор, пекарь из Закхайма, яблочница, плотник в праздничном кафтане. Мальчики говорят плотнику, что он был прав. С восьмым мостом нечётными были бы только две земли, и прогулка могла бы начаться в одной и закончиться в другой. Он кивает, будто всегда это знал. Через несколько лет ответ господина Эйлера напечатают в Петербурге, и мир будет учиться у наших семи мостов. А Иммануил? Через много лет люди будут приезжать в Кёнигсберг ради него. С Рождеством.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1141,7 +1152,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv22T:'洛姆塞的果園',adv22P:'洛姆塞・花園',
   adv22S:'星期六，洛姆塞覆雪的果園裡。兩個男孩用樹枝在雪地上畫了四個點、七條線，又在旁邊寫下數字：三、三、三、五。伊曼努爾想起那位賣蘋果的老婦人。「只有起點和終點，才可以有落單的橋，」他說，「那最多只能有兩塊陸地。我們有四塊。」另一個男孩盯著雪地。「所以誰都做不到？」「誰都做不到，」伊曼努爾說，「連國王也不行。」',
   adv23T:'蜂蜜橋靠克奈普霍夫的橋頭',adv23P:'克奈普霍夫・蜂蜜橋',
-  adv23S:'降臨節第四主日。那位但澤的旅人又來了，這次是回家過聖誕，而且他看過了歐拉先生的答案。「這樣的散步是走不成的。」他照著筆記念道，「數一數每塊陸地有幾座橋。只要有超過兩塊陸地的橋數是奇數，就不存在這樣的走法。」歐拉先生說，這是一種新的幾何：只在乎什麼連著什麼。兩個男孩相視而笑。「我們早就知道了。」伊曼努爾說。'},
+  adv23S:'降臨節第四主日。那位但澤的旅人又來了，這次是回家過聖誕，而且他看過了歐拉先生的答案。「這樣的散步是走不成的。」他照著筆記念道，「數一數每塊陸地有幾座橋。只要有超過兩塊陸地的橋數是奇數，就不存在這樣的走法。」歐拉先生說，這是一種新的幾何：只在乎什麼連著什麼。兩個男孩相視而笑。「我們早就知道了。」伊曼努爾說。',
+  adv24T:'大教堂的燭光窗戶',adv24P:'克奈普霍夫・大教堂',
+  adv24S:'平安夜。大教堂的窗戶透出燭光，半座城的人都來了：領唱、薩克海姆的麵包師、賣蘋果的老婦人，還有穿著禮拜天外套的木匠。男孩們告訴木匠，他說對了。只要多一座第八座橋，就只剩兩塊陸地是奇數，散步就可以從其中一塊出發，在另一塊結束。木匠點點頭，彷彿他早就知道。再過幾年，歐拉先生的答案會在聖彼得堡付印，全世界都會從我們的七座橋學到東西。那伊曼努爾呢？許多年以後，人們會因為他而來到柯尼斯堡。聖誕快樂。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1191,7 +1204,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv22T:'ロムゼの果樹園',adv22P:'ロムゼ・庭園',
   adv22S:'土曜日、雪に覆われたロムゼの果樹園。二人の少年は棒で雪の上に四つの点と七本の線を描き、そばに数を書きます。三、三、三、五。イマヌエルはりんご売りのおばあさんを思い出します。「相手のいない橋があっていいのは、始まりと終わりだけ」と彼。「だから多くても二つの土地まで。ぼくたちのは四つだ」。もうひとりの少年は雪を見つめます。「じゃあ、だれにもできないの？」「だれにも」とイマヌエル。「王様にだってね」。',
   adv23T:'蜂蜜橋のクナイプホーフ側のたもと',adv23P:'クナイプホーフ・蜂蜜橋',
-  adv23S:'待降節第四主日。ダンツィヒの旅人が、クリスマスに家へ帰る途中でまたやって来ました。オイラー先生の答えを見てきたのです。「その散歩はできない」と、彼はメモを読み上げます。「それぞれの土地の橋を数えよ。奇数の土地が二つより多ければ、そのような散歩はない」。オイラー先生はこれを、何と何がつながっているかだけが大事な、新しい幾何学と呼んでいます。二人の少年は顔を見合わせてにやりとします。「知ってたよ」とイマヌエル。'},
+  adv23S:'待降節第四主日。ダンツィヒの旅人が、クリスマスに家へ帰る途中でまたやって来ました。オイラー先生の答えを見てきたのです。「その散歩はできない」と、彼はメモを読み上げます。「それぞれの土地の橋を数えよ。奇数の土地が二つより多ければ、そのような散歩はない」。オイラー先生はこれを、何と何がつながっているかだけが大事な、新しい幾何学と呼んでいます。二人の少年は顔を見合わせてにやりとします。「知ってたよ」とイマヌエル。',
+  adv24T:'ろうそくに輝く大聖堂の窓',adv24P:'クナイプホーフ・大聖堂',
+  adv24S:'クリスマスイブ。大聖堂の窓がろうそくの光に輝き、町の半分の人が集まっています。カントル、ザックハイムのパン屋、りんご売りのおばあさん、晴れ着の棟梁。少年たちは棟梁に、あなたは正しかったと伝えます。八つ目の橋があれば奇数の土地は二つだけになり、散歩は一方で始めてもう一方で終えられるのです。棟梁は、はじめから知っていたかのようにうなずきます。数年後、オイラー先生の答えはサンクトペテルブルクで印刷され、世界は私たちの七つの橋から学ぶことになります。そしてイマヌエルは？ ずっと先、人々は彼に会いにケーニヒスベルクへやって来るでしょう。メリークリスマス。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1241,7 +1256,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv22T:'롬제의 果樹園',adv22P:'롬제 · 庭園',
   adv22S:'土曜日, 눈 덮인 롬제의 果樹園입니다. 두 少年이 막대기로 눈 위에 點 네 個와 線 일곱 個를 그리고, 옆에 數를 적습니다. 셋, 셋, 셋, 다섯. 임마누엘은 沙果 파는 할머니를 떠올립니다. 「짝 없는 다리가 있어도 되는 건 始作과 끝뿐이야.」 그가 말합니다. 「그러니 많아야 땅 두 個까지야. 우리는 네 個야.」 다른 少年이 눈밭을 바라봅니다. 「그럼 아무도 못 하는 거야?」 「아무도.」 임마누엘이 말합니다. 「王이라도 못 해.」',
   adv23T:'蜜橋의 크나이프호프 쪽 끝',adv23P:'크나이프호프 · 蜜橋',
-  adv23S:'待臨節 넷째 主日입니다. 단치히의 나그네가 聖誕節을 쇠러 집에 가는 길에 다시 왔습니다. 오일러 先生의 答을 보고 온 것입니다. 「그런 散策은 不可能하다.」 그가 메모를 읽습니다. 「땅마다 다리를 세어라. 다리 數가 奇數인 땅이 둘보다 많으면, 그런 散策은 없다.」 오일러 先生은 이것을 무엇이 무엇과 이어져 있는지만 重要한 새로운 幾何學이라고 부릅니다. 두 少年은 서로 보며 씩 웃습니다. 「알고 있었어요.」 임마누엘이 말합니다.'}};
+  adv23S:'待臨節 넷째 主日입니다. 단치히의 나그네가 聖誕節을 쇠러 집에 가는 길에 다시 왔습니다. 오일러 先生의 答을 보고 온 것입니다. 「그런 散策은 不可能하다.」 그가 메모를 읽습니다. 「땅마다 다리를 세어라. 다리 數가 奇數인 땅이 둘보다 많으면, 그런 散策은 없다.」 오일러 先生은 이것을 무엇이 무엇과 이어져 있는지만 重要한 새로운 幾何學이라고 부릅니다. 두 少年은 서로 보며 씩 웃습니다. 「알고 있었어요.」 임마누엘이 말합니다.',
+  adv24T:'촛불 밝힌 大聖堂의 窓',adv24P:'크나이프호프 · 大聖堂',
+  adv24S:'聖誕前夜입니다. 大聖堂의 窓마다 촛불이 빛나고, 都市의 折半이 모였습니다. 칸토르, 자크하임의 빵집 主人, 沙果 파는 할머니, 主日 外套를 입은 都木手. 少年들은 都木手에게 그가 옳았다고 말합니다. 여덟째 다리가 있으면 奇數인 땅은 둘뿐이어서, 散策을 한쪽에서 始作해 다른 쪽에서 끝낼 수 있습니다. 그는 처음부터 알았다는 듯 고개를 끄덕입니다. 몇 年 뒤 오일러 先生의 答은 상트페테르부르크에서 印刷되고, 世上은 우리 일곱 다리에서 배우게 될 것입니다. 그리고 임마누엘은? 먼 훗날 사람들이 그를 보러 쾨니히스베르크에 올 것입니다. 즐거운 聖誕節 되십시오.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}

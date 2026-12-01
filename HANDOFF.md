@@ -104,7 +104,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 - **Code:** `ADVENT_DOORS`, `ADVENT` (strings, in `T_CHAIN`), `ADVENT_NOW`, `adventOpen()` in the first script; `ADV` (lanterns, card, `tick()`, `drawStars()`) just before `window.__kb`.
 - **Add a door:** push `{n,x,z,lx,lz}` to `ADVENT_DOORS` (`x,z` = trigger point, `lx,lz` = lantern) and add `adv{n}T`, `adv{n}P`, `adv{n}S` (title, place, story) to `ADVENT` in all eight languages. A day whose door is missing shows as a closed door.
 - **Test another date:** `__kb.advent.setDate('2026-12-05T09:00')` in the console. Lanterns follow the date; the greeting and walk-up card reset.
-- **Doors built:**
+- **Doors built:** all 24. The story threads Euler's reasoning through the month: counting bridges per land (3, 8, 10, 13, 21), pairs in and out (5, 7), one start and one end (15), the conclusion (22, 23), the eighth bridge (17, 24).
   - 1 — the Dom's west portal, Kneiphof (eve of the first Sunday of Advent, 1 Dec 1736 was a Saturday).
   - 2 — the Altstadt Church's tower door (first Sunday of Advent, 2 Dec 1736; asks which bridge the player crossed from Door 1).
   - 3 — the old Löbenicht Town Hall (Stadtkämmerei) on the Löbenicht Market (Monday 3 Dec 1736; the 1724 union of the three towns, and a first hint at Euler's counting: three bridges touch the north bank).
@@ -128,6 +128,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 21 — the Kneiphof Town Hall, facing the Kneiphof market (Friday 21 Dec 1736, the shortest day; the two boys walk round the island and count five bridges: odd like the others).
   - 22 — the orchards on the east of the Lomse (Saturday 22 Dec 1736; the boys draw the graph in the snow, 3/3/3/5, and Immanuel concludes: at most two odd lands, we have four, so nobody can do it, not even the King).
   - 23 — the Kneiphof end of the Honey Bridge (fourth Sunday of Advent, 23 Dec 1736; the Danzig traveller returns with Euler's answer, paraphrased: if more than two lands have an odd number of bridges there is no such walk; a new geometry of what is joined to what; "We know," says Immanuel).
+  - 24 — the Dom's south side, under its candlelit windows (Christmas Eve, Monday 24 Dec 1736; the eighth bridge confirmed: only two odd lands, so the walk could run from one to the other; Euler's paper printed in St Petersburg a few years later (1741); Kant's future fame; Merry Christmas).
 
 ## 7. Known bugs and rough edges
 
@@ -144,7 +145,6 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent door 24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
