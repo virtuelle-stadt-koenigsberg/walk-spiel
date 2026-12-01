@@ -821,7 +821,8 @@ const ADVENT_DOORS=[
   {n:2,x:-118,z:-243,lx:-117,lz:-248.5},// the Altstadt Church's tower door
   {n:3,x:337,z:-210,lx:332.6,lz:-207.6}, // the old Löbenicht Town Hall, on the Löbenicht Market
   {n:4,x:30,z:62,lx:19.2,lz:60.8},      // the Exchange's arcade by the Green Bridge, Kneiphof
-  {n:5,x:70,z:-258,lx:77.2,lz:-261.4}   // the castle's main gate on the Schlossplatz
+  {n:5,x:70,z:-258,lx:77.2,lz:-261.4},  // the castle's main gate on the Schlossplatz
+  {n:6,x:-345,z:-47,lx:-352.6,lz:-48.6}     // the grain warehouses on the Lastadie quay
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -837,7 +838,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv4T:'The arcade of the Exchange',adv4P:'Kneiphof · Exchange by the Green Bridge',
   adv4S:'Tuesday at the Exchange by the Green Bridge. Under the arcade the merchants talk of grain, herring and ice: the last ships want to be out before the Pregel freezes. One merchant is drawing the city for a friend in Danzig. He leaves out the streets, the churches and the bends of the river, and draws only four dots for the four parts of the town and seven lines for the bridges. Herr Euler would like that drawing: for his puzzle, nothing else matters.',
   adv5T:'The castle gate',adv5P:'Schlossplatz · Königsberg Castle',
-  adv5S:'Wednesday at the castle gate. In 1701, behind these walls, the first King in Prussia set the crown on his own head in the castle church. Today a guard stamps his feet in the cold, and a boy asks him a riddle: “If I walk onto the Kneiphof by one bridge, how do I get off?” “By another,” says the guard. “Every time you go onto an island, you must come off it again.” The boy walks away, counting on his fingers.'},
+  adv5S:'Wednesday at the castle gate. In 1701, behind these walls, the first King in Prussia set the crown on his own head in the castle church. Today a guard stamps his feet in the cold, and a boy asks him a riddle: “If I walk onto the Kneiphof by one bridge, how do I get off?” “By another,” says the guard. “Every time you go onto an island, you must come off it again.” The boy walks away, counting on his fingers.',
+  adv6T:'The grain warehouses',adv6P:'Lastadie quay · Speicher',
+  adv6S:'Thursday, St Nicholas’s Day. The sailors still drink to him: he is the patron of seafarers. On the Lastadie quay the porters hoist the last sacks of grain into the warehouses, grain that came down the river from Lithuania. The boy from the castle gate is here too. With a lump of chalk he has drawn four dots and seven lines on a warehouse door, and he traces them with his finger, again and again.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -851,7 +854,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv4T:'Die Arkaden der Börse',adv4P:'Kneiphof · Börse an der Grünen Brücke',
   adv4S:'Dienstag an der Börse bei der Grünen Brücke. Unter den Arkaden reden die Kaufleute über Getreide, Hering und Eis: Die letzten Schiffe wollen hinaus, bevor der Pregel zufriert. Ein Kaufmann zeichnet die Stadt für einen Freund in Danzig. Er lässt die Straßen, die Kirchen und die Biegungen des Flusses weg und zeichnet nur vier Punkte für die vier Stadtteile und sieben Linien für die Brücken. Herrn Euler würde diese Zeichnung gefallen: Für sein Rätsel zählt nichts anderes.',
   adv5T:'Das Schlosstor',adv5P:'Schlossplatz · Königsberger Schloss',
-  adv5S:'Mittwoch am Schlosstor. 1701 hat sich hinter diesen Mauern der erste König in Preußen in der Schlosskirche selbst die Krone aufgesetzt. Heute stampft ein Wachposten in der Kälte mit den Füßen, und ein Junge stellt ihm ein Rätsel: „Wenn ich über eine Brücke auf den Kneiphof gehe, wie komme ich wieder herunter?“ „Über eine andere“, sagt der Wachposten. „Jedes Mal, wenn du auf eine Insel gehst, musst du auch wieder herunter.“ Der Junge geht davon und zählt an den Fingern.'},
+  adv5S:'Mittwoch am Schlosstor. 1701 hat sich hinter diesen Mauern der erste König in Preußen in der Schlosskirche selbst die Krone aufgesetzt. Heute stampft ein Wachposten in der Kälte mit den Füßen, und ein Junge stellt ihm ein Rätsel: „Wenn ich über eine Brücke auf den Kneiphof gehe, wie komme ich wieder herunter?“ „Über eine andere“, sagt der Wachposten. „Jedes Mal, wenn du auf eine Insel gehst, musst du auch wieder herunter.“ Der Junge geht davon und zählt an den Fingern.',
+  adv6T:'Die Getreidespeicher',adv6P:'Lastadie · Speicher',
+  adv6S:'Donnerstag, Nikolaustag. Die Seeleute trinken noch immer auf ihn: Er ist der Schutzheilige der Seefahrer. An der Lastadie hieven die Träger die letzten Getreidesäcke in die Speicher, Getreide, das aus Litauen den Fluss herabgekommen ist. Der Junge vom Schlosstor ist auch hier. Mit einem Stück Kreide hat er vier Punkte und sieben Linien an eine Speichertür gemalt und fährt sie mit dem Finger nach, immer wieder.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -865,7 +870,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv4T:'Les arcades de la Bourse',adv4P:'Kneiphof · Bourse près du Pont Vert',
   adv4S:'Mardi à la Bourse, près du Pont Vert. Sous les arcades, les marchands parlent de grain, de hareng et de glace : les derniers navires veulent partir avant que le Pregel ne gèle. Un marchand dessine la ville pour un ami de Dantzig. Il laisse de côté les rues, les églises et les méandres du fleuve, et ne trace que quatre points pour les quatre parties de la ville et sept traits pour les ponts. Ce dessin plairait à M. Euler : pour son énigme, rien d’autre ne compte.',
   adv5T:'La porte du château',adv5P:'Place du Château · Château de Königsberg',
-  adv5S:'Mercredi à la porte du château. En 1701, derrière ces murs, le premier roi en Prusse s’est posé lui-même la couronne sur la tête, dans l’église du château. Aujourd’hui, un garde tape des pieds dans le froid, et un garçon lui pose une devinette : « Si j’entre dans le Kneiphof par un pont, comment en sortir ? » « Par un autre, répond le garde. Chaque fois qu’on entre sur une île, il faut en ressortir. » Le garçon s’éloigne en comptant sur ses doigts.'},
+  adv5S:'Mercredi à la porte du château. En 1701, derrière ces murs, le premier roi en Prusse s’est posé lui-même la couronne sur la tête, dans l’église du château. Aujourd’hui, un garde tape des pieds dans le froid, et un garçon lui pose une devinette : « Si j’entre dans le Kneiphof par un pont, comment en sortir ? » « Par un autre, répond le garde. Chaque fois qu’on entre sur une île, il faut en ressortir. » Le garçon s’éloigne en comptant sur ses doigts.',
+  adv6T:'Les entrepôts à grains',adv6P:'Quai de la Lastadie · Speicher',
+  adv6S:'Jeudi, la Saint-Nicolas. Les marins boivent encore à sa santé : il est le patron des gens de mer. Sur le quai de la Lastadie, les porteurs hissent les derniers sacs de grain dans les entrepôts, du grain descendu de Lituanie par le fleuve. Le garçon de la porte du château est là, lui aussi. Avec un morceau de craie, il a dessiné quatre points et sept traits sur une porte d’entrepôt, et il les suit du doigt, encore et encore.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -879,7 +886,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv4T:'Arkady Giełdy',adv4P:'Knipawa · Giełda przy Zielonym Moście',
   adv4S:'Wtorek na Giełdzie przy Zielonym Moście. Pod arkadami kupcy rozmawiają o zbożu, śledziach i lodzie: ostatnie statki chcą wypłynąć, zanim Pregoła zamarznie. Jeden z kupców rysuje miasto dla przyjaciela w Gdańsku. Pomija ulice, kościoły i zakola rzeki, a rysuje tylko cztery kropki dla czterech części miasta i siedem kresek dla mostów. Panu Eulerowi spodobałby się ten rysunek: w jego zagadce nic innego się nie liczy.',
   adv5T:'Brama zamkowa',adv5P:'Plac Zamkowy · Zamek Królewiecki',
-  adv5S:'Środa przy bramie zamkowej. W 1701 roku za tymi murami pierwszy król w Prusach sam włożył sobie koronę na głowę w kościele zamkowym. Dziś wartownik tupie z zimna, a chłopiec zadaje mu zagadkę: „Jeśli wejdę na Knipawę jednym mostem, to jak z niej zejdę?” „Innym” — odpowiada wartownik. — „Za każdym razem, gdy wchodzisz na wyspę, musisz z niej też zejść”. Chłopiec odchodzi, licząc na palcach.'},
+  adv5S:'Środa przy bramie zamkowej. W 1701 roku za tymi murami pierwszy król w Prusach sam włożył sobie koronę na głowę w kościele zamkowym. Dziś wartownik tupie z zimna, a chłopiec zadaje mu zagadkę: „Jeśli wejdę na Knipawę jednym mostem, to jak z niej zejdę?” „Innym” — odpowiada wartownik. — „Za każdym razem, gdy wchodzisz na wyspę, musisz z niej też zejść”. Chłopiec odchodzi, licząc na palcach.',
+  adv6T:'Spichlerze zbożowe',adv6P:'Nabrzeże Lastadie · Spichrze',
+  adv6S:'Czwartek, dzień świętego Mikołaja. Żeglarze wciąż piją jego zdrowie: to patron ludzi morza. Na nabrzeżu Lastadie tragarze wciągają do spichrzy ostatnie worki zboża, które przypłynęło rzeką z Litwy. Jest tu też chłopiec spod bramy zamkowej. Kawałkiem kredy narysował na drzwiach spichrza cztery kropki i siedem kresek i wodzi po nich palcem, raz po raz.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -893,7 +902,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv4T:'Аркада биржи',adv4P:'Кнайпхоф · Биржа у Зелёного моста',
   adv4S:'Вторник на бирже у Зелёного моста. Под аркадой купцы толкуют о зерне, сельди и льде: последние корабли хотят уйти, пока Прегель не замёрз. Один купец рисует город для друга в Данциге. Он не рисует ни улиц, ни церквей, ни изгибов реки — только четыре точки для четырёх частей города и семь линий для мостов. Господину Эйлеру понравился бы такой рисунок: в его задаче больше ничего не важно.',
   adv5T:'Ворота замка',adv5P:'Замковая площадь · Кёнигсбергский замок',
-  adv5S:'Среда у ворот замка. В 1701 году за этими стенами, в замковой церкви, первый король в Пруссии сам возложил на себя корону. Сегодня часовой притопывает от холода, а мальчик загадывает ему загадку: «Если я войду на Кнайпхоф по одному мосту, как мне оттуда уйти?» — «По другому, — отвечает часовой. — Всякий раз, как заходишь на остров, нужно с него и уйти». Мальчик уходит, считая на пальцах.'},
+  adv5S:'Среда у ворот замка. В 1701 году за этими стенами, в замковой церкви, первый король в Пруссии сам возложил на себя корону. Сегодня часовой притопывает от холода, а мальчик загадывает ему загадку: «Если я войду на Кнайпхоф по одному мосту, как мне оттуда уйти?» — «По другому, — отвечает часовой. — Всякий раз, как заходишь на остров, нужно с него и уйти». Мальчик уходит, считая на пальцах.',
+  adv6T:'Зерновые амбары',adv6P:'Набережная Ластадие · Амбары',
+  adv6S:'Четверг, Николин день. Моряки до сих пор пьют за его здоровье: он покровитель мореходов. На набережной Ластадие грузчики поднимают в амбары последние мешки зерна — зерна, пришедшего по реке из Литвы. Здесь и мальчик от ворот замка. Куском мела он нарисовал на двери амбара четыре точки и семь линий и снова и снова обводит их пальцем.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -907,7 +918,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv4T:'交易所的拱廊',adv4P:'克奈普霍夫・綠橋旁的交易所',
   adv4S:'星期二，綠橋旁的交易所。拱廊下，商人們談著穀物、鯡魚和冰：最後幾艘船想趕在普雷格爾河結冰前出港。有位商人正在為但澤的朋友畫這座城。他略去街道、教堂和河流的彎曲，只畫了四個點代表城市的四個部分，七條線代表七座橋。歐拉先生一定會喜歡這張圖：對他的謎題來說，其他一切都無關緊要。',
   adv5T:'城堡大門',adv5P:'城堡廣場・柯尼斯堡城堡',
-  adv5S:'星期三，城堡大門前。1701年，就在這道牆後的城堡教堂裡，第一位「在普魯士的國王」親手為自己戴上了王冠。今天，一名衛兵在寒風中跺著腳，一個男孩問他一道謎題：「如果我從一座橋走上克奈普霍夫，要怎麼下來？」「走另一座橋，」衛兵說，「每次走上一座島，就一定得再走下來。」男孩一邊走開，一邊扳著手指數。'},
+  adv5S:'星期三，城堡大門前。1701年，就在這道牆後的城堡教堂裡，第一位「在普魯士的國王」親手為自己戴上了王冠。今天，一名衛兵在寒風中跺著腳，一個男孩問他一道謎題：「如果我從一座橋走上克奈普霍夫，要怎麼下來？」「走另一座橋，」衛兵說，「每次走上一座島，就一定得再走下來。」男孩一邊走開，一邊扳著手指數。',
+  adv6T:'穀物倉庫',adv6P:'拉斯塔迪碼頭・糧倉',
+  adv6S:'星期四，聖尼古拉日。水手們至今仍會為他舉杯：他是航海人的主保聖人。在拉斯塔迪碼頭，搬運工把最後幾袋穀物吊進倉庫，這些穀物是從立陶宛順河而下運來的。城堡大門前的那個男孩也在這裡。他用一塊粉筆在倉庫門上畫了四個點和七條線，正用手指一遍又一遍地描著。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -921,7 +934,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv4T:'取引所のアーケード',adv4P:'クナイプホーフ・緑の橋のたもとの取引所',
   adv4S:'火曜日、緑の橋のたもとの取引所。アーケードの下で、商人たちが穀物やニシン、そして氷の話をしています。最後の船は、プレーゲル川が凍る前に出港したいのです。ある商人は、ダンツィヒの友人のために町の絵を描いています。通りも教会も川の曲がりも省き、町の四つの部分を四つの点で、橋を七本の線で描くだけ。オイラー先生もこの絵を気に入るでしょう。先生の謎には、それ以外は何も関係ないのですから。',
   adv5T:'城の門',adv5P:'城前広場・ケーニヒスベルク城',
-  adv5S:'水曜日、城の門の前。1701年、この壁の向こうの城の教会で、最初の「プロイセンにおける王」が自らの頭に王冠を載せました。今日は衛兵が寒さに足踏みをしていて、ひとりの少年がなぞなぞを出します。「ひとつの橋でクナイプホーフに渡ったら、どうやって出るの？」「別の橋でさ」と衛兵。「島に入るたびに、そこから出なくちゃならない」。少年は指を折って数えながら去っていきます。'},
+  adv5S:'水曜日、城の門の前。1701年、この壁の向こうの城の教会で、最初の「プロイセンにおける王」が自らの頭に王冠を載せました。今日は衛兵が寒さに足踏みをしていて、ひとりの少年がなぞなぞを出します。「ひとつの橋でクナイプホーフに渡ったら、どうやって出るの？」「別の橋でさ」と衛兵。「島に入るたびに、そこから出なくちゃならない」。少年は指を折って数えながら去っていきます。',
+  adv6T:'穀物倉庫',adv6P:'ラスタディエ河岸・シュパイヒャー',
+  adv6S:'木曜日、聖ニコラウスの日。船乗りたちは今もこの聖人に杯を上げます。航海する人々の守護聖人だからです。ラスタディエ河岸では、荷運びたちがリトアニアから川を下ってきた穀物の最後の袋を倉庫へ吊り上げています。城の門の少年もここにいます。チョークで倉庫の扉に四つの点と七本の線を描き、何度も何度も指でなぞっています。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -935,7 +950,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv4T:'去來所의 아케이드',adv4P:'크나이프호프 · 綠橋 옆 去來所',
   adv4S:'火曜日, 綠橋 옆 去來所입니다. 아케이드 아래에서 商人들이 穀食과 靑魚, 그리고 얼음 이야기를 합니다. 마지막 배들은 프레겔江이 얼기 前에 떠나려 합니다. 한 商人은 단치히의 親舊에게 보낼 都市 그림을 그리고 있습니다. 거리도 敎會도 江의 굽이도 빼고, 都市의 네 部分을 點 네 個로, 다리를 線 일곱 個로만 그립니다. 오일러 先生도 이 그림을 좋아할 것입니다. 그의 수수께끼에는 다른 것이 아무 相關 없으니까요.',
   adv5T:'城門',adv5P:'城 廣場 · 쾨니히스베르크 城',
-  adv5S:'水曜日, 城門 앞입니다. 1701年, 이 담 너머 城 敎會에서 프로이센의 첫 王이 스스로 王冠을 머리에 썼습니다. 오늘은 守備兵이 추위에 발을 구르고, 한 少年이 그에게 수수께끼를 냅니다. 「다리 하나로 크나이프호프에 들어가면, 어떻게 나오나요?」 「다른 다리로.」 守備兵이 말합니다. 「섬에 들어갈 때마다 다시 나와야 하지.」 少年은 손가락을 꼽으며 걸어갑니다.'}};
+  adv5S:'水曜日, 城門 앞입니다. 1701年, 이 담 너머 城 敎會에서 프로이센의 첫 王이 스스로 王冠을 머리에 썼습니다. 오늘은 守備兵이 추위에 발을 구르고, 한 少年이 그에게 수수께끼를 냅니다. 「다리 하나로 크나이프호프에 들어가면, 어떻게 나오나요?」 「다른 다리로.」 守備兵이 말합니다. 「섬에 들어갈 때마다 다시 나와야 하지.」 少年은 손가락을 꼽으며 걸어갑니다.',
+  adv6T:'穀物 倉庫',adv6P:'라스타디 埠頭 · 倉庫',
+  adv6S:'木曜日, 聖 니콜라오의 날입니다. 船員들은 只今도 그를 위해 盞을 듭니다. 그는 뱃사람의 守護聖人입니다. 라스타디 埠頭에서는 짐꾼들이 리투아니아에서 江을 따라 내려온 穀食의 마지막 자루들을 倉庫로 끌어올립니다. 城門 앞의 그 少年도 여기 있습니다. 분필 조각으로 倉庫 門에 點 네 個와 線 일곱 個를 그려 놓고, 손가락으로 몇 番이고 따라 그립니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
