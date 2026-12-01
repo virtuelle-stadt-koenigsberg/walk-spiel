@@ -834,7 +834,8 @@ const ADVENT_DOORS=[
   {n:15,x:56,z:-181,lx:50.6,lz:-188},       // the Altstadt market, by the old town hall (Stadtgericht)
   {n:16,x:-110,z:134,lx:-104,lz:130},       // the Vorstadt end of the Giblets Bridge
   {n:17,x:310,z:-139,lx:316,lz:-135},       // the Löbenicht end of the Wooden Bridge
-  {n:18,x:216,z:-329,lx:221,lz:-325}        // the Rossgarten market
+  {n:18,x:216,z:-329,lx:221,lz:-325},       // the Rossgarten market
+  {n:19,x:420,z:150,lx:426,lz:146.5}        // the Vorstadt end of the High Bridge
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -876,7 +877,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv17T:'The end of the Wooden Bridge',adv17P:'Löbenicht · Wooden Bridge',
   adv17S:'Monday at the Löbenicht end of the Wooden Bridge. Carpenters are replacing planks the frost has split, before the snow comes. The boys from the Latin school watch and tell them about the puzzle that cannot be solved. The master carpenter wipes his hands. “Give me timber for an eighth bridge,” he says, “and I’ll make your walk possible.” The boys laugh. He doesn’t.',
   adv18T:'The Rossgarten market',adv18P:'Rossgarten · Rossgarten Market',
-  adv18S:'Tuesday on the Rossgarten market. The first snow fell in the night, and the square is white. The old people say the Teutonic Knights once kept their horses here, and that is how the Rossgarten got its name. Children run across the square and look back at their footprints. One girl walks very carefully, never stepping in her own tracks. “That’s the rule of the bridges,” she says. “You may not go the same way twice.”'},
+  adv18S:'Tuesday on the Rossgarten market. The first snow fell in the night, and the square is white. The old people say the Teutonic Knights once kept their horses here, and that is how the Rossgarten got its name. Children run across the square and look back at their footprints. One girl walks very carefully, never stepping in her own tracks. “That’s the rule of the bridges,” she says. “You may not go the same way twice.”',
+  adv19T:'The end of the High Bridge',adv19P:'Vorstadt · High Bridge',
+  adv19S:'Wednesday at the High Bridge, on the eastern edge of the city. The river carries the first floes of ice down from the meadows. Two boys meet in the middle of the bridge: the boy from the castle gate and Immanuel from the University gate. They compare their notes. North bank, three. Lomse, three. Vorstadt, three. “Only the Kneiphof is left,” says Immanuel. They agree to count it together, on the shortest day of the year.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -916,7 +919,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv17T:'Am Ende der Holzbrücke',adv17P:'Löbenicht · Holzbrücke',
   adv17S:'Montag am löbenichtschen Ende der Holzbrücke. Zimmerleute ersetzen Bohlen, die der Frost gesprengt hat, bevor der Schnee kommt. Die Jungen aus der Lateinschule sehen zu und erzählen ihnen von dem Rätsel, das sich nicht lösen lässt. Der Zimmermeister wischt sich die Hände ab. „Gebt mir Holz für eine achte Brücke“, sagt er, „und ich mache euren Weg möglich.“ Die Jungen lachen. Er nicht.',
   adv18T:'Der Roßgärter Markt',adv18P:'Roßgarten · Roßgärter Markt',
-  adv18S:'Dienstag auf dem Roßgärter Markt. In der Nacht ist der erste Schnee gefallen, und der Platz ist weiß. Die Alten sagen, hier hätten einst die Deutschordensritter ihre Pferde gehalten, daher habe der Roßgarten seinen Namen. Kinder rennen über den Platz und schauen sich nach ihren Fußspuren um. Ein Mädchen geht ganz vorsichtig und tritt nie in die eigene Spur. „Das ist die Regel der Brücken“, sagt sie. „Man darf nicht zweimal denselben Weg gehen.“'},
+  adv18S:'Dienstag auf dem Roßgärter Markt. In der Nacht ist der erste Schnee gefallen, und der Platz ist weiß. Die Alten sagen, hier hätten einst die Deutschordensritter ihre Pferde gehalten, daher habe der Roßgarten seinen Namen. Kinder rennen über den Platz und schauen sich nach ihren Fußspuren um. Ein Mädchen geht ganz vorsichtig und tritt nie in die eigene Spur. „Das ist die Regel der Brücken“, sagt sie. „Man darf nicht zweimal denselben Weg gehen.“',
+  adv19T:'Am Ende der Hohen Brücke',adv19P:'Vorstadt · Hohe Brücke',
+  adv19S:'Mittwoch an der Hohen Brücke, am Ostrand der Stadt. Der Fluss trägt die ersten Eisschollen von den Wiesen herab. Zwei Jungen treffen sich mitten auf der Brücke: der Junge vom Schlosstor und Immanuel vom Universitätstor. Sie vergleichen ihre Notizen. Nordufer: drei. Lomse: drei. Vorstadt: drei. „Nur der Kneiphof fehlt noch“, sagt Immanuel. Sie verabreden sich, ihn gemeinsam zu zählen, am kürzesten Tag des Jahres.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -956,7 +961,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv17T:'Au bout du Pont de Bois',adv17P:'Löbenicht · Pont de Bois',
   adv17S:'Lundi au bout du Pont de Bois, côté Löbenicht. Des charpentiers remplacent les planches que le gel a fendues, avant que la neige n’arrive. Les garçons de l’école latine les regardent et leur parlent de l’énigme qu’on ne peut pas résoudre. Le maître charpentier s’essuie les mains. « Donnez-moi du bois pour un huitième pont, dit-il, et je rendrai votre promenade possible. » Les garçons rient. Lui, non.',
   adv18T:'Le marché du Rossgarten',adv18P:'Rossgarten · Marché du Rossgarten',
-  adv18S:'Mardi sur le marché du Rossgarten. La première neige est tombée dans la nuit, et la place est blanche. Les anciens disent que les chevaliers Teutoniques gardaient ici leurs chevaux, et que c’est de là que vient le nom de Rossgarten. Des enfants traversent la place en courant et se retournent sur leurs traces. Une fillette marche avec grand soin, sans jamais poser le pied dans ses propres pas. « C’est la règle des ponts, dit-elle. On n’a pas le droit de passer deux fois par le même chemin. »'},
+  adv18S:'Mardi sur le marché du Rossgarten. La première neige est tombée dans la nuit, et la place est blanche. Les anciens disent que les chevaliers Teutoniques gardaient ici leurs chevaux, et que c’est de là que vient le nom de Rossgarten. Des enfants traversent la place en courant et se retournent sur leurs traces. Une fillette marche avec grand soin, sans jamais poser le pied dans ses propres pas. « C’est la règle des ponts, dit-elle. On n’a pas le droit de passer deux fois par le même chemin. »',
+  adv19T:'Au bout du Pont Haut',adv19P:'Vorstadt · Pont Haut',
+  adv19S:'Mercredi au Pont Haut, à la lisière est de la ville. Le fleuve charrie les premiers glaçons descendus des prairies. Deux garçons se retrouvent au milieu du pont : le garçon de la porte du château et Immanuel, de la porte de l’université. Ils comparent leurs notes. Rive nord : trois. Lomse : trois. Vorstadt : trois. « Il ne reste que le Kneiphof », dit Immanuel. Ils conviennent de le compter ensemble, le jour le plus court de l’année.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -996,7 +1003,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv17T:'Przy końcu Mostu Drewnianego',adv17P:'Lipnik · Most Drewniany',
   adv17S:'Poniedziałek przy lipnickim końcu Mostu Drewnianego. Cieśle wymieniają deski, które rozsadził mróz, zanim spadnie śnieg. Chłopcy ze szkoły łacińskiej przyglądają się i opowiadają im o zagadce, której nie da się rozwiązać. Mistrz ciesielski wyciera ręce. „Dajcie mi drewno na ósmy most — mówi — a sprawię, że wasz spacer będzie możliwy”. Chłopcy się śmieją. On nie.',
   adv18T:'Rynek Rossgarten',adv18P:'Rossgarten · Rynek Rossgarten',
-  adv18S:'Wtorek na Rynku Rossgarten. W nocy spadł pierwszy śnieg i plac jest biały. Starzy ludzie mówią, że kiedyś Krzyżacy trzymali tu konie i stąd Rossgarten ma swoją nazwę. Dzieci biegają po placu i oglądają się na swoje ślady. Jedna dziewczynka idzie bardzo ostrożnie i nigdy nie staje we własnym śladzie. „Taka jest zasada mostów — mówi. — Nie wolno iść dwa razy tą samą drogą”.'},
+  adv18S:'Wtorek na Rynku Rossgarten. W nocy spadł pierwszy śnieg i plac jest biały. Starzy ludzie mówią, że kiedyś Krzyżacy trzymali tu konie i stąd Rossgarten ma swoją nazwę. Dzieci biegają po placu i oglądają się na swoje ślady. Jedna dziewczynka idzie bardzo ostrożnie i nigdy nie staje we własnym śladzie. „Taka jest zasada mostów — mówi. — Nie wolno iść dwa razy tą samą drogą”.',
+  adv19T:'Przy końcu Mostu Wysokiego',adv19P:'Przedmieście · Most Wysoki',
+  adv19S:'Środa przy Moście Wysokim, na wschodnim skraju miasta. Rzeka niesie z łąk pierwsze kry. Na środku mostu spotyka się dwóch chłopców: chłopiec spod bramy zamkowej i Immanuel spod bramy uniwersytetu. Porównują notatki. Północny brzeg: trzy. Lomse: trzy. Przedmieście: trzy. „Została tylko Knipawa” — mówi Immanuel. Umawiają się, że policzą ją razem, w najkrótszy dzień roku.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -1036,7 +1045,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv17T:'У конца Деревянного моста',adv17P:'Лёбенихт · Деревянный мост',
   adv17S:'Понедельник у лёбенихтского конца Деревянного моста. Плотники меняют доски, которые расколол мороз, пока не выпал снег. Мальчики из латинской школы смотрят и рассказывают им о загадке, которую нельзя решить. Старший плотник вытирает руки. «Дайте мне лесу на восьмой мост, — говорит он, — и я сделаю вашу прогулку возможной». Мальчики смеются. Он — нет.',
   adv18T:'Россгартенский рынок',adv18P:'Россгартен · Россгартенский рынок',
-  adv18S:'Вторник на Россгартенском рынке. Ночью выпал первый снег, и площадь белая. Старики говорят, что когда-то здесь держали коней рыцари Тевтонского ордена, оттого Россгартен так и назван. Дети бегают по площади и оглядываются на свои следы. Одна девочка идёт очень осторожно и ни разу не наступает в собственный след. «Это правило мостов, — говорит она. — Нельзя дважды идти одной и той же дорогой».'},
+  adv18S:'Вторник на Россгартенском рынке. Ночью выпал первый снег, и площадь белая. Старики говорят, что когда-то здесь держали коней рыцари Тевтонского ордена, оттого Россгартен так и назван. Дети бегают по площади и оглядываются на свои следы. Одна девочка идёт очень осторожно и ни разу не наступает в собственный след. «Это правило мостов, — говорит она. — Нельзя дважды идти одной и той же дорогой».',
+  adv19T:'У конца Высокого моста',adv19P:'Форштадт · Высокий мост',
+  adv19S:'Среда у Высокого моста, на восточной окраине города. Река несёт с лугов первые льдины. Посреди моста встречаются двое мальчиков: мальчик от ворот замка и Иммануил от ворот университета. Они сверяют записи. Северный берег: три. Ломзе: три. Форштадт: три. «Остался только Кнайпхоф», — говорит Иммануил. Они договариваются сосчитать его вместе, в самый короткий день года.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1076,7 +1087,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv17T:'木橋的橋頭',adv17P:'勒貝尼希特・木橋',
   adv17S:'星期一，木橋靠勒貝尼希特的那一頭。趁著還沒下雪，木匠們正在更換被霜凍裂的橋板。拉丁學校的男孩們在一旁看著，跟他們說起那道解不開的謎題。木匠師傅擦了擦手。「給我木料蓋第八座橋，」他說，「我就讓你們走得成。」男孩們笑了。他沒有笑。',
   adv18T:'羅斯花園市集廣場',adv18P:'羅斯花園・羅斯花園市集廣場',
-  adv18S:'星期二，羅斯花園市集廣場。夜裡下了第一場雪，廣場一片雪白。老人們說，條頓騎士團從前在這裡養馬，「羅斯花園」（馬園）這個名字就是這麼來的。孩子們跑過廣場，回頭看自己的腳印。有個女孩走得小心翼翼，從不踩到自己的腳印。「這就是那些橋的規則，」她說，「同一條路不能走兩次。」'},
+  adv18S:'星期二，羅斯花園市集廣場。夜裡下了第一場雪，廣場一片雪白。老人們說，條頓騎士團從前在這裡養馬，「羅斯花園」（馬園）這個名字就是這麼來的。孩子們跑過廣場，回頭看自己的腳印。有個女孩走得小心翼翼，從不踩到自己的腳印。「這就是那些橋的規則，」她說，「同一條路不能走兩次。」',
+  adv19T:'高橋的橋頭',adv19P:'前城區・高橋',
+  adv19S:'星期三，城市東緣的高橋。河水從草地那頭帶下了第一批浮冰。兩個男孩在橋中央碰面：城堡大門前的那個男孩，和大學校門前的伊曼努爾。他們對照彼此的筆記。北岸：三座。洛姆塞：三座。前城區：三座。「只剩克奈普霍夫了。」伊曼努爾說。他們約好在一年中白晝最短的那一天，一起去數。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1116,7 +1129,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv17T:'木の橋のたもと',adv17P:'レーベニヒト・木の橋',
   adv17S:'月曜日、木の橋のレーベニヒト側のたもと。雪が来る前に、大工たちが霜で割れた板を張り替えています。ラテン語学校の少年たちが見物しながら、解けないなぞのことを話します。棟梁は手をぬぐって言います。「八つ目の橋の材木をくれれば、その散歩ができるようにしてやるさ」。少年たちは笑います。棟梁は笑いません。',
   adv18T:'ロスガルテン市場',adv18P:'ロスガルテン・ロスガルテン市場',
-  adv18S:'火曜日、ロスガルテン市場。夜のうちに初雪が降り、広場は真っ白です。年寄りたちは、昔ここでドイツ騎士団が馬を飼っていたので「ロスガルテン（馬の庭）」と呼ばれるのだと言います。子どもたちが広場を駆けまわり、振り返って自分の足跡を眺めます。ひとりの女の子は、自分の足跡を決して踏まないよう、そっと歩いています。「これが橋のきまりよ」と彼女。「同じ道を二度通っちゃだめなの」。'},
+  adv18S:'火曜日、ロスガルテン市場。夜のうちに初雪が降り、広場は真っ白です。年寄りたちは、昔ここでドイツ騎士団が馬を飼っていたので「ロスガルテン（馬の庭）」と呼ばれるのだと言います。子どもたちが広場を駆けまわり、振り返って自分の足跡を眺めます。ひとりの女の子は、自分の足跡を決して踏まないよう、そっと歩いています。「これが橋のきまりよ」と彼女。「同じ道を二度通っちゃだめなの」。',
+  adv19T:'高い橋のたもと',adv19P:'フォアシュタット・高い橋',
+  adv19S:'水曜日、町の東のはずれの高い橋。川は牧草地のほうから最初の流氷を運んできます。橋の真ん中で二人の少年が出会います。城の門の少年と、大学の門のイマヌエルです。二人はメモを見せ合います。北岸、三つ。ロムゼ、三つ。フォアシュタット、三つ。「残るはクナイプホーフだけだね」とイマヌエル。二人は、一年でいちばん昼の短い日に、いっしょに数えようと約束します。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1156,7 +1171,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv17T:'木橋 끝',adv17P:'뢰베니히트 · 木橋',
   adv17S:'月曜日, 木橋의 뢰베니히트 쪽 끝입니다. 눈이 오기 前에 木手들이 서리에 갈라진 널빤지를 갈고 있습니다. 라틴語 學校 少年들이 구경하며 풀 수 없는 수수께끼 이야기를 해 줍니다. 都木手가 손을 닦습니다. 「여덟째 다리를 놓을 材木을 주면, 너희 散策이 되게 해 주마.」 少年들은 웃습니다. 그는 웃지 않습니다.',
   adv18T:'로스가르텐 市場',adv18P:'로스가르텐 · 로스가르텐 市場',
-  adv18S:'火曜日, 로스가르텐 市場입니다. 밤사이 첫눈이 내려 廣場이 하얗습니다. 어른들은 옛날 튜턴 騎士團이 이곳에서 말을 길러서 「로스가르텐(말 동산)」이라는 이름이 붙었다고 말합니다. 아이들이 廣場을 뛰어다니다 뒤돌아 自己 발자국을 봅니다. 한 少女는 自己 발자국을 한 番도 밟지 않으려고 아주 조심조심 걷습니다. 「이게 다리의 規則이야.」 少女가 말합니다. 「같은 길을 두 番 가면 안 돼.」'}};
+  adv18S:'火曜日, 로스가르텐 市場입니다. 밤사이 첫눈이 내려 廣場이 하얗습니다. 어른들은 옛날 튜턴 騎士團이 이곳에서 말을 길러서 「로스가르텐(말 동산)」이라는 이름이 붙었다고 말합니다. 아이들이 廣場을 뛰어다니다 뒤돌아 自己 발자국을 봅니다. 한 少女는 自己 발자국을 한 番도 밟지 않으려고 아주 조심조심 걷습니다. 「이게 다리의 規則이야.」 少女가 말합니다. 「같은 길을 두 番 가면 안 돼.」',
+  adv19T:'高橋 끝',adv19P:'포어슈타트 · 高橋',
+  adv19S:'水曜日, 都市 東쪽 끝의 高橋입니다. 江물이 풀밭 쪽에서 첫 流氷을 실어 옵니다. 다리 한가운데서 두 少年이 만납니다. 城門 앞의 그 少年과 大學 正門의 임마누엘입니다. 둘은 메모를 맞춰 봅니다. 北쪽 江岸: 세 個. 롬제: 세 個. 포어슈타트: 세 個. 「크나이프호프만 남았네.」 임마누엘이 말합니다. 둘은 한 해 中 낮이 가장 짧은 날에 함께 세기로 約束합니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
