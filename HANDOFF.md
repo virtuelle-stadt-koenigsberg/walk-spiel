@@ -114,6 +114,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 7 — the University's gate on the Collegium Platz, Kneiphof (Friday 7 Dec 1736; young Immanuel Kant, 12, reads a chalked line: a land you only pass through needs its bridges in pairs).
   - 8 — the Lomse end of the Honey Bridge (Saturday 8 Dec 1736; a carter counts three bridges off the Lomse, like the north bank: an odd number again).
   - 9 — the Steindamm church's tower door, in the lane on its west side (second Sunday of Advent, 9 Dec 1736; Gospel of signs in sun, moon and stars; a breather: the boy counts stars instead of bridges).
+  - 10 — the Vorstadt Langgasse, south of the Green Bridge (Monday 10 Dec 1736; Kant's father, a harness-maker, works nearby; three bridges off the south bank, odd again).
 
 ## 7. Known bugs and rough edges
 
@@ -130,7 +131,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 10–24 (see §6).
+- Advent doors 11–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 

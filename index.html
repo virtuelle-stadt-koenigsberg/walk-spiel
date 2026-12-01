@@ -825,7 +825,8 @@ const ADVENT_DOORS=[
   {n:6,x:-345,z:-47,lx:-352.6,lz:-48.6},    // the grain warehouses on the Lastadie quay
   {n:7,x:125,z:-58,lx:128,lz:-64.2},        // the University's gate on the Collegium Platz, Kneiphof
   {n:8,x:264,z:0,lx:259.5,lz:-6},           // the Lomse end of the Honey Bridge
-  {n:9,x:-357,z:-288,lx:-358.6,lz:-281.5}   // the Steindamm church's tower door, in the lane on its west side
+  {n:9,x:-357,z:-288,lx:-358.6,lz:-281.5},  // the Steindamm church's tower door, in the lane on its west side
+  {n:10,x:10,z:170,lx:16.5,lz:166}          // the Vorstadt Langgasse, south of the Green Bridge
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -849,7 +850,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv8T:'The end of the Honey Bridge',adv8P:'Lomse · Honey Bridge',
   adv8S:'Saturday on the Lomse, the island of warehouses and gardens. The gardens are bare now, and the gardeners are spreading straw over the beds against the frost. Carts rattle over the Honey Bridge from the Kneiphof. A carter counts the ways off this island: the Honey Bridge, the Wooden Bridge and the High Bridge. Three, like the north bank. An odd number again.',
   adv9T:'The tower door of the Steindamm church',adv9P:'Steindamm · Steindammer Kirche',
-  adv9S:'The second Sunday of Advent. In the Steindamm church, one of the oldest in the city, the pastor reads the Gospel for the day: there will be signs in the sun, the moon and the stars. The service ends in the early December dusk, and the sky has cleared. The boy from the castle gate walks home with his head tipped back. Tonight he is counting stars instead of bridges.'},
+  adv9S:'The second Sunday of Advent. In the Steindamm church, one of the oldest in the city, the pastor reads the Gospel for the day: there will be signs in the sun, the moon and the stars. The service ends in the early December dusk, and the sky has cleared. The boy from the castle gate walks home with his head tipped back. Tonight he is counting stars instead of bridges.',
+  adv10T:'The Langgasse in the Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
+  adv10S:'Monday on the Langgasse, the long main street of the Vorstadt. Bakers, carters and harness-makers are at work. Somewhere near here a harness-maker named Kant is stitching leather; his son Immanuel, the boy from the University gate, is at school. A baker’s apprentice counts the bridges off the south bank: the Green Bridge, the Giblets Bridge and the High Bridge. Three, odd like the Lomse and the north bank.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -871,7 +874,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv8T:'Am Ende der Honigbrücke',adv8P:'Lomse · Honigbrücke',
   adv8S:'Samstag auf der Lomse, der Insel der Speicher und Gärten. Die Gärten sind jetzt kahl, und die Gärtner breiten Stroh über die Beete, gegen den Frost. Wagen rattern vom Kneiphof über die Honigbrücke. Ein Fuhrmann zählt die Wege von dieser Insel: die Honigbrücke, die Holzbrücke und die Hohe Brücke. Drei, wie am Nordufer. Wieder eine ungerade Zahl.',
   adv9T:'Die Turmtür der Steindammer Kirche',adv9P:'Steindamm · Steindammer Kirche',
-  adv9S:'Der zweite Advent. In der Steindammer Kirche, einer der ältesten der Stadt, liest der Pfarrer das Evangelium des Tages: Es werden Zeichen geschehen an Sonne, Mond und Sternen. Der Gottesdienst endet in der frühen Dezemberdämmerung, und der Himmel ist aufgeklart. Der Junge vom Schlosstor geht mit in den Nacken gelegtem Kopf nach Hause. Heute Abend zählt er Sterne statt Brücken.'},
+  adv9S:'Der zweite Advent. In der Steindammer Kirche, einer der ältesten der Stadt, liest der Pfarrer das Evangelium des Tages: Es werden Zeichen geschehen an Sonne, Mond und Sternen. Der Gottesdienst endet in der frühen Dezemberdämmerung, und der Himmel ist aufgeklart. Der Junge vom Schlosstor geht mit in den Nacken gelegtem Kopf nach Hause. Heute Abend zählt er Sterne statt Brücken.',
+  adv10T:'Die Langgasse in der Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
+  adv10S:'Montag auf der Langgasse, der langen Hauptstraße der Vorstadt. Bäcker, Fuhrleute und Riemer sind bei der Arbeit. Irgendwo hier in der Nähe näht ein Riemer namens Kant Leder; sein Sohn Immanuel, der Junge vom Universitätstor, ist in der Schule. Ein Bäckerlehrling zählt die Brücken vom Südufer: die Grüne Brücke, die Köttelbrücke und die Hohe Brücke. Drei, ungerade wie bei der Lomse und am Nordufer.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -893,7 +898,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv8T:'Au bout du Pont du Miel',adv8P:'Lomse · Pont du Miel',
   adv8S:'Samedi sur la Lomse, l’île des entrepôts et des jardins. Les jardins sont nus à présent, et les jardiniers étendent de la paille sur les plates-bandes contre le gel. Des charrettes venues du Kneiphof cahotent sur le Pont du Miel. Un charretier compte les chemins qui quittent cette île : le Pont du Miel, le Pont de Bois et le Pont Haut. Trois, comme sur la rive nord. Encore un nombre impair.',
   adv9T:'La porte de la tour de l’église du Steindamm',adv9P:'Steindamm · Église du Steindamm',
-  adv9S:'Deuxième dimanche de l’Avent. Dans l’église du Steindamm, l’une des plus anciennes de la ville, le pasteur lit l’Évangile du jour : il y aura des signes dans le soleil, la lune et les étoiles. L’office s’achève dans le crépuscule précoce de décembre, et le ciel s’est dégagé. Le garçon de la porte du château rentre chez lui, la tête renversée en arrière. Ce soir, il compte les étoiles au lieu des ponts.'},
+  adv9S:'Deuxième dimanche de l’Avent. Dans l’église du Steindamm, l’une des plus anciennes de la ville, le pasteur lit l’Évangile du jour : il y aura des signes dans le soleil, la lune et les étoiles. L’office s’achève dans le crépuscule précoce de décembre, et le ciel s’est dégagé. Le garçon de la porte du château rentre chez lui, la tête renversée en arrière. Ce soir, il compte les étoiles au lieu des ponts.',
+  adv10T:'La Langgasse de la Vorstadt',adv10P:'Vorstadt · Vorstädtische Langgasse',
+  adv10S:'Lundi sur la Langgasse, la longue grand-rue de la Vorstadt. Boulangers, charretiers et bourreliers sont à l’ouvrage. Quelque part près d’ici, un bourrelier nommé Kant coud du cuir ; son fils Immanuel, le garçon de la porte de l’université, est à l’école. Un apprenti boulanger compte les ponts qui quittent la rive sud : le Pont Vert, le Pont des Tripes et le Pont Haut. Trois, un nombre impair, comme pour la Lomse et la rive nord.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -915,7 +922,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv8T:'Przy końcu Mostu Miodowego',adv8P:'Lomse · Most Miodowy',
   adv8S:'Sobota na Lomse, wyspie spichrzy i ogrodów. Ogrody są już nagie, a ogrodnicy rozkładają słomę na grządkach przed mrozem. Wozy z Knipawy turkoczą po Moście Miodowym. Pewien woźnica liczy drogi z tej wyspy: Most Miodowy, Most Drewniany i Most Wysoki. Trzy, tak jak na północnym brzegu. Znowu liczba nieparzysta.',
   adv9T:'Drzwi wieży kościoła na Steindammie',adv9P:'Steindamm · Kościół na Steindammie',
-  adv9S:'Druga niedziela Adwentu. W kościele na Steindammie, jednym z najstarszych w mieście, pastor czyta Ewangelię dnia: będą znaki na słońcu, księżycu i gwiazdach. Nabożeństwo kończy się we wczesnym grudniowym zmierzchu, a niebo się przejaśniło. Chłopiec spod bramy zamkowej wraca do domu z głową zadartą do góry. Dziś wieczorem liczy gwiazdy zamiast mostów.'},
+  adv9S:'Druga niedziela Adwentu. W kościele na Steindammie, jednym z najstarszych w mieście, pastor czyta Ewangelię dnia: będą znaki na słońcu, księżycu i gwiazdach. Nabożeństwo kończy się we wczesnym grudniowym zmierzchu, a niebo się przejaśniło. Chłopiec spod bramy zamkowej wraca do domu z głową zadartą do góry. Dziś wieczorem liczy gwiazdy zamiast mostów.',
+  adv10T:'Langgasse na Przedmieściu',adv10P:'Przedmieście · Vorstädtische Langgasse',
+  adv10S:'Poniedziałek na Langgasse, długiej głównej ulicy Przedmieścia. Piekarze, woźnice i rymarze są przy pracy. Gdzieś niedaleko rymarz nazwiskiem Kant zszywa skórę; jego syn Immanuel, chłopiec spod bramy uniwersytetu, jest w szkole. Uczeń piekarski liczy mosty z południowego brzegu: Most Zielony, Most Flaczany i Most Wysoki. Trzy, nieparzyście, tak jak na Lomse i na północnym brzegu.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -937,7 +946,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv8T:'У конца Медового моста',adv8P:'Ломзе · Медовый мост',
   adv8S:'Суббота на Ломзе, острове складов и садов. Сады теперь голые, и садовники укрывают грядки соломой от мороза. По Медовому мосту с Кнайпхофа гремят телеги. Один возчик пересчитывает пути с этого острова: Медовый мост, Деревянный мост и Высокий мост. Три, как на северном берегу. Опять нечётное число.',
   adv9T:'Дверь башни Штайндаммской кирхи',adv9P:'Штайндамм · Штайндаммская кирха',
-  adv9S:'Второе воскресенье Адвента. В Штайндаммской кирхе, одной из старейших в городе, пастор читает Евангелие дня: будут знамения в солнце, луне и звёздах. Служба кончается в ранних декабрьских сумерках, и небо прояснилось. Мальчик от ворот замка идёт домой, запрокинув голову. Сегодня вечером он считает звёзды, а не мосты.'},
+  adv9S:'Второе воскресенье Адвента. В Штайндаммской кирхе, одной из старейших в городе, пастор читает Евангелие дня: будут знамения в солнце, луне и звёздах. Служба кончается в ранних декабрьских сумерках, и небо прояснилось. Мальчик от ворот замка идёт домой, запрокинув голову. Сегодня вечером он считает звёзды, а не мосты.',
+  adv10T:'Ланггассе в Форштадте',adv10P:'Форштадт · Форштадтская Ланггассе',
+  adv10S:'Понедельник на Ланггассе, длинной главной улице Форштадта. Пекари, возчики и шорники за работой. Где-то здесь поблизости шорник по фамилии Кант шьёт кожу; его сын Иммануил, мальчик от ворот университета, сейчас в школе. Ученик пекаря считает мосты с южного берега: Зелёный мост, Потроховый мост и Высокий мост. Три — нечётно, как у Ломзе и на северном берегу.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -959,7 +970,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv8T:'蜂蜜橋的橋頭',adv8P:'洛姆塞・蜂蜜橋',
   adv8S:'星期六，洛姆塞，一座有倉庫和花園的島。花園此時已一片光禿，園丁們在花圃上鋪稻草防霜。馬車從克奈普霍夫轆轆駛過蜂蜜橋。一位車夫數著離開這座島的路：蜂蜜橋、木橋和高橋。三座，和北岸一樣。又是一個奇數。',
   adv9T:'施坦達姆教堂的塔門',adv9P:'施坦達姆・施坦達姆教堂',
-  adv9S:'降臨節第二主日。在城裡最古老的教堂之一——施坦達姆教堂，牧師宣讀當日的福音：日、月、星辰要顯出異兆。禮拜在十二月早早降臨的暮色中結束，天空已經放晴。城堡大門前的那個男孩仰著頭走回家。今晚，他數的是星星，不是橋。'},
+  adv9S:'降臨節第二主日。在城裡最古老的教堂之一——施坦達姆教堂，牧師宣讀當日的福音：日、月、星辰要顯出異兆。禮拜在十二月早早降臨的暮色中結束，天空已經放晴。城堡大門前的那個男孩仰著頭走回家。今晚，他數的是星星，不是橋。',
+  adv10T:'前城區的長街',adv10P:'前城區・前城長街',
+  adv10S:'星期一，前城長街，前城區那條長長的主街。麵包師、車夫和馬具匠都在幹活。附近某處，一位姓康德的馬具匠正在縫皮革；他的兒子伊曼努爾，就是大學校門前那個男孩，正在上學。一個麵包學徒數著離開南岸的橋：綠橋、內臟橋和高橋。三座，和洛姆塞、北岸一樣，是奇數。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -981,7 +994,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv8T:'蜂蜜橋のたもと',adv8P:'ロムゼ・蜂蜜橋',
   adv8S:'土曜日、倉庫と庭園の島ロムゼ。庭はもうすっかり枯れ、庭師たちが霜よけに花壇へわらを敷いています。クナイプホーフから荷車が蜂蜜橋をがたごと渡ってきます。ひとりの御者が、この島から出る道を数えます。蜂蜜橋、木の橋、高い橋。三つ、北岸と同じです。また奇数です。',
   adv9T:'シュタインダム教会の塔の扉',adv9P:'シュタインダム・シュタインダム教会',
-  adv9S:'待降節第二主日。町でもっとも古い教会のひとつ、シュタインダム教会で、牧師がその日の福音書を読みます。「日と月と星に、しるしが現れる」。礼拝は十二月の早い夕暮れに終わり、空はすっかり晴れています。城の門の少年は、頭をそらして家へ帰っていきます。今夜、彼が数えているのは橋ではなく星です。'},
+  adv9S:'待降節第二主日。町でもっとも古い教会のひとつ、シュタインダム教会で、牧師がその日の福音書を読みます。「日と月と星に、しるしが現れる」。礼拝は十二月の早い夕暮れに終わり、空はすっかり晴れています。城の門の少年は、頭をそらして家へ帰っていきます。今夜、彼が数えているのは橋ではなく星です。',
+  adv10T:'フォアシュタットのラングガッセ',adv10P:'フォアシュタット・ラングガッセ',
+  adv10S:'月曜日、フォアシュタットの長い目抜き通り、ラングガッセ。パン屋や御者、馬具職人が働いています。この近くのどこかで、カントという馬具職人が革を縫っています。息子のイマヌエル、あの大学の門の少年は、今は学校です。パン屋の見習いが南岸から出る橋を数えます。緑の橋、臓物橋、高い橋。三つ、ロムゼや北岸と同じく奇数です。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1003,7 +1018,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv8T:'蜜橋 끝',adv8P:'롬제 · 蜜橋',
   adv8S:'土曜日, 倉庫와 庭園의 섬 롬제입니다. 庭園은 이제 앙상하고, 園丁들은 서리를 막으려고 花壇에 짚을 덮고 있습니다. 크나이프호프에서 수레들이 덜컹거리며 蜜橋를 건너옵니다. 한 마부가 이 섬에서 나가는 길을 셉니다. 蜜橋, 木橋, 高橋. 세 個, 北쪽 江岸과 같습니다. 또 奇數입니다.',
   adv9T:'슈타인담 敎會의 塔門',adv9P:'슈타인담 · 슈타인담 敎會',
-  adv9S:'待臨節 둘째 主日입니다. 都市에서 가장 오래된 敎會 가운데 하나인 슈타인담 敎會에서 牧師가 그날의 福音을 읽습니다. 해와 달과 별들에 徵兆가 있으리라. 禮拜는 이른 十二月 黃昏 속에 끝나고, 하늘은 맑게 개었습니다. 城門 앞의 그 少年은 고개를 뒤로 젖힌 채 집으로 걸어갑니다. 오늘 밤 그는 다리 대신 별을 셉니다.'}};
+  adv9S:'待臨節 둘째 主日입니다. 都市에서 가장 오래된 敎會 가운데 하나인 슈타인담 敎會에서 牧師가 그날의 福音을 읽습니다. 해와 달과 별들에 徵兆가 있으리라. 禮拜는 이른 十二月 黃昏 속에 끝나고, 하늘은 맑게 개었습니다. 城門 앞의 그 少年은 고개를 뒤로 젖힌 채 집으로 걸어갑니다. 오늘 밤 그는 다리 대신 별을 셉니다.',
+  adv10T:'포어슈타트의 랑가세',adv10P:'포어슈타트 · 포어슈타트 랑가세',
+  adv10S:'月曜日, 포어슈타트의 긴 큰길 랑가세입니다. 빵 굽는 이, 마부, 馬具匠이 일하고 있습니다. 이 近處 어딘가에서 칸트라는 馬具匠이 가죽을 꿰매고 있습니다. 그의 아들 임마누엘, 大學 正門의 그 少年은 學校에 있습니다. 빵집 見習生이 南岸에서 나가는 다리를 셉니다. 綠橋, 內臟橋, 高橋. 세 個, 롬제와 北쪽 江岸처럼 奇數입니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
