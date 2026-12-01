@@ -124,6 +124,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
   - 17 — the Löbenicht end of the Wooden Bridge (Monday 17 Dec 1736; a master carpenter: give me timber for an eighth bridge and I'll make your walk possible, which is true, since an eighth bridge leaves two odd lands).
   - 18 — the Rossgarten market (Tuesday 18 Dec 1736; first snow; a girl never steps in her own tracks: the rule of the bridges; no new hint).
   - 19 — the Vorstadt end of the High Bridge (Wednesday 19 Dec 1736; the castle-gate boy and Immanuel compare counts, 3/3/3, and agree to count the Kneiphof on the shortest day).
+  - 20 — the Kneiphof end of the Shopkeepers' Bridge (Thursday 20 Dec 1736; Christmas stalls; a pedlar's wooden seven-bridge puzzle keeps coming back: "it doesn't work"; no new hint).
 
 ## 7. Known bugs and rough edges
 
@@ -140,7 +141,7 @@ Added in Claude Code on 30 Nov 2026 (Door 1).
 
 ## 8. Open requests (not done)
 
-- Advent doors 20–24 (see §6).
+- Advent doors 21–24 (see §6).
 - Move the Schloss wing doors from the end faces to the long sides or the courtyard. I asked; no answer yet.
 - "Difficulties climbing the mound": I fixed the wall banks and bastions, and asked whether "the mound" meant those or the castle hill. No answer yet.
 
