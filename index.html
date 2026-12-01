@@ -234,6 +234,10 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 #credit a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 #credit a:hover{color:#f5d585}
 @media (pointer:coarse){#credit{left:auto;right:calc(14px + env(safe-area-inset-right,0px));text-align:right;max-width:55vw}}
+/* narrow and touch screens: the intro scrolls, so the credit sits at the end of the intro instead of floating over its text */
+#intro .icredit{display:none;font-size:12px;line-height:1.5;color:rgba(244,236,216,.78);margin:18px 0 0}
+#intro .icredit a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:820px),(pointer:coarse){#intro .icredit{display:block}#credit{display:none}#intro{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 /* crosshair: an iron cross, shown only while you carry the Freiheitsfluggerät; gold when a hook would reach */
 #cross{position:fixed;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:3;pointer-events:none;display:none;opacity:.8;transition:opacity .15s,transform .15s}
 #cross.on{display:block}
@@ -303,6 +307,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
     </div>
     <div class="musicrow"><span class="eyebrow" data-i18n="music">Music</span><div class="langs" id="musicIntro" role="group" aria-label="Music"></div></div>
     <button id="begin" type="button" disabled>Preparing the city…</button>
+    <p class="icredit">© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></p>
   </div>
 </div>
 
