@@ -831,7 +831,8 @@ const ADVENT_DOORS=[
   {n:12,x:525,z:-285,lx:523.6,lz:-279},     // the Sackheim church's east door
   {n:13,x:-222,z:-72,lx:-232,lz:-76.5},     // the Packhof's quay on the Pregel
   {n:14,x:-25,z:-246,lx:-27.6,lz:-251.6},   // the Altstadt Latin school's east door
-  {n:15,x:56,z:-181,lx:50.6,lz:-188}        // the Altstadt market, by the old town hall (Stadtgericht)
+  {n:15,x:56,z:-181,lx:50.6,lz:-188},       // the Altstadt market, by the old town hall (Stadtgericht)
+  {n:16,x:-110,z:134,lx:-104,lz:130}        // the Vorstadt end of the Giblets Bridge
 ];
 const ADVENT={
 en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door opens each morning until Christmas Eve. Each has its place in the city: look for the lantern, and the gold star on the map.',
@@ -867,7 +868,9 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv14T:'The door of the Latin school',adv14P:'Altstadt · Altstädtische Schule',
   adv14S:'Friday at the Altstadt Latin school. Between Latin verbs the schoolmaster sets the boys the riddle the whole town talks about: walk through Königsberg and cross each of the seven bridges exactly once. Slates squeak. One boy starts on the Lomse, another by the castle. Every time, one bridge is left over. “Then try harder,” says the schoolmaster, but he is smiling.',
   adv15T:'The Altstadt market',adv15P:'Altstadt · Altstadt Market',
-  adv15S:'Saturday on the Altstadt market, in front of the old town hall that is now the city court. Market women sell apples, nuts and candles for Christmas. An old apple-seller listens to the boys arguing about the bridges, and laughs. “Every walk has one beginning and one end,” she says. “Only there may a bridge be left without a partner. Everywhere else you must come and go.”'},
+  adv15S:'Saturday on the Altstadt market, in front of the old town hall that is now the city court. Market women sell apples, nuts and candles for Christmas. An old apple-seller listens to the boys arguing about the bridges, and laughs. “Every walk has one beginning and one end,” she says. “Only there may a bridge be left without a partner. Everywhere else you must come and go.”',
+  adv16T:'The end of the Giblets Bridge',adv16P:'Vorstadt · Giblets Bridge',
+  adv16S:'The third Sunday of Advent. After church, families walk home over the Giblets Bridge to the Vorstadt. A traveller from Danzig stops on the bridge to look at the river. He has news: this spring the mayor of Danzig, Herr Ehler, wrote to Herr Euler about our seven bridges, and Herr Euler wrote back. “They say he has the answer,” says the traveller. What the answer is, he does not know. He walks on into the dusk.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -901,7 +904,9 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv14T:'Die Tür der Lateinschule',adv14P:'Altstadt · Altstädtische Schule',
   adv14S:'Freitag in der Lateinschule der Altstadt. Zwischen lateinischen Verben gibt der Schulmeister den Jungen das Rätsel auf, über das die ganze Stadt spricht: Geh durch Königsberg und überquere jede der sieben Brücken genau einmal. Die Schiefertafeln quietschen. Einer beginnt auf der Lomse, ein anderer am Schloss. Jedes Mal bleibt eine Brücke übrig. „Dann gebt euch mehr Mühe“, sagt der Schulmeister, aber er lächelt.',
   adv15T:'Der Altstädtische Markt',adv15P:'Altstadt · Altstädtischer Markt',
-  adv15S:'Samstag auf dem Altstädtischen Markt, vor dem alten Rathaus, das heute das Stadtgericht ist. Marktfrauen verkaufen Äpfel, Nüsse und Kerzen für Weihnachten. Eine alte Apfelfrau hört den Jungen zu, die über die Brücken streiten, und lacht. „Jeder Weg hat einen Anfang und ein Ende“, sagt sie. „Nur dort darf eine Brücke ohne Partner bleiben. Überall sonst musst du kommen und gehen.“'},
+  adv15S:'Samstag auf dem Altstädtischen Markt, vor dem alten Rathaus, das heute das Stadtgericht ist. Marktfrauen verkaufen Äpfel, Nüsse und Kerzen für Weihnachten. Eine alte Apfelfrau hört den Jungen zu, die über die Brücken streiten, und lacht. „Jeder Weg hat einen Anfang und ein Ende“, sagt sie. „Nur dort darf eine Brücke ohne Partner bleiben. Überall sonst musst du kommen und gehen.“',
+  adv16T:'Am Ende der Köttelbrücke',adv16P:'Vorstadt · Köttelbrücke',
+  adv16S:'Der dritte Advent. Nach der Kirche gehen Familien über die Köttelbrücke heim in die Vorstadt. Ein Reisender aus Danzig bleibt auf der Brücke stehen und schaut auf den Fluss. Er bringt Neuigkeiten: In diesem Frühjahr hat der Danziger Bürgermeister, Herr Ehler, Herrn Euler wegen unserer sieben Brücken geschrieben, und Herr Euler hat geantwortet. „Man sagt, er hat die Lösung“, sagt der Reisende. Wie sie lautet, weiß er nicht. Er geht weiter in die Dämmerung.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -935,7 +940,9 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv14T:'La porte de l’école latine',adv14P:'Altstadt · École de l’Altstadt',
   adv14S:'Vendredi à l’école latine de l’Altstadt. Entre deux verbes latins, le maître donne aux garçons l’énigme dont toute la ville parle : traverser Königsberg en passant chacun des sept ponts exactement une fois. Les ardoises grincent. Un garçon part de la Lomse, un autre du château. Chaque fois, il reste un pont. « Alors, cherchez mieux », dit le maître, mais il sourit.',
   adv15T:'Le marché de l’Altstadt',adv15P:'Altstadt · Marché de l’Altstadt',
-  adv15S:'Samedi sur le marché de l’Altstadt, devant l’ancien hôtel de ville devenu tribunal. Les marchandes vendent des pommes, des noix et des chandelles pour Noël. Une vieille marchande de pommes écoute les garçons se disputer à propos des ponts, et elle rit. « Toute promenade a un début et une fin, dit-elle. C’est seulement là qu’un pont peut rester sans partenaire. Partout ailleurs, il faut venir et repartir. »'},
+  adv15S:'Samedi sur le marché de l’Altstadt, devant l’ancien hôtel de ville devenu tribunal. Les marchandes vendent des pommes, des noix et des chandelles pour Noël. Une vieille marchande de pommes écoute les garçons se disputer à propos des ponts, et elle rit. « Toute promenade a un début et une fin, dit-elle. C’est seulement là qu’un pont peut rester sans partenaire. Partout ailleurs, il faut venir et repartir. »',
+  adv16T:'Au bout du Pont des Tripes',adv16P:'Vorstadt · Pont des Tripes',
+  adv16S:'Troisième dimanche de l’Avent. Après l’office, des familles rentrent à la Vorstadt par le Pont des Tripes. Un voyageur venu de Dantzig s’arrête sur le pont pour regarder le fleuve. Il apporte des nouvelles : ce printemps, le bourgmestre de Dantzig, M. Ehler, a écrit à M. Euler au sujet de nos sept ponts, et M. Euler a répondu. « On dit qu’il a la réponse », dit le voyageur. Quelle est cette réponse, il l’ignore. Il repart dans le crépuscule.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -969,7 +976,9 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv14T:'Drzwi szkoły łacińskiej',adv14P:'Stare Miasto · Szkoła Staromiejska',
   adv14S:'Piątek w staromiejskiej szkole łacińskiej. Między łacińskimi czasownikami nauczyciel zadaje chłopcom zagadkę, o której mówi całe miasto: przejdź przez Królewiec i przejdź każdy z siedmiu mostów dokładnie raz. Skrzypią tabliczki. Jeden chłopiec zaczyna na Lomse, drugi przy zamku. Za każdym razem zostaje jeden most. „To starajcie się bardziej” — mówi nauczyciel, ale się uśmiecha.',
   adv15T:'Rynek Starego Miasta',adv15P:'Stare Miasto · Rynek Starego Miasta',
-  adv15S:'Sobota na Rynku Starego Miasta, przed dawnym ratuszem, w którym dziś mieści się sąd miejski. Przekupki sprzedają jabłka, orzechy i świece na święta. Stara sprzedawczyni jabłek słucha chłopców kłócących się o mosty i śmieje się. „Każdy spacer ma jeden początek i jeden koniec — mówi. — Tylko tam most może zostać bez pary. Wszędzie indziej trzeba przyjść i odejść”.'},
+  adv15S:'Sobota na Rynku Starego Miasta, przed dawnym ratuszem, w którym dziś mieści się sąd miejski. Przekupki sprzedają jabłka, orzechy i świece na święta. Stara sprzedawczyni jabłek słucha chłopców kłócących się o mosty i śmieje się. „Każdy spacer ma jeden początek i jeden koniec — mówi. — Tylko tam most może zostać bez pary. Wszędzie indziej trzeba przyjść i odejść”.',
+  adv16T:'Przy końcu Mostu Flaczanego',adv16P:'Przedmieście · Most Flaczany',
+  adv16S:'Trzecia niedziela Adwentu. Po nabożeństwie rodziny wracają przez Most Flaczany na Przedmieście. Podróżny z Gdańska zatrzymuje się na moście i patrzy na rzekę. Przynosi wieści: tej wiosny burmistrz Gdańska, pan Ehler, pisał do pana Eulera o naszych siedmiu mostach, a pan Euler mu odpisał. „Mówią, że zna odpowiedź” — mówi podróżny. Jaka to odpowiedź, tego nie wie. Odchodzi w zmierzch.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -1003,7 +1012,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv14T:'Дверь латинской школы',adv14P:'Альтштадт · Альтштадтская школа',
   adv14S:'Пятница в альтштадтской латинской школе. Между латинскими глаголами учитель задаёт мальчикам загадку, о которой говорит весь город: пройти по Кёнигсбергу и перейти каждый из семи мостов ровно один раз. Скрипят грифельные доски. Один мальчик начинает на Ломзе, другой у замка. Каждый раз один мост остаётся лишним. «Тогда старайтесь лучше», — говорит учитель, но улыбается.',
   adv15T:'Альтштадтский рынок',adv15P:'Альтштадт · Альтштадтский рынок',
-  adv15S:'Суббота на Альтштадтском рынке, перед старой ратушей, где теперь городской суд. Торговки продают яблоки, орехи и свечи к Рождеству. Старая яблочница слушает, как мальчишки спорят о мостах, и смеётся. «У всякой прогулки одно начало и один конец, — говорит она. — Только там мост может остаться без пары. А во всех других местах: пришёл — значит, и уходи».'},
+  adv15S:'Суббота на Альтштадтском рынке, перед старой ратушей, где теперь городской суд. Торговки продают яблоки, орехи и свечи к Рождеству. Старая яблочница слушает, как мальчишки спорят о мостах, и смеётся. «У всякой прогулки одно начало и один конец, — говорит она. — Только там мост может остаться без пары. А во всех других местах: пришёл — значит, и уходи».',
+  adv16T:'У конца Потрохового моста',adv16P:'Форштадт · Потроховый мост',
+  adv16S:'Третье воскресенье Адвента. После службы семьи идут домой в Форштадт по Потроховому мосту. Путешественник из Данцига останавливается на мосту и смотрит на реку. У него новости: этой весной бургомистр Данцига, господин Элер, писал господину Эйлеру о наших семи мостах, и господин Эйлер ответил. «Говорят, ответ у него есть», — говорит путешественник. Каков этот ответ, он не знает. Он уходит в сумерки.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1037,7 +1048,9 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv14T:'拉丁學校的大門',adv14P:'舊城・舊城學校',
   adv14S:'星期五，舊城的拉丁學校。在拉丁文動詞之間，老師給男孩們出了全城都在談論的那道謎題：走遍柯尼斯堡，七座橋每座恰好走一次。石板吱吱作響。一個男孩從洛姆塞出發，另一個從城堡旁出發。每一次，總是剩下一座橋。「那就再努力一點。」老師說，臉上卻帶著笑。',
   adv15T:'舊城市集廣場',adv15P:'舊城・舊城市集廣場',
-  adv15S:'星期六，舊城市集廣場，在如今已改作市法院的舊市政廳前。賣菜的婦人們在賣聖誕節要用的蘋果、堅果和蠟燭。一位賣蘋果的老婦人聽著男孩們為那些橋爭論，笑了起來。「每一趟散步都只有一個起點、一個終點，」她說，「只有在那兩個地方，橋才可以落單。其他地方，你有來就得有去。」'},
+  adv15S:'星期六，舊城市集廣場，在如今已改作市法院的舊市政廳前。賣菜的婦人們在賣聖誕節要用的蘋果、堅果和蠟燭。一位賣蘋果的老婦人聽著男孩們為那些橋爭論，笑了起來。「每一趟散步都只有一個起點、一個終點，」她說，「只有在那兩個地方，橋才可以落單。其他地方，你有來就得有去。」',
+  adv16T:'內臟橋的橋頭',adv16P:'前城區・內臟橋',
+  adv16S:'降臨節第三主日。禮拜結束後，一家家人走過內臟橋回前城區。一位從但澤來的旅人在橋上停下來看河。他帶來了消息：今年春天，但澤市長埃勒先生寫信給歐拉先生，問起我們的七座橋，歐拉先生也回了信。「聽說他已經有答案了。」旅人說。答案是什麼，他也不知道。他繼續走進暮色裡。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1071,7 +1084,9 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv14T:'ラテン語学校の扉',adv14P:'アルトシュタット・アルトシュタット学校',
   adv14S:'金曜日、アルトシュタットのラテン語学校。ラテン語の動詞の合間に、先生は町じゅうで話題のなぞを出します。ケーニヒスベルクを歩いて、七つの橋をどれもちょうど一度ずつ渡りなさい。石板がきしみます。ある少年はロムゼから、別の少年は城のそばから歩き始めます。でも毎回、橋がひとつ余ります。「では、もっとがんばりなさい」と先生。でもその顔は笑っています。',
   adv15T:'アルトシュタット市場',adv15P:'アルトシュタット・アルトシュタット市場',
-  adv15S:'土曜日、アルトシュタット市場。今は市裁判所になっている旧市庁舎の前です。物売りの女たちがクリスマス用のりんごやくるみ、ろうそくを売っています。年寄りのりんご売りが、橋のことで言い争う少年たちの話を聞いて笑います。「散歩には、始まりと終わりがひとつずつ」と彼女。「相手のいない橋が残っていいのはそこだけ。ほかの場所では、来たら出ていかなくちゃ」。'},
+  adv15S:'土曜日、アルトシュタット市場。今は市裁判所になっている旧市庁舎の前です。物売りの女たちがクリスマス用のりんごやくるみ、ろうそくを売っています。年寄りのりんご売りが、橋のことで言い争う少年たちの話を聞いて笑います。「散歩には、始まりと終わりがひとつずつ」と彼女。「相手のいない橋が残っていいのはそこだけ。ほかの場所では、来たら出ていかなくちゃ」。',
+  adv16T:'臓物橋のたもと',adv16P:'フォアシュタット・臓物橋',
+  adv16S:'待降節第三主日。礼拝のあと、家族連れが臓物橋を渡ってフォアシュタットへ帰っていきます。ダンツィヒから来た旅人が橋の上で足を止め、川を眺めます。彼は知らせを持ってきました。この春、ダンツィヒ市長のエーラー氏が私たちの七つの橋のことでオイラー先生に手紙を書き、先生は返事をくれたのだそうです。「答えはもう出ているそうですよ」と旅人。その答えが何なのかは、彼も知りません。旅人は夕闇の中へ歩いていきます。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1105,7 +1120,9 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv14T:'라틴語 學校의 門',adv14P:'알트슈타트 · 알트슈타트 學校',
   adv14S:'金曜日, 알트슈타트의 라틴語 學校입니다. 라틴語 動詞 사이사이에 先生님이 少年들에게 온 都市가 이야기하는 수수께끼를 냅니다. 쾨니히스베르크를 걸으며 일곱 다리를 모두 꼭 한 番씩 건너라. 石板이 삑삑 소리를 냅니다. 한 少年은 롬제에서, 다른 少年은 城 옆에서 出發합니다. 每番 다리 하나가 남습니다. 「그럼 더 애써 보거라.」 先生님은 그렇게 말하지만 웃고 있습니다.',
   adv15T:'알트슈타트 市場',adv15P:'알트슈타트 · 알트슈타트 市場',
-  adv15S:'土曜日, 알트슈타트 市場입니다. 只今은 市法院이 된 옛 市廳舍 앞입니다. 장사하는 女人들이 聖誕節에 쓸 沙果와 호두와 초를 팝니다. 沙果 파는 할머니가 다리 일로 다투는 少年들의 말을 듣고 웃습니다. 「散策에는 始作도 하나, 끝도 하나란다.」 할머니가 말합니다. 「짝 없는 다리가 남아도 되는 건 거기뿐이야. 다른 곳에서는 왔으면 가야 하지.」'}};
+  adv15S:'土曜日, 알트슈타트 市場입니다. 只今은 市法院이 된 옛 市廳舍 앞입니다. 장사하는 女人들이 聖誕節에 쓸 沙果와 호두와 초를 팝니다. 沙果 파는 할머니가 다리 일로 다투는 少年들의 말을 듣고 웃습니다. 「散策에는 始作도 하나, 끝도 하나란다.」 할머니가 말합니다. 「짝 없는 다리가 남아도 되는 건 거기뿐이야. 다른 곳에서는 왔으면 가야 하지.」',
+  adv16T:'內臟橋 끝',adv16P:'포어슈타트 · 內臟橋',
+  adv16S:'待臨節 셋째 主日입니다. 禮拜가 끝나고 家族들이 內臟橋를 건너 포어슈타트로 돌아갑니다. 단치히에서 온 나그네가 다리 위에 멈춰 江을 바라봅니다. 그가 消息을 가져왔습니다. 올봄 단치히 市長 엘러 氏가 우리 일곱 다리에 대해 오일러 先生에게 便紙를 썼고, 오일러 先生이 答狀을 보냈다는 것입니다. 「答을 알아냈다고들 하더군요.」 나그네가 말합니다. 그 答이 무엇인지는 그도 모릅니다. 그는 黃昏 속으로 걸어갑니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
