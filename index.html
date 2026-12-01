@@ -3455,7 +3455,7 @@ const base=document.createElement('canvas');base.width=816;base.height=544;
   g.fillStyle='rgba(19,32,44,.62)';g.textAlign='center';g.font='italic 600 22px "Cormorant Garamond", Georgia, serif';
   [['Kneiphof',-60,40],['Lomse',470,30],['Altstadt',-200,-170],['Löbenicht',452,-190],['Vorstadt',-200,195],['Pregel',-520,-6]].forEach(([t,x,z])=>{g.fillText(t,X(x),Z(z));});
   g.font='600 15px "Cormorant Garamond", Georgia, serif';g.fillStyle='rgba(110,40,25,.9)';
-  g.fillText('Dom',X(140),Z(-27));g.fillText('Schloss',X(70),Z(-344));
+  g.fillText('Dom',X(170),Z(-33));g.fillText('Schloss',X(70),Z(-344));
   g.strokeStyle='rgba(19,32,44,.5)';g.lineWidth=2;g.strokeRect(1,1,W-2,H-2);})();
 window.KB_MAPBASE=base;if(window.KB_INTROMAP)window.KB_INTROMAP();
 function sizeMap(){const r=mapC.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);mapC.width=Math.round(r.width*dpr);mapC.height=Math.round(r.height*dpr);}
@@ -3479,10 +3479,11 @@ function drawMap(){const W=mapC.width,H=mapC.height;if(!W)return;const big=$('ma
      // on a small map (phones) the labels shrink with it, so they stay by their buildings instead of piling up
      const fsz=Math.round(12.5*dp*Math.min(1,Math.max(0.62,(mapC.getBoundingClientRect().width||760)/760)));mctx.font=`italic 600 ${fsz}px "Cormorant Garamond", Georgia, serif`;mctx.textAlign='center';mctx.textBaseline='alphabetic';
      // labels baked into the base map (districts, Dom, Schloss) and the buildings themselves count as taken space
-     {const k=W/816;const baked=[...[['Kneiphof',-60,40],['Lomse',470,30],['Altstadt',-200,-170],['Löbenicht',452,-190],['Vorstadt',-200,195],['Pregel',-520,-6]].map(a=>[...a,22]),['Dom',140,-27,15],['Schloss',70,-344,15]];
+     {const k=W/816;const baked=[...[['Kneiphof',-60,40],['Lomse',470,30],['Altstadt',-200,-170],['Löbenicht',452,-190],['Vorstadt',-200,195],['Pregel',-520,-6]].map(a=>[...a,22]),['Dom',170,-33,15],['Schloss',70,-344,15]];
       const f0=mctx.font;for(const[tx,x,z,f]of baked){mctx.font=`italic 600 ${f*k}px "Cormorant Garamond", Georgia, serif`;const tw=mctx.measureText(tx).width;occ.push({x0:X(x)-tw/2,x1:X(x)+tw/2,y0:Z(z)-f*k*0.85,y1:Z(z)+f*k*0.25,w:1});}mctx.font=f0;}
      for(const l of LANDMARKS)occ.push({x0:X(l.x0),x1:X(l.x1),y0:Z(l.z0),y1:Z(l.z1),w:0.35});
      for(const c of FAMOUS.chars)occ.push({x0:X(c.x)-fr-1,x1:X(c.x)+fr+1,y0:Z(c.z)-fr-1,y1:Z(c.z)+fr+1,w:1}); // the character markers, drawn on top below
+     {const sr=Math.max(6,4.2*u*0.62);for(const d of ADVENT_DOORS)if(adventOpen(d.n))occ.push({x0:X(d.x)-sr,x1:X(d.x)+sr,y0:Z(d.z)-sr,y1:Z(d.z)+sr,w:1});} // the Advent stars of open doors
      for(const m of MARKETS)occ.push({x0:X(m.r[0]),x1:X(m.r[1]),y0:Z(m.r[2]),y1:Z(m.r[3]),w:0.2});
      const lg={x:X(10)-9*dp,y:Z(300)},lgw=mctx.measureText('Vorst. Langgasse').width;occ.push({x0:lg.x-fsz,x1:lg.x+fsz*0.3,y0:lg.y-lgw/2,y1:lg.y+lgw/2,w:1});
      const label=(txt,col,r)=>{const w=mctx.measureText(txt).width,h=fsz,g=3*dp,L=X(r[0]),Rt=X(r[1]),T=Z(r[2]),B=Z(r[3]),cx=(L+Rt)/2,cy=(T+B)/2+h*0.35;
@@ -3501,7 +3502,7 @@ function drawMap(){const W=mapC.width,H=mapC.height;if(!W)return;const big=$('ma
    if(GEAR.has)for(const st of STATIONS){const sx2=X(st.x),sz2=Z(st.z);mctx.fillStyle='#2b5c8a';mctx.fillRect(sx2-fr*0.7,sz2-fr*0.7,fr*1.4,fr*1.4);mctx.lineWidth=Math.max(1,dp);mctx.strokeStyle='#f4ecd8';mctx.strokeRect(sx2-fr*0.7,sz2-fr*0.7,fr*1.4,fr*1.4);}
    for(const c of FAMOUS.chars){const cx=X(c.x),cz=Z(c.z);mctx.beginPath();mctx.arc(cx,cz,fr,0,7);mctx.fillStyle='#f2c94c';mctx.fill();mctx.lineWidth=Math.max(1.5,dp);mctx.strokeStyle='#13202c';mctx.stroke();mctx.fillStyle='#13202c';mctx.fillText(c.initial,cx,cz+fr*0.08);}
    mctx.textBaseline='alphabetic';}
-  if(window.KB_ADV)KB_ADV.drawStars(mctx,X,Z,u);
+  if(window.KB_ADV)KB_ADV.drawStars(mctx,X,Z,big?u*0.62:u); // on the big map as large as on the minimap (about 16 m), so stars by the Dom leave its label clear
   const px=X(P.x),pz=Z(P.z),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);const s=Math.max(5,7*u*(big?.55:1));
   mctx.fillStyle='rgba(178,58,42,.18)';mctx.beginPath();mctx.moveTo(px,pz);const a0=Math.atan2(fz,fx);mctx.arc(px,pz,s*5,a0-0.6,a0+0.6);mctx.closePath();mctx.fill();
   mctx.save();mctx.translate(px,pz);mctx.rotate(a0+Math.PI/2);mctx.fillStyle='#b23a2a';mctx.strokeStyle='#fff';mctx.lineWidth=1.5;
