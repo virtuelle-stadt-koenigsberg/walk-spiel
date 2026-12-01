@@ -2739,7 +2739,8 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
           // at the water's edge turn back, and step back until on dry ground (a walker that starts over the water must not flicker on the spot)
           if(!p.bridge&&!p.pier&&sdWater(x,z)<1.2){const dry=tt=>sdWater(p.ax+p.ux*tt-p.uz*n.lat,p.az+p.uz*tt+p.ux*n.lat)>=1.2;let best=null;
             for(const d of[-n.dir,n.dir])for(let k=1;k<=80;k++){const tt=n.t+d*0.5*k;if(tt<0||tt>p.len)break;if(dry(tt)){if(!best||k<best.k)best={d,tt,k};break;}}
-            if(best){n.dir=best.d;n.t=best.tt;}else n.dir*=-1;n.t=clamp(n.t,0,p.len);}else{n.x=x;n.z=z;}
+            if(best){n.dir=best.d;n.t=best.tt;}else{const q=pickPath();n.p=q;n.t=R()*q.len;n.lat=0;} // no dry ground on this stretch at all (where the river runs under the ring road): walk somewhere else
+            n.t=clamp(n.t,0,n.p.len);}else{n.x=x;n.z=z;}
           n.yaw=Math.atan2(p.ux*n.dir,p.uz*n.dir);moving=true;if(R()<dt*0.02)n.pause=2+R()*5;}
         if(n.p.bridge){const l=bLocal(n.p.bridge,n.x,n.z);n.y=deckY(n.p.bridge,clamp(l.t,-n.p.bridge.L/2,n.p.bridge.L/2));}else if(n.p.pier)n.y=Math.max(groundH(n.x,n.z),n.p.pier.y);else n.y=groundH(n.x,n.z);
       }else if(!n.y){n.y=groundH(n.x,n.z);}
