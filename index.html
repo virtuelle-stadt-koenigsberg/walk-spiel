@@ -3124,14 +3124,21 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
     noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true;}
   const nsrc=()=>{const s=ctx.createBufferSource();s.buffer=noise;s.loop=true;return s;};
   function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
-  // the cable shoots out: a sharp crack, then a whistling whoosh that falls as the line pays out
-  function fire(pan){if(!init())return;const t=ctx.currentTime,p=ctx.createStereoPanner();p.pan.value=pan;p.connect(out);
-    const n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=3;bp.frequency.setValueAtTime(5200,t);bp.frequency.exponentialRampToValueAtTime(900,t+0.28);
-    n.connect(bp);bp.connect(g);g.connect(p);env(g,t,0.005,0.9,0.3);n.start(t);n.stop(t+0.35);
-    const o=ctx.createOscillator(),og=ctx.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(220,t+0.05);
-    o.connect(og);og.connect(p);env(og,t,0.002,0.25,0.05);o.start(t);o.stop(t+0.07);
-    // reel ratchet
-    for(let k=0;k<6;k++){const c=ctx.createOscillator(),cg=ctx.createGain(),tt=t+0.04+k*0.035;c.type='square';c.frequency.value=2600-k*120;c.connect(cg);cg.connect(p);env(cg,tt,0.001,0.08*(1-k/7),0.012);c.start(tt);c.stop(tt+0.02);}}
+  // building blocks for the gear: a metallic tick, a ratchet of ticks, a cable zip, a low mechanical thunk (every call varies a little)
+  function tick(t,dest,f,vol,dec){const n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=9;bp.frequency.value=f;n.connect(bp);bp.connect(g);g.connect(dest);env(g,t,0.0007,vol,dec||0.012);n.start(t,Math.random()*1.5);n.stop(t+0.05);}
+  function ratchet(t,dest,n,i0,i1,f0,f1,vol){let tt=t;for(let k=0;k<n;k++){const q=k/Math.max(1,n-1);tick(tt,dest,(f0+(f1-f0)*q)*(0.97+Math.random()*0.06),vol*(0.75+Math.random()*0.25));tt+=i0+(i1-i0)*q;}return tt;}
+  function zip(t,dest,dur,f0,f1,vol,Q){const n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=Q||6;bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    n.connect(bp);bp.connect(g);g.connect(dest);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.setValueAtTime(vol,t+dur*0.6);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);n.start(t,Math.random());n.stop(t+dur+0.02);
+    const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f0*0.55,t);o.frequency.exponentialRampToValueAtTime(f1*0.55,t+dur);o.connect(og);og.connect(dest);env(og,t,0.01,vol*0.12,dur);o.start(t);o.stop(t+dur+0.05);}
+  function thunk(t,dest,vol,f){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f||170,t);o.frequency.exponentialRampToValueAtTime((f||170)*0.4,t+0.05);o.connect(g);g.connect(dest);env(g,t,0.001,vol,0.07);o.start(t);o.stop(t+0.1);
+    const n=nsrc(),lp=ctx.createBiquadFilter(),ng=ctx.createGain();lp.type='lowpass';lp.frequency.value=700;n.connect(lp);lp.connect(ng);ng.connect(dest);env(ng,t,0.001,vol*0.6,0.04);n.start(t,Math.random());n.stop(t+0.07);}
+  // HOOK LAUNCH: a blast of gas from the housing, the latch kicks, the line zips out and the spool spins free, slowing as it pays out
+  function fire(pan){if(!init())return;const t=ctx.currentTime,v=0.9+Math.random()*0.2,p=ctx.createStereoPanner();p.pan.value=pan;p.connect(out);
+    {const n=nsrc(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g=ctx.createGain();hp.type='highpass';hp.frequency.value=380;lp.type='lowpass';lp.frequency.setValueAtTime(7000,t);lp.frequency.exponentialRampToValueAtTime(1300,t+0.2*v);
+      n.connect(hp);hp.connect(lp);lp.connect(g);g.connect(p);env(g,t,0.002,0.85,0.2*v);n.start(t,Math.random());n.stop(t+0.3);}
+    tick(t+0.004,p,3300*v,0.55,0.02);thunk(t+0.004,p,0.4,150*v);
+    zip(t+0.012,p,0.34*v,7200*v,2300*v,0.3,6);
+    ratchet(t+0.03,p,11,0.016*v,0.042*v,4300*v,3200*v,0.2);}
   // the hook bites into brick or timber: a sharp crack, a deep thump through the wall, the long ring of the steel spike, falling grit, all in a stone-street echo
   let verb=null;
   function room(){if(verb)return verb;const L=Math.floor(ctx.sampleRate*1.8),b=ctx.createBuffer(2,L,ctx.sampleRate);
@@ -3151,8 +3158,10 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
     // 5 brick grit and splinters falling
     for(let k=0;k<12;k++){const tt=t+0.04+Math.random()*0.35,n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=3;bp.frequency.value=900+Math.random()*3200;
       n.connect(bp);bp.connect(g);g.connect(p);env(g,tt,0.001,0.16*(1-k/13),0.02+Math.random()*0.03);n.start(tt,Math.random());n.stop(tt+0.06);}}
-  function release(pan){if(!init())return;const t=ctx.currentTime,p=ctx.createStereoPanner();p.pan.value=pan;p.connect(out);
-    const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(2400,t+0.12);o.connect(g);g.connect(p);env(g,t,0.004,0.12,0.12);o.start(t);o.stop(t+0.18);}
+  // the line comes home: it snaps free, whips back with a rising zip, the spring spool winds it in (fast, then slowing) and the hook seats in the housing with a clack
+  function release(pan){if(!init())return;const t=ctx.currentTime,v=0.9+Math.random()*0.2,p=ctx.createStereoPanner();p.pan.value=pan;p.connect(out);
+    tick(t,p,2600*v,0.32,0.018);zip(t+0.015,p,0.26*v,1900*v,6400*v,0.24,5);
+    const end=ratchet(t+0.05,p,15,0.011*v,0.032*v,3700*v,4500*v,0.17);tick(end+0.01,p,1500*v,0.45,0.03);thunk(end+0.01,p,0.32,200*v);}
   // gas: a pressurised hiss; louder and deeper with full thrust on a cable, thin for the small free boost
   function gas(level){if(level<=0&&!hiss)return;if(!init())return;const t=ctx.currentTime;
     if(!hiss){const n=nsrc(),hp=ctx.createBiquadFilter(),bp=ctx.createBiquadFilter(),g=ctx.createGain();hp.type='highpass';hp.frequency.value=700;bp.type='peaking';bp.frequency.value=2600;bp.gain.value=8;
@@ -3163,6 +3172,12 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
     {const n=nsrc(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type=soft?'lowpass':'bandpass';f.frequency.value=soft?520:(1500+Math.random()*700);f.Q.value=soft?0.7:2.2;
      n.connect(f);f.connect(g);g.connect(p);env(g,t,0.001,0.55*vol,soft?0.06:0.035);n.start(t,Math.random()*1.5);n.stop(t+0.09);}
     {const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(soft?110:150,t);o.frequency.exponentialRampToValueAtTime(70,t+0.06);o.connect(g);g.connect(p);env(g,t,0.002,0.35*vol,0.07);o.start(t);o.stop(t+0.1);}}
+  // FLYING: while a hook holds, the taut line hums and creaks, rising with the speed of the swing
+  let line=null;
+  function cable(level){if(level<=0.01&&!line)return;if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime;
+    if(!line){const o=ctx.createOscillator(),o2=ctx.createOscillator(),bp=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.value=62;o2.frequency.value=63.3;bp.type='bandpass';bp.Q.value=6;bp.frequency.value=400;
+      o.connect(bp);o2.connect(bp);bp.connect(g);g.connect(out);g.gain.value=0.0001;o.start();o2.start();line={o,o2,bp,g,lvl:0};}
+    if(Math.abs(level-line.lvl)>0.02){line.lvl=level;line.g.gain.setTargetAtTime(Math.max(0.0001,level*0.07),t,0.08);line.bp.frequency.setTargetAtTime(300+level*900,t,0.1);line.o.frequency.setTargetAtTime(55+level*40,t,0.1);line.o2.frequency.setTargetAtTime(56.2+level*41,t,0.1);}}
   // wind rushing past at speed
   let wind=null;
   function windSet(level){if(level<=0.01&&!wind)return;if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime;
@@ -3170,7 +3185,11 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
     if(Math.abs(level-wind.lvl)>0.02){wind.lvl=level;wind.g.gain.setTargetAtTime(Math.max(0.0001,level*0.15),t,0.15);wind.lp.frequency.setTargetAtTime(350+level*1400,t,0.15);}}
   function whoosh(up){if(!init())return;const t=ctx.currentTime,n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=1.5;
     bp.frequency.setValueAtTime(up?500:900,t);bp.frequency.exponentialRampToValueAtTime(up?2400:2800,t+0.35);n.connect(bp);bp.connect(g);g.connect(out);env(g,t,0.04,0.6,0.4);n.start(t);n.stop(t+0.5);}
-  function reel(){if(!init())return;const t=ctx.currentTime;for(let k=0;k<14;k++){const c=ctx.createOscillator(),cg=ctx.createGain(),tt=t+k*0.045;c.type='square';c.frequency.value=1700+k*60;c.connect(cg);cg.connect(out);env(cg,tt,0.001,0.07,0.012);c.start(tt);c.stop(tt+0.02);}}
+  // reeling in under power: a winch whirr that climbs as it pulls, over a steady ratchet, ending in the clack of the hook coming home
+  function reel(){if(!init())return;const t=ctx.currentTime,v=0.94+Math.random()*0.12,d=1.1;
+    const o=ctx.createOscillator(),bp=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70*v,t);o.frequency.exponentialRampToValueAtTime(165*v,t+d*0.8);bp.type='bandpass';bp.frequency.value=620;bp.Q.value=2.5;
+    o.connect(bp);bp.connect(g);g.connect(out);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.08);g.gain.setValueAtTime(0.2,t+d*0.8);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.start(t);o.stop(t+d+0.05);
+    zip(t,out,d*0.9,1200*v,3800*v,0.12,4);const end=ratchet(t+0.02,out,34,0.034,0.022,3300*v,4100*v,0.13);tick(end,out,1500*v,0.4,0.03);thunk(end,out,0.3,190*v);}
   // City soundscape (desktop and tablets): market chatter, church bells on the hour, gulls, creaking ships and lapping water, all fading with distance
   let amb=null;
   function babble(){const sr=22050,L=sr*8,buf=ctx.createBuffer(1,L,sr),out1=buf.getChannelData(0),V=[[730,1090],[270,2290],[530,1840],[300,870],[640,1190],[440,1020],[400,1700]];
@@ -3210,7 +3229,7 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
       if(best<70)creak(panTo(sx,sz,P),0.09/(1+best/12));}
     const D=new Date(),hr=D.getHours();if(amb.hour===null)amb.hour=D.getMinutes()===0?-1:hr;
     if(D.getMinutes()===0&&amb.hour!==hr){amb.hour=hr;const n=hr%12||12;BELLS.forEach(([x,z,f],bi)=>{const d=Math.hypot(x-P.x,z-P.z),v=0.5/(1+d/160),pn=panTo(x,z,P)*0.7;for(let k=0;k<n;k++)bell(t+0.5+bi*0.7+k*2.6,f,v,pn);});}}
-  return{fire,hook,release,gas,clop,wind:windSet,whoosh,reel,ambient,unlock(){init();}};})();
+  return{latch(){if(!init())return;const t=ctx.currentTime;tick(t,out,2900,0.3,0.015);thunk(t+0.01,out,0.22,240);},fire,hook,release,gas,clop,wind:windSet,cable,whoosh,reel,ambient,unlock(){init();}};})();
 // reload: each hook arm needs 0.7 s before it can fire again, and any two shots are at least 0.25 s apart
 const HOOK_RELOAD=0.7,HOOK_GAP=0.25,hookShot=[-9,-9];let lastShot=-9;
 function fireHook(i){if(!GEAR.has||!started||GEAR.swim)return;
@@ -3252,7 +3271,7 @@ function swimStep(dt,time){const s=GEAR.swim;s.t+=dt;const ease=k=>k<.5?2*k*k:1-
  const render=()=>{$('stickR').value=Math.round(GEAR.stick*100);$('stickV').textContent=GEAR.stick<=0?t('stickOff'):GEAR.stick>=1?t('stickOn'):Math.round(GEAR.stick*100)+'%';};
  $('stickR').addEventListener('input',e=>{GEAR.stick=(+e.target.value)/100;try{localStorage.setItem('kb1736-landing',String(GEAR.stick));}catch(_){}render();});
  LANG_HOOKS.push(render);render();}
-function braceLanding(){if(!GEAR.has||!GEAR.air||GEAR.brace)return;GEAR.brace=true;$('cross').classList.add('brace');$('landBtn').classList.add('on');try{GSFX.release(0);}catch(_){}}
+function braceLanding(){if(!GEAR.has||!GEAR.air||GEAR.brace)return;GEAR.brace=true;$('cross').classList.add('brace');$('landBtn').classList.add('on');try{GSFX.latch();}catch(_){}}
 function endBrace(){GEAR.brace=false;$('cross').classList.remove('brace');$('landBtn').classList.remove('on');}
 function mantle(x,z){const br=GEAR.brace;if(!inBounds(x,z)||(!br&&((GEAR.inT&&GEAR.gas>0)||GEAR.hooks[0]||GEAR.hooks[1]||GEAR.vy>1)))return false; // only a small step up onto an edge you are already level with; never while hooked, rising or on gas
 const lim=br?2.5:1.2,sv=STEP;STEP=lim;const s2=surfaceAt(x,z,P.feet,0.35);STEP=sv;
@@ -3773,6 +3792,7 @@ function frame(){requestAnimationFrame(frame);const rawDt=clock.getDelta();const
   npcUpdate(dt,time);horseUpdate(dt,time);FAMOUS.update(dt,time);gearUpdate(dt,time);DOCK.update(time);if(LIFE&&!reduceMotion)LIFE.update(time);
   if(RICH){ambTick+=dt;if(ambTick>0.2){ambTick=0;GSFX.ambient(P,started);}}
   if(GEAR.has){const thr=started&&GEAR.air&&GEAR.inT&&GEAR.gas>0;GSFX.gas(thr?((GEAR.hooks[0]||GEAR.hooks[1])?1:0.45):0);}
+  if(GEAR.has){const hk=started&&GEAR.air&&(GEAR.hooks[0]||GEAR.hooks[1]);GSFX.cable(hk?Math.min(1,0.25+Math.hypot(GEAR.vx,GEAR.vy,GEAR.vz)/30):0);}
   {const on=!!(started&&GEAR.has);if(on!==crossOn){crossOn=on;$('cross').classList.toggle('on',on);}}
   aimTick+=dt;if(started&&GEAR.has&&aimTick>0.15){aimTick=0;GEAR.aim=aimHit();$('cross').classList.toggle('ok',!!GEAR.aim);updateGearUI();}
   // marker where the hook would catch
