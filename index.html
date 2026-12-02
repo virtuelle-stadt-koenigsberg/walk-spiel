@@ -61,6 +61,9 @@ html:lang(zh-Hant) #intro h1,html:lang(ja) #intro h1,html:lang(ko) #intro h1{fon
 .langs button:hover{color:var(--parchment);border-color:var(--gold)}
 .langs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .langs.mini{margin:10px 0 0;gap:3px}.langs.mini button{padding:2px 6px;font-size:11px}
+.trackSel{background:none;border:1px solid var(--line);border-radius:2px;padding:4px 8px;font:inherit;font-size:12.5px;color:var(--muted);max-width:100%;cursor:pointer}
+.trackSel:hover{color:var(--parchment);border-color:var(--gold)}.trackSel.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}.trackSel option{color:#13202c;background:#f4ecd8}
+.langs.mini .trackSel{padding:2px 6px;font-size:11px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .musicrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}.musicrow .langs{margin:0}
 .musicrow.mini{margin:8px 0 0;gap:6px}.setrow input[type=range]{flex:1;min-width:80px;accent-color:var(--gold);margin:0}.setrow>b{font-size:11px;font-weight:600;color:var(--parchment);min-width:3.4em}.setrow .langs{margin:0}.musicrow.mini>span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -643,14 +646,14 @@ ko:{eyebrow:'프로이센 쾨니히스베르크 · 1736',h1:'<em>七橋</em>의 
   gloss:['高橋','木橋','蜜橋','內臟橋','綠橋','商人橋','鍛冶橋'],dirs:['戰略','行政','疏通','革新','敎育','協力','運營'],
   river:{old:'舊프레겔江 위',new:'新프레겔江 위',main:'프레겔江 위'},localName:true}
 };
-const MUS={en:{music:'Music',mOff:'Off',mPrelude:'Bach: Prelude in C',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
-  de:{music:'Musik',mOff:'Aus',mPrelude:'Bach: Präludium C-Dur',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
-  fr:{music:'Musique',mOff:'Arrêt',mPrelude:'Bach : Prélude en ut majeur',mChorale:'Bach : Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
-  pl:{music:'Muzyka',mOff:'Wyłącz',mPrelude:'Bach: Preludium C-dur',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
-  ru:{music:'Музыка',mOff:'Выкл.',mPrelude:'Бах: Прелюдия до мажор',mChorale:'Бах: «Wachet auf»',mFred:'«Фридерикус Рекс»',mSturm:'Freiheitsflieger'},
-  'zh-Hant':{music:'音樂',mOff:'關閉',mPrelude:'巴赫：C 大調前奏曲',mChorale:'巴赫：《醒來吧》',mFred:'腓特烈國王',mSturm:'自由飛行者'},
-  ja:{music:'音楽',mOff:'オフ',mPrelude:'バッハ：前奏曲 ハ長調',mChorale:'バッハ：「目覚めよ」',mFred:'フリードリヒ王',mSturm:'自由の飛行士'},
-  ko:{music:'音樂',mOff:'끄기',mPrelude:'바흐: C長調 前奏曲',mChorale:'바흐: 「깨어라」',mFred:'프리드리히 國王',mSturm:'自由 飛行士'}};
+const MUS={en:{music:'Music',mOff:'Off',mSelect:'Select soundtrack',mPrelude:'Bach: Prelude in C',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
+  de:{music:'Musik',mOff:'Aus',mSelect:'Musik wählen',mPrelude:'Bach: Präludium C-Dur',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
+  fr:{music:'Musique',mOff:'Arrêt',mSelect:'Choisir la musique',mPrelude:'Bach : Prélude en ut majeur',mChorale:'Bach : Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
+  pl:{music:'Muzyka',mOff:'Wyłącz',mSelect:'Wybierz muzykę',mPrelude:'Bach: Preludium C-dur',mChorale:'Bach: Wachet auf',mFred:'Fridericus Rex',mSturm:'Freiheitsflieger'},
+  ru:{music:'Музыка',mOff:'Выкл.',mSelect:'Выбрать музыку',mPrelude:'Бах: Прелюдия до мажор',mChorale:'Бах: «Wachet auf»',mFred:'«Фридерикус Рекс»',mSturm:'Freiheitsflieger'},
+  'zh-Hant':{music:'音樂',mOff:'關閉',mSelect:'選擇配樂',mPrelude:'巴赫：C 大調前奏曲',mChorale:'巴赫：《醒來吧》',mFred:'腓特烈國王',mSturm:'自由飛行者'},
+  ja:{music:'音楽',mOff:'オフ',mSelect:'曲を選ぶ',mPrelude:'バッハ：前奏曲 ハ長調',mChorale:'バッハ：「目覚めよ」',mFred:'フリードリヒ王',mSturm:'自由の飛行士'},
+  ko:{music:'音樂',mOff:'끄기',mSelect:'音樂 選擇',mPrelude:'바흐: C長調 前奏曲',mChorale:'바흐: 「깨어라」',mFred:'프리드리히 國王',mSturm:'自由 飛行士'}};
 const HOR={en:{hMount:'Mount',hDismount:'Dismount',hLabel:'Horse',hTired:'<b>Your horse is tired.</b><br>Park it on grass to let it rest.',hPark:'<b>Parked on the street.</b><br>Park on grass so the horse can rest.',hGrazing:'<b>Parked on grass.</b><br>Your horse is grazing and resting.',kHorse:'Mount or dismount a horse',hShort:'horse'},
   de:{hMount:'Aufsitzen',hDismount:'Absitzen',hLabel:'Pferd',hTired:'<b>Ihr Pferd ist müde.</b><br>Stellen Sie es auf einer Wiese ab, damit es sich erholt.',hPark:'<b>Auf der Straße abgestellt.</b><br>Nur auf einer Wiese kann sich das Pferd erholen.',hGrazing:'<b>Auf der Wiese abgestellt.</b><br>Ihr Pferd grast und erholt sich.',kHorse:'Auf ein Pferd aufsitzen oder absitzen',hShort:'Pferd'},
   fr:{hMount:'Monter',hDismount:'Descendre',hLabel:'Cheval',hTired:'<b>Votre cheval est fatigué.</b><br>Laissez-le sur l’herbe pour qu’il se repose.',hPark:'<b>Laissé dans la rue.</b><br>Sur l’herbe, le cheval pourrait se reposer.',hGrazing:'<b>Laissé sur l’herbe.</b><br>Votre cheval broute et se repose.',kHorse:'Monter à cheval ou descendre',hShort:'cheval'},
@@ -3580,8 +3583,14 @@ const Music=(function(){
 })();
 
 function renderMusic(){for(const id of['musicIntro','musicHud']){const box=$(id);box.innerHTML='';
-  for(const[code,key]of[['off','mOff'],['prelude','mPrelude'],['chorale','mChorale'],['fred','mFred'],['sturm','mSturm']]){const bt=document.createElement('button');bt.type='button';bt.textContent=t(key);
-    bt.setAttribute('aria-pressed',Music.track===code);bt.addEventListener('click',()=>{Music.set(code);renderMusic();});box.appendChild(bt);}}}
+  // [Off] and one list of all the tracks
+  const off=document.createElement('button');off.type='button';off.textContent=t('mOff');off.setAttribute('aria-pressed',Music.track==='off');
+  off.addEventListener('click',()=>{Music.set('off');renderMusic();});box.appendChild(off);
+  const sel=document.createElement('select');sel.className='trackSel';sel.setAttribute('aria-label',t('mSelect'));
+  const ph=document.createElement('option');ph.value='';ph.textContent=t('mSelect');ph.disabled=true;sel.appendChild(ph);
+  for(const[code,key]of[['prelude','mPrelude'],['chorale','mChorale'],['fred','mFred'],['sturm','mSturm']]){const o=document.createElement('option');o.value=code;o.textContent=t(key);sel.appendChild(o);}
+  sel.value=Music.track==='off'?'':Music.track;sel.classList.toggle('on',Music.track!=='off');
+  sel.addEventListener('change',()=>{if(sel.value){Music.set(sel.value);renderMusic();}sel.blur();});box.appendChild(sel);}}
 /* Language switching: the shared setLang() (loaded first) applies static text; this hook updates the live game UI */
 LANG_HOOKS.push(()=>{HINTBASE=t('hint').replace(/(\s?(?:·|・)\s?)M /,(m,sep)=>sep+'E '+t('hShort')+sep+'M ');$('hint').textContent=HINTBASE;
   renderMusic();renderList();if(typeof updateHorseUI==='function')updateHorseUI();if(typeof updateGearUI==='function')updateGearUI();if(typeof FAMOUS!=='undefined')FAMOUS.refresh();updateHUD();lastPlace='';setBeginLabel();if(started)updatePlace(bridgeAt(P.x,P.z));});
