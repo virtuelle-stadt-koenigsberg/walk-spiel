@@ -63,7 +63,7 @@ html:lang(zh-Hant) #intro h1,html:lang(ja) #intro h1,html:lang(ko) #intro h1{fon
 .langs.mini{margin:10px 0 0;gap:3px}.langs.mini button{padding:2px 6px;font-size:11px}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .musicrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}.musicrow .langs{margin:0}
-.musicrow.mini{margin:8px 0 0;gap:6px}.musicrow.mini>span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.musicrow.mini{margin:8px 0 0;gap:6px}.setrow input[type=range]{flex:1;min-width:80px;accent-color:var(--gold);margin:0}.setrow>b{font-size:11px;font-weight:600;color:var(--parchment);min-width:3.4em}.setrow .langs{margin:0}.musicrow.mini>span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* Intro */
@@ -326,6 +326,8 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
     <div class="row"><button id="menu" type="button" data-i18n="menu">Menu</button><button id="reset" type="button" data-i18n="reset">Start a new walk</button><button id="advOpen" type="button" data-i18n="advBtn">Advent calendar</button></div>
     <div class="langs mini" role="group" aria-label="Language" id="langHud"></div>
     <div class="musicrow mini"><span data-i18n="music">Music</span><div class="langs mini" id="musicHud" role="group" aria-label="Music"></div></div>
+    <div class="musicrow mini setrow" id="todRow"><span data-i18n="tod">Time of day</span><input type="range" id="todR" min="0" max="1435" step="5"><b id="todV"></b><div class="langs mini"><button id="todLocal" type="button" data-i18n="todLocal">Local time</button></div></div>
+    <div class="musicrow mini setrow gearOnly" id="stickRow" hidden><span data-i18n="stick">Auto-landing</span><input type="range" id="stickR" min="0" max="100" step="10"><b id="stickV"></b></div>
     <p class="pctrl" id="ctrlHint"></p>
     <p class="pcredit">© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></p>
   </section>
@@ -1332,7 +1334,17 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
-const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT];
+// Settings and seasons: auto-landing, time of day, the Christmas markets (Advent to Epiphany)
+const SEASI={
+en:{stick:'Auto-landing',stickOff:'Off',stickOn:'Always',tod:'Time of day',todLocal:'Local time',xm_alt:'Christmas market · candle pyramid and crib',xm_kneip:'Christmas market · marzipan and gingerbread',xm_loeb:'Christmas market · carvers and candle-makers',xm_ross:'Christmas market · fir trees and sleighs'},
+de:{stick:'Auto-Landung',stickOff:'Aus',stickOn:'Immer',tod:'Tageszeit',todLocal:'Ortszeit',xm_alt:'Weihnachtsmarkt · Lichterpyramide und Krippe',xm_kneip:'Weihnachtsmarkt · Marzipan und Pfefferkuchen',xm_loeb:'Weihnachtsmarkt · Schnitzer und Lichtzieher',xm_ross:'Weihnachtsmarkt · Tannen und Schlitten'},
+fr:{stick:'Atterrissage auto',stickOff:'Non',stickOn:'Toujours',tod:'Heure du jour',todLocal:'Heure locale',xm_alt:'Marché de Noël · pyramide de bougies et crèche',xm_kneip:'Marché de Noël · massepain et pain d’épices',xm_loeb:'Marché de Noël · sculpteurs et ciriers',xm_ross:'Marché de Noël · sapins et traîneaux'},
+pl:{stick:'Auto-lądowanie',stickOff:'Wył.',stickOn:'Zawsze',tod:'Pora dnia',todLocal:'Czas lokalny',xm_alt:'Jarmark bożonarodzeniowy · piramida świec i szopka',xm_kneip:'Jarmark bożonarodzeniowy · marcepan i pierniki',xm_loeb:'Jarmark bożonarodzeniowy · snycerze i świecarze',xm_ross:'Jarmark bożonarodzeniowy · jodły i sanie'},
+ru:{stick:'Автопосадка',stickOff:'Выкл.',stickOn:'Всегда',tod:'Время суток',todLocal:'Местное время',xm_alt:'Рождественская ярмарка · свечная пирамида и вертеп',xm_kneip:'Рождественская ярмарка · марципан и пряники',xm_loeb:'Рождественская ярмарка · резчики и свечники',xm_ross:'Рождественская ярмарка · ели и сани'},
+'zh-Hant':{stick:'自動著陸',stickOff:'關',stickOn:'一律',tod:'時刻',todLocal:'當地時間',xm_alt:'聖誕市集・燭光塔與馬槽',xm_kneip:'聖誕市集・杏仁糖與薑餅',xm_loeb:'聖誕市集・木雕匠與製燭匠',xm_ross:'聖誕市集・冷杉與雪橇'},
+ja:{stick:'自動着地',stickOff:'オフ',stickOn:'常に',tod:'時刻',todLocal:'現地時刻',xm_alt:'クリスマス市・ろうそくのピラミッドと飼い葉桶',xm_kneip:'クリスマス市・マジパンとレープクーヘン',xm_loeb:'クリスマス市・木彫り職人とろうそく職人',xm_ross:'クリスマス市・モミの木とそり'},
+ko:{stick:'自動 着陸',stickOff:'끄기',stickOn:'항상',tod:'時刻',todLocal:'現地 時刻',xm_alt:'聖誕 市場 · 촛불 피라미드와 구유',xm_kneip:'聖誕 市場 · 마지팬과 生薑빵',xm_loeb:'聖誕 市場 · 木彫 匠人과 초 匠人',xm_ross:'聖誕 市場 · 전나무와 썰매'}};
+const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT,SEASI];
 const KB_TOUCH=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 // touch screens get their own wording where the controls differ (key k+'_t')
 function t(k){if(KB_TOUCH&&!k.endsWith('_t')){const v=tRaw(k+'_t');if(v!==undefined)return v;}return tRaw(k);}
@@ -1490,6 +1502,17 @@ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmic
 app.appendChild(renderer.domElement);
 renderer.domElement.tabIndex=0;
 const scene=new THREE.Scene();
+// Seasons follow the player's local date (?snow=1|0 and ?xmas=1|0 force them, for testing)
+const KB_Q=new URLSearchParams(location.search);
+function kbMarketSeason(d){const y=d.getFullYear(),m=d.getMonth();if(m===0&&d.getDate()<=6)return true;if(m!==10&&m!==11)return false;
+  const x=new Date(y,11,25),a4=new Date(y,11,25-(x.getDay()||7)),a1=new Date(y,11,a4.getDate()-21);return d>=a1;} // first Sunday of Advent to Epiphany
+const KB_SNOW=KB_Q.has('snow')?KB_Q.get('snow')!=='0':[11,0,1].includes(new Date().getMonth());
+const KB_XMAS=KB_Q.has('xmas')?KB_Q.get('xmas')!=='0':kbMarketSeason(new Date());
+// winter: snow settles on every upward-facing surface (less on the trodden paving, none on the water)
+if(KB_SNOW){const S=THREE.ShaderChunk;
+  S.common+='\n#ifdef STANDARD\nvarying vec3 vSnowW;\nvarying vec3 vSnowN;\n#endif\n';
+  S.worldpos_vertex+='\n#ifdef STANDARD\n{vec4 sw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nsw=instanceMatrix*sw;\n#endif\nsw=modelMatrix*sw;vSnowW=sw.xyz;vSnowN=normalize((vec4(transformedNormal,0.0)*viewMatrix).xyz);}\n#endif\n';
+  S.color_fragment+='\n#if defined(STANDARD)&&!defined(KB_NOSNOW)\n{float up=smoothstep(0.15,0.55,vSnowN.y);float n=fract(sin(dot(floor(vSnowW.xz*1.3),vec2(12.9898,78.233)))*43758.5453);float k=up*(0.8+0.2*n);\n#ifdef KB_TROD\nk*=0.45;\n#endif\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.9,0.93,0.97),k);}\n#endif\n';}
 const HORIZON=new THREE.Color('#d9e1df').convertSRGBToLinear();
 scene.fog=PHONE?new THREE.Fog(HORIZON,90,780):new THREE.Fog(HORIZON,150,1500);
 const camera=new THREE.PerspectiveCamera(70,app.clientWidth/app.clientHeight,0.1,PHONE?1100:6000);
@@ -1499,14 +1522,16 @@ const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 /* Sky */
 const SUN=new THREE.Vector3(-0.45,0.6,0.66).normalize();
 const sky=new THREE.Mesh(new THREE.SphereGeometry(4000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-  uniforms:{top:{value:new THREE.Color('#5f8fbd').convertSRGBToLinear()},horizon:{value:HORIZON},sunDir:{value:SUN}},
+  uniforms:{top:{value:new THREE.Color('#5f8fbd').convertSRGBToLinear()},horizon:{value:HORIZON},sunDir:{value:SUN},sunK:{value:1},starK:{value:0}},
   vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:'uniform vec3 top;uniform vec3 horizon;uniform vec3 sunDir;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.);vec3 c=mix(horizon,top,pow(h,.5));float s=max(dot(d,sunDir),0.);c=mix(c,horizon*1.08,smoothstep(.25,0.,h)*.35);c+=vec3(1.,.82,.55)*(pow(s,900.)*6.+pow(s,12.)*.35+pow(s,3.)*.06);gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'}));
+  fragmentShader:'uniform float sunK;uniform float starK;uniform vec3 top;uniform vec3 horizon;uniform vec3 sunDir;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.);vec3 c=mix(horizon,top,pow(h,.5));float s=max(dot(d,sunDir),0.);c=mix(c,horizon*1.08,smoothstep(.25,0.,h)*.35);c+=sunK*vec3(1.,.82,.55)*(pow(s,900.)*6.+pow(s,12.)*.35+pow(s,3.)*.06);if(starK>0.){vec3 q=floor(d*260.);float r=fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453);c+=vec3(.85,.9,1.)*step(.9982,r)*starK*smoothstep(.02,.2,h);}gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'}));
 scene.add(sky);
 if(PHONE)sky.scale.setScalar(0.24); // inside the phone's shorter view
 
 /* Image-based light: the sky itself lights and reflects in every surface */
-{const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();es.add(sky.clone());scene.environment=pm.fromScene(es,0.02).texture;pm.dispose();}
+const ENV={pm:new THREE.PMREMGenerator(renderer),es:new THREE.Scene(),rt:null};ENV.es.add(sky.clone());
+function regenEnv(){const rt=ENV.pm.fromScene(ENV.es,0.02);scene.environment=rt.texture;if(ENV.rt)ENV.rt.dispose();ENV.rt=rt;} // again whenever the sky changes with the time of day
+regenEnv();
 /* Lights */
 const hemi=new THREE.HemisphereLight(new THREE.Color(0xd4e3f0).convertSRGBToLinear(),new THREE.Color(0x7c705a).convertSRGBToLinear(),0.35);scene.add(hemi);
 const sun=new THREE.DirectionalLight(new THREE.Color(0xffeccc).convertSRGBToLinear(),2.6);
@@ -1713,7 +1738,12 @@ function deriveMaps(t,strength,invert,glossyGlass){strength*=(t._k||1)>1?1.6:1;c
   ng.putImageData(nd,0,0);const nt=new THREE.CanvasTexture(nc);nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.repeat.copy(t.repeat);nt.anisotropy=maxAniso;t._nrm=nt;
   if(glossyGlass){const rc=document.createElement('canvas');rc.width=w;rc.height=h;const rg=rc.getContext('2d'),rd=rg.createImageData(w,h);
     for(let i=0;i<w*h;i++){const R0=src[i*4],G0=src[i*4+1],B0=src[i*4+2];const glass=R0<80&&G0<90&&B0<100&&B0>=R0;const v=glass?28:235;rd.data[i*4]=rd.data[i*4+1]=rd.data[i*4+2]=v;rd.data[i*4+3]=255;}
-    rg.putImageData(rd,0,0);const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.copy(t.repeat);t._rgh=rt;}}
+    rg.putImageData(rd,0,0);const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.copy(t.repeat);t._rgh=rt;
+    // at night about half the windows glow with candlelight
+    const ec=document.createElement('canvas');ec.width=w;ec.height=h;const eg=ec.getContext('2d'),ed=eg.createImageData(w,h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,R0=src[i*4],G0=src[i*4+1],B0=src[i*4+2];const bx=Math.floor(x*4/w),by=Math.floor(y*4/h);
+      const lit=R0<80&&G0<90&&B0<100&&B0>=R0&&((Math.sin(bx*12.9898+by*78.233+w*0.37)*43758.5453)%1+1)%1<0.5;ed.data[i*4]=lit?255:0;ed.data[i*4+1]=lit?170:0;ed.data[i*4+2]=lit?85:0;ed.data[i*4+3]=255;}
+    eg.putImageData(ed,0,0);const et=new THREE.CanvasTexture(ec);et.encoding=THREE.sRGBEncoding;et.wrapS=et.wrapT=THREE.RepeatWrapping;et.repeat.copy(t.repeat);t._emi=et;}}
 function weather(t,opt){const c=t.image,g=c.getContext('2d'),k=c.width/(opt.lw||c.width),w=c.width/k,h=c.height/k;g.save();g.setTransform(k,0,0,k,0,0);
   const gr=g.createLinearGradient(0,h*(opt.damp||0.78),0,h);gr.addColorStop(0,'rgba(70,58,44,0)');gr.addColorStop(1,'rgba(70,58,44,.38)');g.fillStyle=gr;g.fillRect(0,0,w,h);
   for(let i=0;i<(opt.streaks===undefined?14:opt.streaks);i++){const x=Q()*w,y=Q()*h*0.6,len=20+Q()*h*0.5;const sg=g.createLinearGradient(0,y,0,y+len);sg.addColorStop(0,'rgba(55,48,40,.14)');sg.addColorStop(1,'rgba(55,48,40,0)');g.fillStyle=sg;g.fillRect(x,y,2+Q()*5,len);}
@@ -1777,11 +1807,13 @@ const D=new THREE.Object3D();
 function inst(geo,mat,n,shadow){const m=new THREE.InstancedMesh(geo,mat,Math.max(n,1));m.count=n;m.frustumCulled=false;if(shadow!==false){m.castShadow=true;m.receiveShadow=true;}scene.add(m);return m;}
 function put(m,i,x,y,z,ry,sx,sy,sz,col,rz){D.position.set(x,y,z);D.rotation.order='YZX';D.rotation.set(0,ry||0,rz||0);D.scale.set(sx,sy,sz);D.updateMatrix();m.setMatrixAt(i,D.matrix);if(col)m.setColorAt(i,col);}
 const C=h=>new THREE.Color(h).convertSRGBToLinear();
+const NIGHT_MATS=[]; // materials with lit windows
 function lambert(o){o=Object.assign({},o);if(typeof o.color==='string'||typeof o.color==='number')o.color=C(o.color);
   if(o.roughness===undefined)o.roughness=0.9;o.metalness=0;const m=o.map;
   if(m&&m._nrm){o.normalMap=m._nrm;o.normalScale=new THREE.Vector2(1,1);}
   if(m&&m._rgh){o.roughnessMap=m._rgh;o.roughness=1;}
-  return new THREE.MeshStandardMaterial(o);}
+  if(m&&m._emi){o.emissiveMap=m._emi;o.emissive=new THREE.Color(0xffffff);o.emissiveIntensity=0;}
+  const mt=new THREE.MeshStandardMaterial(o);if(m&&m._emi)NIGHT_MATS.push(mt);if(m&&m===T.cobble)mt.defines.KB_TROD='';return mt;}
 function addMesh(geo,mat,x,y,z,ry){const m=new THREE.Mesh(geo,mat);m.userData.hook=true;m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;scene.add(m);
   // a wall block's flat top is a lead roof, not more wall: lay a lead sheet over it
   if(geo.type==='BoxGeometry'&&mat.map&&WALL_MAPS.has(mat.map)){const p=geo.parameters,c=new THREE.PlaneGeometry(p.width,p.depth).rotateX(-Math.PI/2);const u=c.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*p.width/6,u.getY(i)*p.depth/6);
@@ -1812,6 +1844,7 @@ let GROUND=null; // the terrain mesh (the moat is dug into it once the walls are
 })();
 /* Water */
 const waterMat=new THREE.MeshStandardMaterial({color:C('#244652'),roughness:0.06,metalness:0,normalMap:T.water,normalScale:new THREE.Vector2(.35,.35),transparent:true,opacity:.96,envMapIntensity:1.4});
+waterMat.defines.KB_NOSNOW='';
 const water=new THREE.Mesh(new THREE.PlaneGeometry(3400,2200).rotateX(-Math.PI/2),waterMat);water.position.y=WATER_Y;water.receiveShadow=true;scene.add(water);
 
 await nextFrame();
@@ -2998,7 +3031,7 @@ const FAMOUS=(function(){
   return{update,next,chars,refresh(){if(talking)showTalk(talking);},hide(){talking=null;$('talk').hidden=true;},get talkingKey(){return talking&&talking.key;}};})();
 
 /* Freiheitsfluggerät: an original grappling-hook harness with gas thrust. Picked up at the University. */
-const GEAR={has:false,gas:1,hooks:[null,null],air:false,vx:0,vy:0,vz:0,safe:{x:P.x,z:P.z,f:0},inL:false,inR:false,inT:false,warnedEmpty:false,atStation:false};
+const GEAR={stick:0,has:false,gas:1,hooks:[null,null],air:false,vx:0,vy:0,vz:0,safe:{x:P.x,z:P.z,f:0},inL:false,inR:false,inT:false,warnedEmpty:false,atStation:false};
 P.feet=groundH(P.x,P.z);GEAR.safe.f=P.feet;
 // each landmark collides part by part (wings, naves, towers, spires, roofs), so standing on a roof never puts you inside a tower
 {const box=new THREE.Box3(),parts=[];
@@ -3215,6 +3248,10 @@ function swimStep(dt,time){const s=GEAR.swim;s.t+=dt;const ease=k=>k<.5?2*k*k:1-
   else{const e=sm(Math.min(1,(s.t-T2)/0.6));P.x=s.ax+(s.x1-s.ax)*e;P.z=s.az+(s.z1-s.az)*e;P.feet=Math.max(s.land+0.1,groundH(P.x,P.z));}
   if(s.t>=T3){P.x=s.x1;P.z=s.z1;P.feet=groundH(P.x,P.z);GEAR.swim=null;GEAR.safe={x:P.x,z:P.z,f:P.feet};}}
 // touching a roof's edge (or the top storey of a wall) pulls you up onto the roof
+{try{const v=parseFloat(localStorage.getItem('kb1736-landing'));if(v>=0&&v<=1)GEAR.stick=v;}catch(_){}
+ const render=()=>{$('stickR').value=Math.round(GEAR.stick*100);$('stickV').textContent=GEAR.stick<=0?t('stickOff'):GEAR.stick>=1?t('stickOn'):Math.round(GEAR.stick*100)+'%';};
+ $('stickR').addEventListener('input',e=>{GEAR.stick=(+e.target.value)/100;try{localStorage.setItem('kb1736-landing',String(GEAR.stick));}catch(_){}render();});
+ LANG_HOOKS.push(render);render();}
 function braceLanding(){if(!GEAR.has||!GEAR.air||GEAR.brace)return;GEAR.brace=true;$('cross').classList.add('brace');$('landBtn').classList.add('on');try{GSFX.release(0);}catch(_){}}
 function endBrace(){GEAR.brace=false;$('cross').classList.remove('brace');$('landBtn').classList.remove('on');}
 function mantle(x,z){const br=GEAR.brace;if(!inBounds(x,z)||(!br&&((GEAR.inT&&GEAR.gas>0)||GEAR.hooks[0]||GEAR.hooks[1]||GEAR.vy>1)))return false; // only a small step up onto an edge you are already level with; never while hooked, rising or on gas
@@ -3225,6 +3262,7 @@ const lim=br?2.5:1.2,sv=STEP;STEP=lim;const s2=surfaceAt(x,z,P.feet,0.35);STEP=s
 // while you thrust with gas you skim over roofs and ridges (up to 3 m higher) instead of catching on them or settling onto them
 function flightStep(h,mf,ms){const thr=GEAR.inT&&GEAR.gas>0,sv=STEP;if(thr)STEP=Math.max(STEP,3);try{return flightStep0(h,mf,ms,thr);}finally{STEP=sv;}}
 function flightStep0(h,mf,ms,thr){
+  const st=GEAR.stick||0,autoB=st>=1&&GEAR.vy<0&&!GEAR.hooks[0]&&!GEAR.hooks[1]&&!thr; // auto-landing at full: every touch down is a braced landing
   let ax=0,ay=(GEAR.hooks[0]||GEAR.hooks[1])?-5:-30,az=0; // gravity is much lighter (about 17%) while a cable holds you
   let minD=1e9;
   for(const hk of GEAR.hooks)if(hk){const dx=hk.x-P.x,dy=hk.y-(P.feet+1.4),dz=hk.z-P.z,d=Math.hypot(dx,dy,dz)||1,ux=dx/d,uy=dy/d,uz=dz/d;
@@ -3247,10 +3285,11 @@ function flightStep0(h,mf,ms,thr){
   if(inBounds(nx,P.z)&&!surfaceAt(nx,P.z,P.feet,0.35).block)P.x=nx;else if(mantle(nx,P.z))return true;else if(thr&&inBounds(nx,P.z)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vx*=0.6;}else GEAR.vx=0;
   if(inBounds(P.x,nz)&&!surfaceAt(P.x,nz,P.feet,0.35).block)P.z=nz;else if(mantle(P.x,nz))return true;else if(thr&&inBounds(P.x,nz)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vz*=0.6;}else GEAR.vz=0;
   const nf=Math.min(160,P.feet+GEAR.vy*h);const s=surfaceAt(P.x,P.z,Math.max(P.feet,nf),0.6);
-  if(nf<=s.g&&GEAR.brace){P.feet=s.g;for(const i of[0,1])if(GEAR.hooks[i]){GEAR.hooks[i]=null;GSFX.release(i?0.35:-0.35);}GEAR.air=false;GEAR.vx=GEAR.vy=GEAR.vz=0;if(P.feet>groundH(P.x,P.z)+2)P.levelT=0.8;endBrace();}
+  if(nf<=s.g&&(GEAR.brace||autoB)){P.feet=s.g;for(const i of[0,1])if(GEAR.hooks[i]){GEAR.hooks[i]=null;GSFX.release(i?0.35:-0.35);}GEAR.air=false;GEAR.vx=GEAR.vy=GEAR.vz=0;if(P.feet>groundH(P.x,P.z)+2)P.levelT=0.8;endBrace();}
   else if(nf<=s.g){P.feet=s.g;if(GEAR.vy<0)GEAR.vy=0;
     const roof=P.feet>groundH(P.x,P.z)+2;if(!(thr&&roof)&&!GEAR.hooks[0]&&!GEAR.hooks[1]){const hs=Math.hypot(GEAR.vx,GEAR.vz);
-      if(roof&&hs>4){const k=Math.max(0,1-9*h/hs);GEAR.vx*=k;GEAR.vz*=k;}
+      if(roof&&hs>4){const k=Math.max(0,1-(9+51*st)*h/hs); // auto-landing: the higher, the sooner a roof holds you
+       GEAR.vx*=k;GEAR.vz*=k;}
       else{GEAR.air=false;GEAR.vx=GEAR.vz=0;if(roof)P.levelT=0.8;}}}else P.feet=nf;
   if(!s.bridge&&sdWater(P.x,P.z)<0&&P.feet<WATER_Y+0.4){splash();return false;}
   trackBridges();return true;}
@@ -3396,7 +3435,7 @@ function updatePlace(onB){let name,sub;const L=I18N[LANG];
   else if((function(){const W=WALLI18N[LANG]||WALLI18N.en;for(const q of GATES)if(Math.hypot(P.x-q.x,P.z-q.z)<48){name=W.gates[q.key];sub=W.gateSub[q.key];return true;}
     if(wallG(P.x,P.z)>0.958){[name,sub]=W.wall;return true;}return false;})()){}
   else if((function(){const Mk=MKT[LANG]||MKT.en;for(const m of MARKETS)for(const q of m.st)if(Math.hypot(P.x-q.x,P.z-q.z)<10){name=(Mk.n||{})[q.who]||LAT_NAMES[q.who];sub=YEARS[q.who]+' · '+Mk.e[q.who];return true;}
-    const m=inMarket(P.x,P.z,0);if(m){name=Mk.m[m.key];sub=Mk.sub;return true;}
+    const m=inMarket(P.x,P.z,0);if(m){name=Mk.m[m.key];sub=KB_XMAS?t('xm_'+m.key):Mk.sub;return true;}
     const ns=nearestStreet(P.x,P.z);if(ns.s&&ns.s.name==='langgasse'&&ns.d<1.5){[name,sub]=Mk.lg;return true;}return false;})()){}
   else{let lm=null,bd=22;for(const l of LANDMARKS){const dx=Math.max(l.x0-P.x,0,P.x-l.x1),dz=Math.max(l.z0-P.z,0,P.z-l.z1),d=Math.hypot(dx,dz);if(d<bd){bd=d;lm=l;}}
     if(lm){[name,sub]=L.lm[lm.key];}else{[name,sub]=L.reg[region(P.x,P.z)];}}
@@ -3722,6 +3761,7 @@ function frame(){requestAnimationFrame(frame);const rawDt=clock.getDelta();const
   {const hk=GEAR.air&&(GEAR.hooks[0]||GEAR.hooks[1]),vr=GEAR.vx*Math.cos(P.yaw)-GEAR.vz*Math.sin(P.yaw),tr=hk?Math.max(-0.06,Math.min(0.06,-vr*0.003)):0;P.roll=(P.roll||0)+(tr-(P.roll||0))*Math.min(1,dt*1.5);}
   if(HORSE.mounted)camera.position.set(P.x+Math.sin(P.yaw)*0.35,P.y,P.z+Math.cos(P.yaw)*0.35);else camera.position.set(P.x,P.y,P.z);camera.rotation.set(P.pitch,P.yaw,P.roll||0);
   sky.position.copy(camera.position);
+  if(window.KB_SEASON)KB_SEASON.tick(dt,time);
   sun.position.set(P.x+SUN.x*500,SUN.y*500,P.z+SUN.z*500);sun.target.position.set(P.x,0,P.z);sun.target.updateMatrixWorld();
   if(!reduceMotion){
     T.water.offset.set(time*0.012,time*0.006);
@@ -3824,8 +3864,142 @@ const ADV=(function(){
   render();
   return{render,open,close,tick,drawStars,setDate(s){ADVENT_NOW=()=>new Date(s);greeted=false;seen.clear();render();}};
 })();
+/* ---------------- Time of day, snowfall and the Christmas markets ---------------- */
+// The sun follows the player's local clock (or the time they pick), at Königsberg's latitude and today's date.
+// Snow falls from December to February; the Christmas markets open on the first Sunday of Advent and close after Epiphany (6 January).
+const KB_SEASON=(function(){
+  const D2R=Math.PI/180,LAT=54.7*D2R,lin=h=>new THREE.Color(h).convertSRGBToLinear();
+  const AT=[-14,-5,2,12],TOPS=['#03081a','#1d2b48','#4d6f9a','#5f8fbd'].map(lin),HORS=['#0e1628','#5d5168','#e2b08a','#d9e1df'].map(lin);
+  const sunWarm=lin('#ffad6a'),sunDay=lin('#ffeccc'),moonC=lin('#9fb3dc'),hemiDay=lin('#d4e3f0'),hemiNight=lin('#33446a'),gndDay=lin('#7c705a'),gndNight=lin('#1a1f2a');
+  const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const ramp=(arr,a,out)=>{if(a<=AT[0])return out.copy(arr[0]);for(let i=1;i<AT.length;i++)if(a<=AT[i])return out.copy(arr[i-1]).lerp(arr[i],(a-AT[i-1])/(AT[i]-AT[i-1]));return out.copy(arr[arr.length-1]);};
+  let mode='local',manual=720;
+  try{const v=localStorage.getItem('kb1736-time');if(v!==null&&v!=='local'){const n=+v;if(n>=0&&n<1440){mode='manual';manual=n;}}}catch(_){}
+  const minutes=()=>{if(mode==='manual')return manual;const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;};
+  function sunAt(min){const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+    const dec=-23.44*D2R*Math.cos(2*Math.PI*(doy+10)/365),H=(min/60-12)*15*D2R;
+    const e=Math.asin(Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(H));
+    const A=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(LAT)-Math.tan(dec)*Math.cos(LAT)); // from the south, positive to the west (x is east, z is south)
+    return{e:e/D2R,v:new THREE.Vector3(-Math.sin(A)*Math.cos(e),Math.sin(e),Math.cos(A)*Math.cos(e))};}
+  const MOON=new THREE.Vector3(0.35,0.62,-0.7).normalize(),cTop=new THREE.Color(),cHor=new THREE.Color(),U=sky.material.uniforms;
+  let night=0,elev=30,lastEnvA=999,lastEnvT=-1e9,acc=1e9;const glows=[];
+  function apply(time){const s=sunAt(minutes()),a=s.e;elev=a;
+    ramp(TOPS,a,cTop);ramp(HORS,a,cHor);U.top.value.copy(cTop);U.horizon.value.copy(cHor);scene.fog.color.copy(cHor);
+    const sunK=sm(-3,6,a),moonK=1-sm(-9,-2,a);U.sunK.value=sunK;U.starK.value=1-sm(-12,-4,a);
+    if(sunK>=moonK*0.5){SUN.copy(s.v);if(SUN.y<0.05){SUN.y=0.05;SUN.normalize();}sun.intensity=2.6*sm(-2,10,a);sun.color.copy(sunWarm).lerp(sunDay,sm(2,16,a));}
+    else{SUN.copy(MOON);sun.intensity=0.55*moonK;sun.color.copy(moonC);}
+    const dayK=sm(-10,6,a);hemi.intensity=0.14+0.21*dayK;hemi.color.copy(hemiNight).lerp(hemiDay,dayK);hemi.groundColor.copy(gndNight).lerp(gndDay,dayK);
+    night=1-sm(-6,3,a);renderer.toneMappingExposure=1+0.3*night;
+    for(const m of NIGHT_MATS)m.emissiveIntensity=1.3*night;
+    for(const m of glows)m.emissiveIntensity=0.35+2.2*night;
+    {const cc=new THREE.Color(0x1a2132).lerp(new THREE.Color(0xffffff),dayK).lerp(sunWarm,0.35*sm(-4,2,a)*(1-sm(4,14,a)));for(const c of clouds)c.material.color.copy(cc);}
+    if(flakes)flakes.material.color.setRGB(0.6+0.4*dayK,0.65+0.35*dayK,0.75+0.25*dayK);
+    if(Math.abs(a-lastEnvA)>(PHONE?4:2)&&time-lastEnvT>1){lastEnvA=a;lastEnvT=time;regenEnv();}}
+  // the settings row: a slider for the hour, and a button back to the device's own clock
+  const R=$('todR'),V=$('todV'),B=$('todLocal');
+  const fmt=m=>{m=Math.floor(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+  function ui(){const m=minutes();if(document.activeElement!==R)R.value=Math.floor(m/5)*5%1440;V.textContent=fmt(m);B.setAttribute('aria-pressed',String(mode==='local'));}
+  R.addEventListener('input',()=>{mode='manual';manual=+R.value;try{localStorage.setItem('kb1736-time',String(manual));}catch(_){}acc=1e9;ui();});
+  B.addEventListener('click',()=>{mode='local';try{localStorage.setItem('kb1736-time','local');}catch(_){}acc=1e9;ui();});
+  // snowfall: flakes in a box that travels with the camera
+  let flakes=null;
+  if(KB_SNOW){const N=PHONE?700:1800,BX=45,BY=26,pos=new Float32Array(N*3);
+    for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*BX*2;pos[i*3+1]=(Math.random()-.5)*BY;pos[i*3+2]=(Math.random()-.5)*BX*2;}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const fc=document.createElement('canvas');fc.width=fc.height=32;{const x=fc.getContext('2d'),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.5,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);}
+    flakes=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,map:new THREE.CanvasTexture(fc),size:PHONE?0.2:0.15,transparent:true,opacity:0.9,depthWrite:false})); // soft round flakes
+    flakes.frustumCulled=false;flakes.userData={N,BX,BY,init:false};scene.add(flakes);}
+  function snow(dt,time){if(!flakes)return;const{N,BX,BY}=flakes.userData,p=flakes.geometry.attributes.position.array,cx=camera.position.x,cy=camera.position.y,cz=camera.position.z;
+    if(!flakes.userData.init){flakes.userData.init=true;for(let i=0;i<N;i++){p[i*3]+=cx;p[i*3+1]+=cy;p[i*3+2]+=cz;}}
+    for(let i=0;i<N;i++){const k=i*3;let x=p[k],y=p[k+1],z=p[k+2];y-=dt*(1.0+(i%7)*0.09);x+=Math.sin(time*0.7+i)*dt*0.35;z+=Math.cos(time*0.5+i*1.3)*dt*0.25;
+      if(y<cy-BY/2)y+=BY;else if(y>cy+BY/2)y-=BY;if(x<cx-BX)x+=2*BX;else if(x>cx+BX)x-=2*BX;if(z<cz-BX)z+=2*BX;else if(z>cz+BX)z-=2*BX;p[k]=x;p[k+1]=y;p[k+2]=z;}
+    flakes.geometry.attributes.position.needsUpdate=true;}
+  // ---- the Christmas markets: wooden huts, lanterns and candles (no later inventions), and one centrepiece for each square ----
+  let spin=null;
+  if(KB_XMAS){
+    const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(0.5,0.5,1,10),cone=new THREE.ConeGeometry(0.5,1,10),sph=new THREE.SphereGeometry(0.5,10,8),M=new THREE.Matrix4(),Qn=new THREE.Quaternion(),E=new THREE.Euler(),Vp=new THREE.Vector3(),Vs=new THREE.Vector3();
+    const mats={wood:lambert({map:T.planks,color:'#8a6a4a'}),dark:lambert({map:T.planks,color:'#5a4330'}),roof:lambert({map:T.planks,color:'#6e4b30'}),fir:lambert({color:'#24492f'}),red:lambert({color:'#a3262a'}),
+      gold:new THREE.MeshStandardMaterial({color:C('#c9a24a'),metalness:0.6,roughness:0.4}),wax:lambert({color:'#f3ead2'}),brown:lambert({color:'#7a4a24'}),green:lambert({color:'#4f7a3a'}),cloth:lambert({color:'#d8cfb8'}),
+      iron:lambert({color:'#2e2c2a'}),skin:lambert({color:'#e0b48e'}),blue:lambert({color:'#2f4f86'}),
+      glow:new THREE.MeshStandardMaterial({color:C('#ffcf8a'),emissive:C('#ffb055'),emissiveIntensity:0.4,roughness:0.6}),
+      flame:new THREE.MeshBasicMaterial({color:C('#ffd27a')})};
+    glows.push(mats.glow);
+    const parts={},spinParts={};
+    const add=(bucket,mat,g,x,y,z,ry,sx,sy,sz,rx,rz)=>{E.set(rx||0,ry||0,rz||0,'YXZ');Qn.setFromEuler(E);M.compose(Vp.set(x,y,z),Qn,Vs.set(sx,sy,sz));(bucket[mat]=bucket[mat]||[]).push(g.clone().applyMatrix4(M));};
+    // a piece placed in a local frame (origin x0,z0, turned by yaw)
+    const frame=(bucket,x0,y0,z0,yaw)=>(mat,g,lx,ly,lz,ry,sx,sy,sz,rx,rz)=>{const c=Math.cos(yaw),s=Math.sin(yaw);add(bucket,mat,g,x0+lx*c+lz*s,y0+ly,z0-lx*s+lz*c,yaw+(ry||0),sx,sy,sz,rx,rz);};
+    const candle=(f,x,y,z,h)=>{f('wax',cyl,x,y+h/2,z,0,0.07,h,0.07);f('flame',sph,x,y+h+0.09,z,0,0.11,0.2,0.11);};
+    const figure=(f,x,y,z,ry,coat,h)=>{h=h||1;f(coat,cone,x,y+0.32*h,z,ry,0.34*h,0.64*h,0.34*h);f('skin',sph,x,y+0.74*h,z,0,0.18*h,0.2*h,0.18*h);};
+    const GOODS={alt:['red','gold','wax'],kneip:['brown','red','cloth'],loeb:['brown','wax','gold'],ross:['fir','red','green']};
+    function hut(x,z,yaw,key){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);
+      f('dark',box,0,1.1,-0.95,0,3.0,2.2,0.12);f('dark',box,-1.45,1.1,0,0,0.12,2.2,2.0);f('dark',box,1.45,1.1,0,0,0.12,2.2,2.0);
+      f('wood',box,0,0.5,0.8,0,3.0,1.0,0.45);
+      f('roof',box,0,2.58,-0.5,0,3.5,0.1,1.45,0.62);f('roof',box,0,2.58,0.5,0,3.5,0.1,1.45,-0.62);
+      f('fir',box,0,2.22,1.12,0,3.4,0.2,0.2);for(let i=0;i<4;i++)f('red',sph,-1.2+i*0.8,2.05,1.18,0,0.14,0.14,0.14);
+      f('glow',box,1.25,1.85,1.05,0,0.2,0.28,0.2);f('iron',box,1.25,2.03,1.05,0,0.24,0.05,0.24);
+      const gd=GOODS[key];for(let i=0;i<6;i++){const m=gd[i%3];if(key==='kneip'&&m==='brown')f('brown',cyl,-1.1+i*0.44,1.12,0.85,0,0.3,0.05,0.3,Math.PI/2.4);
+        else if(key==='loeb'&&m==='wax')candle(f,-1.1+i*0.44,1.0,0.8,0.32);
+        else if(key==='ross'&&m==='fir')f('fir',cone,-1.1+i*0.44,1.25,0.8,0,0.28,0.5,0.28);
+        else f(m,sph,-1.1+i*0.44,1.1,0.8,0,0.2,0.2,0.2);}
+      if(key==='kneip')for(let i=0;i<3;i++)f('brown',cyl,-0.8+i*0.8,1.7,1.1,0,0.34,0.04,0.34,Math.PI/2); // gingerbread hearts on ribbons
+      addSolid(x,z,1.55,1.55,y+2.9);}
+    function bigTree(x,z,h){const y=groundH(x,z),f=frame(parts,x,y,z,0);f('brown',cyl,0,0.5,0,0,0.35,1.0,0.35);
+      for(let i=0;i<4;i++){const r=(1-i/4)*h*0.3+0.4,cy=1+i*h*0.2;f('fir',cone,0,cy+h*0.14,0,0,r*2,h*0.32,r*2);
+        for(let k=0;k<9;k++){const a=k/9*6.283+i,rr=r*0.97;f(k%2?'red':'gold',sph,Math.cos(a)*rr,cy+h*0.05,Math.sin(a)*rr,0,0.3,0.3,0.3);if(k%2===0)candle(f,Math.cos(a+0.35)*rr,cy+h*0.06,Math.sin(a+0.35)*rr,0.25);}}
+      f('gold',cone,0,1+h*0.8+0.4,0,0,0.3,0.6,0.3);addSolid(x,z,h*0.3+0.4,h*0.3+0.4,y+h+1);}
+    function pyramid(x,z){const y=groundH(x,z),S=1.5,f0=frame(parts,x,y,z,0);spin={x,y,z,S,parts:{}};const g0=frame(spin.parts,0,0,0,0);
+      // drawn at 1.5 times the size of the numbers below
+      const f=(m,g,lx,ly,lz,ry,sx,sy,sz,rx,rz)=>f0(m,g,lx*S,ly*S,lz*S,ry,sx*S,sy*S,sz*S,rx,rz),g=(m,gg,lx,ly,lz,ry,sx,sy,sz,rx,rz)=>g0(m,gg,lx*S,ly*S,lz*S,ry,sx*S,sy*S,sz*S,rx,rz);
+      f('dark',cyl,0,0.15,0,0,4.6,0.3,4.6);const tiers=[[1.6,2.0],[3.1,1.55],[4.5,1.1]];
+      for(let k=0;k<8;k++){const a=k/8*6.283;f('wood',cyl,Math.cos(a)*2.05,0.95,Math.sin(a)*2.05,0,0.1,1.6,0.1);f('wood',cyl,Math.cos(a)*1.6,2.45,Math.sin(a)*1.6,0,0.08,1.5,0.08);f('wood',cyl,Math.cos(a)*1.15,3.9,Math.sin(a)*1.15,0,0.07,1.4,0.07);}
+      for(const[ty,r]of tiers){f('wood',cyl,0,ty,0,0,r*2.1,0.12,r*2.1);for(let k=0;k<8;k++){const a=k/8*6.283+0.2;candle(f,Math.cos(a)*r,ty+0.06,Math.sin(a)*r,0.32);}}
+      f('wood',cyl,0,0.3+2.6,0,0,0.12,5.2,0.12);
+      // the turning part: figures on each tier, and the vanes on top that the candles' heat drives
+      const coats=['blue','red','green','brown','cloth'];
+      for(const[ty,r]of[[0.3,1.2],[1.68,1.0],[3.18,0.7]])for(let k=0;k<5;k++){const a=k/5*6.283;figure(g,Math.cos(a)*r,ty,Math.sin(a)*r,-a,coats[k],ty<1?1.1:0.8);}
+      g('wood',cyl,0,5.5,0,0,0.5,0.1,0.5);for(let k=0;k<8;k++){const a=k/8*6.283;g('wood',box,Math.cos(a)*1.2,5.6,Math.sin(a)*1.2,-a,1.8,0.04,0.42,0.5);}
+      g('gold',sph,0,5.75,0,0,0.22,0.22,0.22);addSolid(x,z,2.4*S,2.4*S,y+6.5*S);}
+    function crib(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('dark',box,0,1.2,-1.1,0,3.2,2.4,0.12);f('dark',box,-1.55,1.2,-0.3,0,0.12,2.4,1.6);f('dark',box,1.55,1.2,-0.3,0,0.12,2.4,1.6);
+      f('roof',box,0,2.55,-0.3,0,3.6,0.12,2.0,0.18);f('wood',box,0,0.25,0.05,0,0.8,0.35,0.45);f('cloth',sph,0,0.48,0.05,0,0.3,0.16,0.2);
+      figure(f,-0.8,0,0.1,0.4,'blue',1.4);figure(f,0.8,0,0.1,-0.4,'brown',1.5);figure(f,-1.1,0,0.8,0.6,'green',1.2);f('cloth',sph,1.1,0.35,0.9,0.5,0.7,0.5,0.45);f('glow',box,0,2.2,0.3,0,0.2,0.26,0.2);
+      addSolid(x,z,1.8,1.8,y+2.8);}
+    function brazier(x,z){const y=groundH(x,z),f=frame(parts,x,y,z,0);for(let k=0;k<3;k++){const a=k/3*6.283;f('iron',cyl,Math.cos(a)*0.4,0.45,Math.sin(a)*0.4,0,0.06,0.9,0.06);}
+      f('iron',cyl,0,0.95,0,0,1.1,0.25,1.1);f('glow',sph,0,1.08,0,0,0.9,0.22,0.9);f('flame',cone,0.1,1.25,0,0,0.25,0.4,0.25);f('flame',cone,-0.15,1.2,0.1,0,0.2,0.3,0.2);
+      for(let k=0;k<4;k++){const a=k/4*6.283+0.4;f('wood',box,Math.cos(a)*2.4,0.25,Math.sin(a)*2.4,-a,1.8,0.12,0.4);f('dark',box,Math.cos(a)*2.4,0.12,Math.sin(a)*2.4,-a,1.6,0.24,0.25);}
+      addSolid(x,z,0.75,0.75,y+1.3);}
+    function arch(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);const R=2.6;
+      f('dark',box,0,0.2,0,0,5.8,0.4,0.6);for(let k=0;k<=12;k++){const a=Math.PI*k/12,ax=-Math.cos(a)*R,ay=0.4+Math.sin(a)*R;f('wood',box,ax,ay,0,0,0.75,0.2,0.35,0,a-Math.PI/2);if(k%2===0&&k>0&&k<12)candle(f,ax*1.07,ay+0.12,0,0.38);}
+      figure(f,-0.8,0.4,0,0,'blue',1.3);figure(f,0.8,0.4,0,0,'red',1.3);addSolid(x,z,2.9,0.6,y+3.4);}
+    function firStacks(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('dark',box,0,0.9,-0.4,0,4.0,0.12,0.12);
+      for(let k=0;k<7;k++)f('fir',cone,-1.8+k*0.6,1.0,-0.1,0,0.7,2.0,0.7,-0.28);addSolid(x,z,2.1,0.9,y+2.2);}
+    function sleigh(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('red',box,0,0.7,0,0,1.2,0.6,2.2);f('red',box,0,1.15,-0.85,0,1.2,0.5,0.4);f('gold',box,-0.55,0.25,0,0,0.08,0.08,2.6);f('gold',box,0.55,0.25,0,0,0.08,0.08,2.6);
+      f('gold',box,-0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('gold',box,0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('fir',cone,0,1.25,0.3,0,0.6,0.9,0.6);addSolid(x,z,1.2,1.4,y+1.5);}
+    // where may a piece stand? not on a through street, a statue, a stall, a door, a gas station or another piece
+    const taken=[];const clear=(x,z,r)=>{if(nearestStreet(x,z).d<0.8)return false;for(const m of MARKETS)for(const q of m.st)if(Math.hypot(q.x-x,q.z-z)<r+3.2)return false;
+      for(const s of MARKET_STALLS)if(Math.hypot(s.x-x,s.z-z)<r+2.4)return false;for(const d of ADVENT_DOORS)if(Math.hypot(d.x-x,d.z-z)<r+3.5||Math.hypot(d.lx-x,d.lz-z)<r+2)return false;
+      for(const s of STATIONS)if(Math.hypot(s.x-x,s.z-z)<r+4)return false;if(Math.hypot(GEAR_SPOT.x-x,GEAR_SPOT.z-z)<r+4)return false;
+      for(const t of taken)if(Math.hypot(t.x-x,t.z-z)<r+t.r+0.8)return false;return true;};
+    const spot=(m,r,pref)=>{const[x0,x1,z0,z1]=m.r,cx=(x0+x1)/2,cz=(z0+z1)/2;const c=[];for(let x=x0+r+1;x<=x1-r-1;x+=1.5)for(let z=z0+r+1;z<=z1-r-1;z+=1.5)c.push([x,z]);
+      c.sort((a,b)=>pref(a)-pref(b));for(const[x,z]of c)if(clear(x,z,r)){taken.push({x,z,r});return{x,z,yaw:Math.atan2(cx-x,cz-z)};}return null;};
+    const centre=m=>p=>Math.hypot(p[0]-(m.r[0]+m.r[1])/2,p[1]-(m.r[2]+m.r[3])/2);
+    const edge=m=>p=>Math.min(p[0]-m.r[0],m.r[1]-p[0],p[1]-m.r[2],m.r[3]-p[1])+((p[0]*7+p[1]*13)%5)*0.05;
+    const lightAt=()=>{}; // no point lights: they blacked out the scene, and the glowing lanterns, candles and embers carry the night on their own
+    for(const m of MARKETS){let s;const k=m.key;
+      if(k==='alt'){if(s=spot(m,3.8,centre(m))){pyramid(s.x,s.z);lightAt(s.x,s.z,4);}if(s=spot(m,2,edge(m)))crib(s.x,s.z,s.yaw);}
+      else if(k==='kneip'){if(s=spot(m,2.8,centre(m))){brazier(s.x,s.z);lightAt(s.x,s.z,2);}}
+      else if(k==='loeb'){if(s=spot(m,3,centre(m))){arch(s.x,s.z,s.yaw);lightAt(s.x,s.z,3);}}
+      else if(k==='ross'){if(s=spot(m,3.4,centre(m))){bigTree(s.x,s.z,9);lightAt(s.x,s.z,5);}for(let i=0;i<2;i++)if(s=spot(m,2.2,edge(m)))firStacks(s.x,s.z,s.yaw);if(s=spot(m,1.6,edge(m)))sleigh(s.x,s.z,s.yaw+Math.PI/2);}
+      for(let i=0;i<(k==='kneip'?6:8);i++){const h=spot(m,1.7,edge(m));if(!h)break;hut(h.x,h.z,h.yaw,k);}}
+    for(const k in parts){const me=new THREE.Mesh(mergeGeometries(parts[k]),mats[k]);me.castShadow=k!=='flame';me.receiveShadow=true;me.userData.hook=k!=='flame';scene.add(me);}
+    if(spin){const grp=new THREE.Group();grp.position.set(spin.x,spin.y,spin.z);for(const k in spin.parts){const me=new THREE.Mesh(mergeGeometries(spin.parts[k]),mats[k]);me.castShadow=true;grp.add(me);}scene.add(grp);spin.g=grp;}
+    window.KB_XMAS_PIECES=taken;}
+  function tick(dt,time){acc+=dt;if(acc>0.25){acc=0;apply(time);if($('panel')&&$('hud').classList.contains('open'))ui();}snow(dt,time);if(spin)spin.g.rotation.y+=dt*0.35;}
+  LANG_HOOKS.push(ui);ui();apply(0);
+  return{tick,get night(){return night;},get elev(){return elev;},setTime(m){if(m===null){mode='local';}else{mode='manual';manual=m;}acc=1e9;ui();},snow:KB_SNOW,xmas:KB_XMAS};
+})();
+window.KB_SEASON=KB_SEASON;
 window.KB_ADV=ADV;
-window.__kb={advent:ADV,flightStep,GEAR,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
+window.__kb={season:KB_SEASON,advent:ADV,flightStep,GEAR,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
 });
 </script>
 
