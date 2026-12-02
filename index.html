@@ -2908,13 +2908,14 @@ function toggleMount(){if(!started)return;const H=HORSE.mounted;
   if(H){H.vx=H.vz=H.spd=0;H.x=P.x;H.z=P.z;H.fx=P.x;H.fz=P.z;H.fy=P.feet;H.yaw=P.yaw+Math.PI;H.onGrass=onGrass(H.x,H.z);H.warned=false;HORSE.mounted=null;HORSE.speed=0;
     for(const s of[1.9,-1.9,2.6,-2.6]){const ox=P.x+Math.cos(P.yaw)*s,oz=P.z-Math.sin(P.yaw)*s;if(canStand(ox,oz)&&bodyPen(ox,oz,false)<=0){P.x=ox;P.z=oz;break;}}
     toast(H.onGrass?t('hGrazing'):t('hPark'));}
-  else{const h=nearestHorse(3.5);if(!h)return;HORSE.mounted=h;h.vx=h.vz=h.spd=0;P.x=h.x;P.z=h.z;h.onGrass=false;}
+  else{if(GEAR.air||GEAR.hooks[0]||GEAR.hooks[1])return; // no mounting in the air: the horse doesn't fly
+    const h=nearestHorse(3.5);if(!h)return;HORSE.mounted=h;h.vx=h.vz=h.spd=0;P.x=h.x;P.z=h.z;h.onGrass=false;}
   updateHorseUI(true);}
 let horseUITick=0;
 function updateHorseUI(force){const H=HORSE.mounted;
   $('horseUI').hidden=!H;
   if(H){const pct=Math.round(H.energy*100);$('hPct').textContent=pct+'%';$('hFill').style.width=pct+'%';$('hFill').classList.toggle('low',H.energy<0.25);}
-  const near=!H&&started?nearestHorse(3.5):null;$('mountPrompt').hidden=!near;
+  const near=!H&&started&&!GEAR.air?nearestHorse(3.5):null;$('mountPrompt').hidden=!near;
   if(near){$('mpPct').textContent=Math.round(near.energy*100)+'%';}
   $('mountBtn').hidden=!(H||near);$('mountBtn').textContent=H?t('hDismount'):t('hMount');}
 
@@ -3194,7 +3195,8 @@ function slingshot(hk){const sp=Math.hypot(GEAR.vx,GEAR.vy,GEAR.vz);if(sp<9)retu
   if(dy>0&&hor/len<0.45&&Math.abs(GEAR.vy)<5){const k=Math.min(1.35,1+8/sp);GEAR.vx*=k;GEAR.vz*=k;GEAR.vy=Math.max(GEAR.vy,0)+3;kind='fast';}
   else if(GEAR.vy>-1.5&&GEAR.vy<4&&dy<len*0.6){GEAR.vy+=7.5;kind='up';}
   if(kind){GSFX.whoosh(kind==='up');const c=$('cross');c.classList.add('boost');setTimeout(()=>c.classList.remove('boost'),350);}}
-function gearJump(){if(!GEAR.has||!started||GEAR.air||HORSE.mounted)return;GEAR.air=true;GEAR.vy=7;}
+function gearJump(){if(!GEAR.has||!started||GEAR.air)return;if(HORSE.mounted)toggleMount(); // the gear on horseback: step off and go
+  GEAR.air=true;GEAR.vy=7;}
 function splash(){GEAR.hooks=[null,null];GEAR.air=false;GEAR.vx=GEAR.vy=GEAR.vz=0;
   // find the nearest dry, open bank and swim there
   let best=null;for(let r=3;r<=180&&!best;r+=2)for(let k=0;k<48;k++){const a=k/48*6.2832,x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r;
@@ -3679,6 +3681,7 @@ function frame(){requestAnimationFrame(frame);const rawDt=clock.getDelta();const
     mf+=-joy.y;ms+=joy.x;
     const m=Math.hypot(mf,ms);if(m>1){mf/=m;ms/=m;}inputHeld=m>0.05;
     const run=keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>0.92;
+    if(HORSE.mounted&&GEAR.air)toggleMount(); // never airborne on horseback
     const H=HORSE.mounted,tired=H&&H.energy<=0,gallop=H&&run&&!tired;
     GEAR.inL=!!(keys.KeyQ||GEAR.btnL);GEAR.inR=!!(keys.KeyR||GEAR.btnR);GEAR.inT=!!(GEAR.has&&(keys.Space||GEAR.btnT));
     {const now=performance.now()/1000;if(GEAR.inT&&!GEAR.prevT)GEAR.tDown=now;
