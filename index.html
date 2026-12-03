@@ -2647,6 +2647,34 @@ function horseDecalGeo(){const g=new THREE.BoxGeometry(1,1,1),uv=g.attributes.uv
 function toyHeadGeo(){const g=new THREE.CylinderGeometry(0.19,0.2,0.42,22);g.rotateY(Math.PI);return g;}
 function toyMat(o){return lambert(Object.assign({roughness:0.3},o));}
 /* Citizens of 1736: tricorns, frock coats and gowns; Prussian soldiers march in step, in squads */
+const GEAR_SPOT={x:136,z:-58.5}; // just inside the gate of the Collegium Platz
+const STATIONS=[[-395,-45],[-227,-66],[100,141],[470,6],[30,-2],[4,-185],[336,-213],[80,-240]].map(([x,z])=>({x,z}));
+/* Christmas market layout: where each hut, centrepiece, lantern and drinking table stands. Worked out before the townsfolk are made, so vendors, customers and drinkers can stand at them */
+const XMAS_LAYOUT=(function(){if(!KB_XMAS)return null;
+  const taken=[],items=[];
+  // where may a piece stand? not on a through street, a statue, a stall, a door, a gas station or another piece
+  const clear=(x,z,r)=>{if(nearestStreet(x,z).d<0.8)return false;for(const m of MARKETS)for(const q of m.st)if(Math.hypot(q.x-x,q.z-z)<r+3.2)return false;
+    for(const s of MARKET_STALLS)if(Math.hypot(s.x-x,s.z-z)<r+2.4)return false;for(const d of ADVENT_DOORS)if(Math.hypot(d.x-x,d.z-z)<r+3.5||Math.hypot(d.lx-x,d.lz-z)<r+2)return false;
+    for(const s of STATIONS)if(Math.hypot(s.x-x,s.z-z)<r+4)return false;if(Math.hypot(GEAR_SPOT.x-x,GEAR_SPOT.z-z)<r+4)return false;
+    for(const t of taken)if(Math.hypot(t.x-x,t.z-z)<r+t.r+0.8)return false;return true;};
+  const spot=(m,r,pref)=>{const[x0,x1,z0,z1]=m.r,cx=(x0+x1)/2,cz=(z0+z1)/2;const c=[];for(let x=x0+r+1;x<=x1-r-1;x+=1.5)for(let z=z0+r+1;z<=z1-r-1;z+=1.5)c.push([x,z]);
+    c.sort((a,b)=>pref(a)-pref(b));for(const[x,z]of c)if(clear(x,z,r)){taken.push({x,z,r});return{x,z,r,yaw:Math.atan2(cx-x,cz-z)};}return null;};
+  const centre=m=>p=>Math.hypot(p[0]-(m.r[0]+m.r[1])/2,p[1]-(m.r[2]+m.r[3])/2);
+  const edge=m=>p=>Math.min(p[0]-m.r[0],m.r[1]-p[0],p[1]-m.r[2],m.r[3]-p[1])+((p[0]*7+p[1]*13)%5)*0.05;
+  // drinking tables in a loose ring a few paces out from the centrepiece
+  const ring=(m,R0)=>p=>Math.abs(centre(m)(p)-R0)+((p[0]*7+p[1]*13)%5)*0.4;
+  const put=(t,s,m,v)=>{if(!s)return null;const it={t,x:s.x,z:s.z,r:s.r,yaw:s.yaw,key:m.key,v};items.push(it);return it;};
+  for(const m of MARKETS){const k=m.key;
+    if(k==='alt'){put('pyramid',spot(m,3.8,centre(m)),m);put('crib',spot(m,2,edge(m)),m);}
+    else if(k==='kneip')put('brazier',spot(m,2.8,centre(m)),m);
+    else if(k==='loeb')put('arch',spot(m,3,centre(m)),m);
+    else if(k==='ross'){put('tree',spot(m,3.4,centre(m)),m);for(let i=0;i<2;i++)put('firs',spot(m,2.2,edge(m)),m);put('sleigh',spot(m,1.6,edge(m)),m);}
+    // huts round the edges: every fourth one pours hot spiced wine, every fourth roasts chestnuts and sausages
+    for(let i=0;i<(k==='kneip'?12:16);i++)if(!put('hut',spot(m,1.7,edge(m)),m,i%4===1?'wine':i%4===3?'roast':'goods'))break;
+    for(let i=0;i<5;i++)put('table',spot(m,1.5,ring(m,9)),m);
+    // lanterns on posts spread across the open square, each as far from the others as it can be
+    const lan=[];for(let i=0;i<8;i++){const it=put('lantern',spot(m,0.3,p=>ring(m,11)(p)*0.3-Math.min(25,...lan.map(l=>Math.hypot(l.x-p[0],l.z-p[1])),25)),m);if(it)lan.push(it);}}
+  return{items,taken};})();
 R.seed(10003);const npcs=[];const npcUpdate=(function(){
   // walking paths: streets (excluding wide plazas' edges) and bridge decks
   const paths=[];
@@ -2703,6 +2731,23 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
       const n={kind,p,t:Q2()*p.len,dir:Q2()<.5?1:-1,lat:(Q2()-.5)*Math.max(0,(p.hw-1.2)*2),sp:0.9+Q2()*0.5,pause:0,ph:Q2()*6.28,sc:Q2()<0.08?0.7:0.94+Q2()*0.12,
         coat:kind==='man'?qk(MEN):kind==='woman'?qk(GOWN):kind==='burgher'?qk(BCOAT):qk(SILK),vest:kind==='burgher'?qk(VEST):qk(PETTI),leg:kind==='man'?qk(BREECH):STOCK,x:0,z:0,y:0,yaw:0,stand:false};
       if(p.bridge)n.lat=(Q2()-.5)*(p.bridge.W-2.4);npcs.push(n);}}
+  // Christmas market folk: a vendor in every hut, customers at the counters, people with mugs of hot wine and something to eat at the tables, round the fire and the centrepieces
+  if(XMAS_LAYOUT){const Q3=mulberry32(1225),qk=a=>a[Math.floor(Q3()*a.length)],few=PHONE?0.5:1,pcs=XMAS_LAYOUT.items;
+    const free=(x,z,own)=>{if(nearestStreet(x,z).d<0.3)return false;for(const t of pcs)if(t!==own&&t.t!=='lantern'&&Math.hypot(t.x-x,t.z-z)<t.r+0.35)return false;return true;};
+    const folk=(kind,x,z,yaw,hold,own)=>{if(own!==undefined&&!free(x,z,own))return;npcs.push({kind,p:null,stand:true,ph:Q3()*6.28,sc:0.94+Q3()*0.12,coat:kind==='man'?qk(MEN):kind==='woman'?qk(GOWN):kind==='burgher'?qk(BCOAT):qk(SILK),
+      vest:kind==='burgher'?qk(VEST):qk(PETTI),leg:kind==='man'?qk(BREECH):STOCK,x,z,y:0,yaw,pause:0,hold:hold||null,hph:Q3()*30});};
+    const lp=(o,lx,lz)=>[o.x+Math.cos(o.yaw)*lx+Math.sin(o.yaw)*lz,o.z-Math.sin(o.yaw)*lx+Math.cos(o.yaw)*lz];
+    const holder=()=>qk(['man','woman','lady','man','woman']),round=(it,rr,n,hold)=>{for(let j=0;j<n;j++){const a=j/n*6.283+Q3()*0.5,x=it.x+Math.cos(a)*rr,z=it.z+Math.sin(a)*rr;
+      folk(holder(),x,z,Math.atan2(it.x-x,it.z-z)+(Q3()-.5)*0.5,hold==='mix'?(Q3()<.65?'mug':'food'):hold,it);}};
+    for(const it of pcs){
+      if(it.t==='hut'){const[vx,vz]=lp(it,(Q3()-.5)*0.8,0.05);folk(qk(['man','woman']),vx,vz,it.yaw);
+        const nc=Q3()<few?(it.v==='goods'?1+(Q3()<.5?1:0):2+(Q3()<.4?1:0)):0;
+        for(let j=0;j<nc;j++){const[x,z]=lp(it,(j-(nc-1)/2)*0.85+(Q3()-.5)*0.2,1.85+Q3()*0.35);
+          folk(it.v==='goods'?qk(['man','woman','burgher','lady']):holder(),x,z,it.yaw+Math.PI+(Q3()-.5)*0.6,it.v==='wine'?'mug':it.v==='roast'?'food':(Q3()<.25?'food':null),it);}}
+      else if(it.t==='table')round(it,0.85,PHONE?2:3+(Q3()<.5?1:0),'mix');
+      else if(it.t==='brazier')round(it,1.55,PHONE?3:5,'mix');
+      else if(it.t==='pyramid')round(it,4.4,PHONE?2:4,'food');
+      else if(it.t==='tree')round(it,3.9,PHONE?2:4,'mug');}}
   const cnt=k=>npcs.filter(n=>k.includes(n.kind)).length;
   const box=new THREE.BoxGeometry(1,1,1);
   const torsoG=new THREE.CylinderGeometry(.22,.26,1,16),bodiceG=new THREE.CylinderGeometry(.17,.2,1,16),skirtG=new THREE.CylinderGeometry(.22,.46,1,18);
@@ -2716,11 +2761,13 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
   const M={legs:mk(legG,nMen*2,false),boot:mk(bootG,nMen*2,false),belt:mk(beltG,cnt(['man','soldier']),false),band:mk(bandG,cnt(['man','soldier']),false),headM:mk(toyHeadGeo(),nMen-nKid,false,toyMat({map:TOYFACE.man})),headK:mk(toyHeadGeo(),nKid,false,toyMat({map:TOYFACE.plain})),headW:mk(toyHeadGeo(),nW,false,toyMat({map:TOYFACE.plain})),arms:mk(armG,npcs.length*2,false),torso:mk(torsoG,nMen),bodice:mk(bodiceG,nW,false),
     skirt:mk(skirtG,nW),apron:mk(box,nW,false),collar:mk(collarG,npcs.length,false),tri:mk(triG,cnt(['man','soldier']),false),
     cap:mk(capG,cnt(['woman']),false),musket:mk(box,cnt(['soldier']),false),cuff:mk(box,cnt(['soldier','burgher','lady'])*2,false),
-    coatSk:mk(coatSkG,nB),vest:mk(box,nB,false),knee:mk(legG,nB*2,false),wig:mk(wigG,nB+nL,false),curl:mk(curlG,nB*2+nL*2,false),queue:mk(box,nB,false),hat:mk(hatG,nB,false),crown:mk(crownG,nB,false),cane:mk(caneG,nB,false),crate:mk(box,Math.max(1,npcs.filter(n=>n.porter).length),false)};
+    coatSk:mk(coatSkG,nB),vest:mk(box,nB,false),knee:mk(legG,nB*2,false),wig:mk(wigG,nB+nL,false),curl:mk(curlG,nB*2+nL*2,false),queue:mk(box,nB,false),hat:mk(hatG,nB,false),crown:mk(crownG,nB,false),cane:mk(caneG,nB,false),crate:mk(box,Math.max(1,npcs.filter(n=>n.porter).length),false),
+    mug:mk(new THREE.CylinderGeometry(.5,.42,1,10),Math.max(1,npcs.filter(n=>n.hold==='mug').length),false),food:mk(box,Math.max(1,npcs.filter(n=>n.hold==='food').length),false)};
   // static per-instance colors
   const idx={};for(const k in M)idx[k]=0;
   for(const n of npcs){n.ix={};const take=(k,c,times)=>{n.ix[k]=idx[k];for(let j=0;j<(times||1);j++)M[k].setColorAt(idx[k]++,c);};
     if(n.porter)take('crate',C('#9a7448'));
+    if(n.hold==='mug')take('mug',pick([C('#a4a5a3'),C('#8a5a36'),C('#e8e0cc')]));else if(n.hold==='food')take('food',pick([C('#8a5228'),C('#c9a06a'),C('#6b3a1e')]));
     take('arms',n.coat,2);take('collar',WHITE);const fem=n.kind==='woman'||n.kind==='lady';if(fem)take('headW',WHITE);else{take(isKid(n)?'headK':'headM',WHITE);take('boot',BLACK,2);if(n.kind!=='burgher'){take('belt',n.kind==='soldier'?WHITE:GOLDC);take('band',GOLDC);}}
     if(n.kind==='lady'){take('bodice',n.coat);take('skirt',n.coat);take('apron',n.vest);take('cuff',WHITE,2);take('wig',POWDER);take('curl',POWDER,2);}
     else if(n.kind==='burgher'){take('legs',STOCK,2);take('knee',n.coat,2);take('torso',n.coat);take('coatSk',n.coat);take('vest',n.vest);take('cuff',n.vest,2);
@@ -2790,10 +2837,12 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
       {const d2=(n.x-cxp)*(n.x-cxp)+(n.z-czp)*(n.z-czp),every=1;if(every>1&&(npcFrame+(n.ph*97|0))%every)continue;}
       pos.set(n.x,n.y+bob*n.sc,n.z);const fy=n.yaw+(n.stand?Math.sin(time*.4+n.ph)*0.15:0);q.setFromAxisAngle(UP,fy);scl.set(n.sc,n.sc,n.sc);base.compose(pos,q,scl);
       const I=n.ix;
+      let up=0;if(n.hold){const mug=n.hold==='mug',dur=mug?2.2:1.2,c=(time+n.hph)%(mug?7:4.5);if(c<dur)up=Math.min(1,1.5*Math.sin(c/dur*Math.PI));}
+      const rxR=n.hold?-0.95-up*1.3:n.kind==='soldier'?-0.05:n.kind==='burgher'?sw*0.5:sw*0.8;
       if(n.kind==='lady'){
         part(M.skirt,I.skirt,0,0,0,0,0.52,1.42,1.04,1.0);part(M.apron,I.apron,0,0.04,0.475,-0.23,0.43,0.36,0.86,0.02);
         part(M.bodice,I.bodice,0,1.03,0,0,0.24,0.95,0.48,0.9);
-        part(M.cuff,I.cuff,-0.26,1.46,0,-sw*0.5,-0.4,0.15,0.09,0.15);part(M.cuff,I.cuff+1,0.26,1.46,0,sw*0.5,-0.4,0.15,0.09,0.15);
+        part(M.cuff,I.cuff,-0.26,1.46,0,-sw*0.5,-0.4,0.15,0.09,0.15);part(M.cuff,I.cuff+1,0.26,1.46,0,n.hold?rxR:sw*0.5,-0.4,0.15,0.09,0.15);
         part(M.wig,I.wig,0,2.0,-0.03,0,0,0.95,0.8,0.95);part(M.curl,I.curl,-0.2,1.82,-0.02,1.5708,0,0.9,1,0.9);part(M.curl,I.curl+1,0.2,1.82,-0.02,1.5708,0,0.9,1,0.9);
       }else if(n.kind==='burgher'){
         part(M.legs,I.legs,-0.1,0.86,0,sw,-0.43,0.95,0.86,0.95);part(M.legs,I.legs+1,0.1,0.86,0,-sw,-0.43,0.95,0.86,0.95);
@@ -2816,7 +2865,8 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
         if(n.kind==='soldier'){part(M.musket,I.musket,0.3,1.45,0.02,-0.1,0.15,0.05,1.5,0.05);
           part(M.cuff,I.cuff,-0.26,1.46,0,-sw*0.8,-0.52,0.13,0.1,0.13);part(M.cuff,I.cuff+1,0.26,1.46,0,-0.05,-0.52,0.13,0.1,0.13);}
       }
-      part(M.arms,I.arms,-0.29,1.46,0,-sw*0.8,-0.29,1,0.6,1);part(M.arms,I.arms+1,0.29,1.46,0,n.kind==='soldier'?-0.05:n.kind==='burgher'?sw*0.5:sw*0.8,-0.29,1,0.6,1);
+      part(M.arms,I.arms,-0.29,1.46,0,-sw*0.8,-0.29,1,0.6,1);part(M.arms,I.arms+1,0.29,1.46,0,rxR,-0.29,1,0.6,1);
+      if(n.hold){const hy=1.46-0.62*Math.cos(rxR),hz=-0.62*Math.sin(rxR);if(n.hold==='mug')part(M.mug,I.mug,0.29,hy,hz,-up*1.2,0.05,0.12,0.15,0.12);else part(M.food,I.food,0.29,hy,hz,-0.3-up*0.6,0.07,0.1,0.16,0.06);}
       if(n.porter){const xf=n.xf,busy=xf&&xf.t<xf.dur;if((n.dir===1)===n.carryIn&&!n.stand&&!(busy&&!xf.drop))part(M.crate,I.crate,0.12,1.95,-0.02,0,0,0.62,0.48,0.62);else part(M.crate,I.crate,0,0,0,0,0,0.001,0.001,0.001);xferDraw(n,dt);}
       if(n.kind==='lady')part(M.collar,I.collar,0,1.47,0.01,0,0,2.3,1.1,2.0);else part(M.collar,I.collar,0,1.5,0.02,0,0,n.kind==='burgher'?1.3:1,1,n.kind==='burgher'?1.3:1);
       if(n.kind==='woman'||n.kind==='lady')part(M.headW,I.headW,0,1.79,0,0,0,1.15,1.05,1.15);else if(I.headK!==undefined)part(M.headK,I.headK,0,1.8,0,0,0,1.15,1.1,1.15);else part(M.headM,I.headM,0,1.8,0,0,0,1.15,1.1,1.15);}
@@ -3071,8 +3121,6 @@ function surfaceAt(x,z,feet,r){const b=bridgeAt(x,z),pr=b?null:pierAt(x,z);let g
 // the gates are shut: you may walk on the ramparts and gatehouses, but never past the outer parapet (walking, riding or flying)
 function inBounds(x,z){const wi=wallInfo(x,z);if(wi&&wi.ad<20)return wi.d<2.3;return wallG(x,z)<1;}
 // pick-up point in front of the University, and gas stations at the docks, the markets and the castle
-const GEAR_SPOT={x:136,z:-58.5}; // just inside the gate of the Collegium Platz
-const STATIONS=[[-395,-45],[-227,-66],[100,141],[470,6],[30,-2],[4,-185],[336,-213],[80,-240]].map(([x,z])=>({x,z}));
 (function(){const wood=lambert({color:'#5a3c26'}),brass=lambert({color:'#c9a14a'}),blue=lambert({color:'#2b5c8a',side:THREE.DoubleSide});
   const y=groundH(GEAR_SPOT.x,GEAR_SPOT.z);const g=new THREE.Group();g.position.set(GEAR_SPOT.x,y,GEAR_SPOT.z);
   const tb=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.9,0.9),wood);tb.position.y=0.45;g.add(tb);
@@ -3991,7 +4039,8 @@ const KB_SEASON=(function(){
     const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(0.5,0.5,1,10),cone=new THREE.ConeGeometry(0.5,1,10),sph=new THREE.SphereGeometry(0.5,10,8),M=new THREE.Matrix4(),Qn=new THREE.Quaternion(),E=new THREE.Euler(),Vp=new THREE.Vector3(),Vs=new THREE.Vector3();
     const mats={wood:lambert({map:T.planks,color:'#8a6a4a'}),dark:lambert({map:T.planks,color:'#5a4330'}),roof:lambert({map:T.planks,color:'#6e4b30'}),fir:lambert({color:'#24492f'}),red:lambert({color:'#a3262a'}),
       gold:new THREE.MeshStandardMaterial({color:C('#c9a24a'),metalness:0.6,roughness:0.4}),wax:lambert({color:'#f3ead2'}),brown:lambert({color:'#7a4a24'}),green:lambert({color:'#4f7a3a'}),cloth:lambert({color:'#d8cfb8'}),
-      iron:lambert({color:'#2e2c2a'}),skin:lambert({color:'#e0b48e'}),blue:lambert({color:'#2f4f86'}),
+      iron:lambert({color:'#2e2c2a'}),skin:lambert({color:'#e0b48e'}),blue:lambert({color:'#2f4f86'}),pewter:lambert({color:'#a4a5a3'}),bread:lambert({color:'#c9a06a'}),
+      copper:new THREE.MeshStandardMaterial({color:C('#b0663a'),metalness:0.5,roughness:0.45}),
       glow:new THREE.MeshStandardMaterial({color:C('#ffcf8a'),emissive:C('#ffb055'),emissiveIntensity:0.4,roughness:0.6}),
       flame:new THREE.MeshBasicMaterial({color:C('#ffd27a')})};
     glows.push(mats.glow);
@@ -4002,12 +4051,17 @@ const KB_SEASON=(function(){
     const candle=(f,x,y,z,h)=>{f('wax',cyl,x,y+h/2,z,0,0.07,h,0.07);f('flame',sph,x,y+h+0.09,z,0,0.11,0.2,0.11);};
     const figure=(f,x,y,z,ry,coat,h)=>{h=h||1;f(coat,cone,x,y+0.32*h,z,ry,0.34*h,0.64*h,0.34*h);f('skin',sph,x,y+0.74*h,z,0,0.18*h,0.2*h,0.18*h);};
     const GOODS={alt:['red','gold','wax'],kneip:['brown','red','cloth'],loeb:['brown','wax','gold'],ross:['fir','red','green']};
-    function hut(x,z,yaw,key){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);
+    function hut(x,z,yaw,key,v){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);
       f('dark',box,0,1.1,-0.95,0,3.0,2.2,0.12);f('dark',box,-1.45,1.1,0,0,0.12,2.2,2.0);f('dark',box,1.45,1.1,0,0,0.12,2.2,2.0);
       f('wood',box,0,0.5,0.8,0,3.0,1.0,0.45);
       f('roof',box,0,2.58,-0.5,0,3.5,0.1,1.45,0.62);f('roof',box,0,2.58,0.5,0,3.5,0.1,1.45,-0.62);
       f('fir',box,0,2.22,1.12,0,3.4,0.2,0.2);for(let i=0;i<4;i++)f('red',sph,-1.2+i*0.8,2.05,1.18,0,0.14,0.14,0.14);
-      f('glow',box,1.25,1.85,1.05,0,0.2,0.28,0.2);f('iron',box,1.25,2.03,1.05,0,0.24,0.05,0.24);
+      // a lantern at each front corner and a candle at each end of the counter
+      for(const sx of[-1.25,1.25]){f('glow',box,sx,1.85,1.05,0,0.2,0.28,0.2);f('iron',box,sx,2.03,1.05,0,0.24,0.05,0.24);candle(f,sx*1.06,1.0,0.88,0.22);}
+      if(v==='wine'){f('glow',cyl,-0.6,1.06,0.45,0,0.5,0.12,0.5);f('copper',cyl,-0.6,1.38,0.45,0,0.72,0.55,0.72);f('iron',cyl,-0.6,1.67,0.45,0,0.76,0.05,0.76);
+        for(let i=0;i<4;i++)f('pewter',cyl,0.1+i*0.3,1.1,0.85,0,0.14,0.2,0.14);for(let i=0;i<6;i++)f(i%2?'pewter':'brown',cyl,-1.0+i*0.4,1.82,1.0,0,0.12,0.16,0.12);addSolid(x,z,1.55,1.55,y+2.9);return;}
+      if(v==='roast'){f('glow',cyl,-0.45,1.03,0.55,0,0.9,0.06,0.9);f('iron',cyl,-0.45,1.1,0.55,0,1.0,0.06,1.0);for(let i=0;i<7;i++){const a=i*0.9;f('brown',sph,-0.45+Math.cos(a)*0.25,1.17,0.55+Math.sin(a)*0.25,0,0.12,0.1,0.12);}
+        for(let i=0;i<3;i++)f('bread',sph,0.5+i*0.3,1.08,0.8,0,0.22,0.15,0.22);for(let i=0;i<6;i++)f('brown',cyl,-1.0+i*0.4,1.7,1.0,0,0.07,0.38,0.07);addSolid(x,z,1.55,1.55,y+2.9);return;}
       const gd=GOODS[key];for(let i=0;i<6;i++){const m=gd[i%3];if(key==='kneip'&&m==='brown')f('brown',cyl,-1.1+i*0.44,1.12,0.85,0,0.3,0.05,0.3,Math.PI/2.4);
         else if(key==='loeb'&&m==='wax')candle(f,-1.1+i*0.44,1.0,0.8,0.32);
         else if(key==='ross'&&m==='fir')f('fir',cone,-1.1+i*0.44,1.25,0.8,0,0.28,0.5,0.28);
@@ -4043,27 +4097,19 @@ const KB_SEASON=(function(){
       figure(f,-0.8,0.4,0,0,'blue',1.3);figure(f,0.8,0.4,0,0,'red',1.3);addSolid(x,z,2.9,0.6,y+3.4);}
     function firStacks(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('dark',box,0,0.9,-0.4,0,4.0,0.12,0.12);
       for(let k=0;k<7;k++)f('fir',cone,-1.8+k*0.6,1.0,-0.1,0,0.7,2.0,0.7,-0.28);addSolid(x,z,2.1,0.9,y+2.2);}
+    // a barrel to stand at, with a candle and mugs on its board
+    function table(x,z){const y=groundH(x,z),f=frame(parts,x,y,z,0);f('brown',cyl,0,0.5,0,0,0.62,1.0,0.62);for(const h of[0.2,0.8])f('iron',cyl,0,h,0,0,0.66,0.05,0.66);
+      f('wood',cyl,0,1.03,0,0,1.15,0.06,1.15);candle(f,0,1.06,0,0.18);f('pewter',cyl,0.28,1.15,0.1,0,0.13,0.18,0.13);f('pewter',cyl,-0.22,1.15,-0.2,0,0.13,0.18,0.13);addSolid(x,z,0.55,0.55,y+1.2);}
+    function lantern(x,z){const y=groundH(x,z),f=frame(parts,x,y,z,0);f('iron',cyl,0,1.3,0,0,0.09,2.6,0.09);f('glow',box,0,2.78,0,0,0.26,0.36,0.26);f('iron',cone,0,3.04,0,0,0.36,0.18,0.36);f('iron',box,0,2.58,0,0,0.3,0.04,0.3);addSolid(x,z,0.12,0.12,y+3.1);}
     function sleigh(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('red',box,0,0.7,0,0,1.2,0.6,2.2);f('red',box,0,1.15,-0.85,0,1.2,0.5,0.4);f('gold',box,-0.55,0.25,0,0,0.08,0.08,2.6);f('gold',box,0.55,0.25,0,0,0.08,0.08,2.6);
       f('gold',box,-0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('gold',box,0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('fir',cone,0,1.25,0.3,0,0.6,0.9,0.6);addSolid(x,z,1.2,1.4,y+1.5);}
-    // where may a piece stand? not on a through street, a statue, a stall, a door, a gas station or another piece
-    const taken=[];const clear=(x,z,r)=>{if(nearestStreet(x,z).d<0.8)return false;for(const m of MARKETS)for(const q of m.st)if(Math.hypot(q.x-x,q.z-z)<r+3.2)return false;
-      for(const s of MARKET_STALLS)if(Math.hypot(s.x-x,s.z-z)<r+2.4)return false;for(const d of ADVENT_DOORS)if(Math.hypot(d.x-x,d.z-z)<r+3.5||Math.hypot(d.lx-x,d.lz-z)<r+2)return false;
-      for(const s of STATIONS)if(Math.hypot(s.x-x,s.z-z)<r+4)return false;if(Math.hypot(GEAR_SPOT.x-x,GEAR_SPOT.z-z)<r+4)return false;
-      for(const t of taken)if(Math.hypot(t.x-x,t.z-z)<r+t.r+0.8)return false;return true;};
-    const spot=(m,r,pref)=>{const[x0,x1,z0,z1]=m.r,cx=(x0+x1)/2,cz=(z0+z1)/2;const c=[];for(let x=x0+r+1;x<=x1-r-1;x+=1.5)for(let z=z0+r+1;z<=z1-r-1;z+=1.5)c.push([x,z]);
-      c.sort((a,b)=>pref(a)-pref(b));for(const[x,z]of c)if(clear(x,z,r)){taken.push({x,z,r});return{x,z,yaw:Math.atan2(cx-x,cz-z)};}return null;};
-    const centre=m=>p=>Math.hypot(p[0]-(m.r[0]+m.r[1])/2,p[1]-(m.r[2]+m.r[3])/2);
-    const edge=m=>p=>Math.min(p[0]-m.r[0],m.r[1]-p[0],p[1]-m.r[2],m.r[3]-p[1])+((p[0]*7+p[1]*13)%5)*0.05;
-    const lightAt=()=>{}; // no point lights: they blacked out the scene, and the glowing lanterns, candles and embers carry the night on their own
-    for(const m of MARKETS){let s;const k=m.key;
-      if(k==='alt'){if(s=spot(m,3.8,centre(m))){pyramid(s.x,s.z);lightAt(s.x,s.z,4);}if(s=spot(m,2,edge(m)))crib(s.x,s.z,s.yaw);}
-      else if(k==='kneip'){if(s=spot(m,2.8,centre(m))){brazier(s.x,s.z);lightAt(s.x,s.z,2);}}
-      else if(k==='loeb'){if(s=spot(m,3,centre(m))){arch(s.x,s.z,s.yaw);lightAt(s.x,s.z,3);}}
-      else if(k==='ross'){if(s=spot(m,3.4,centre(m))){bigTree(s.x,s.z,9);lightAt(s.x,s.z,5);}for(let i=0;i<2;i++)if(s=spot(m,2.2,edge(m)))firStacks(s.x,s.z,s.yaw);if(s=spot(m,1.6,edge(m)))sleigh(s.x,s.z,s.yaw+Math.PI/2);}
-      for(let i=0;i<(k==='kneip'?6:8);i++){const h=spot(m,1.7,edge(m));if(!h)break;hut(h.x,h.z,h.yaw,k);}}
+    for(const it of XMAS_LAYOUT.items){const{x,z,yaw,key}=it;
+      switch(it.t){case'pyramid':pyramid(x,z);break;case'crib':crib(x,z,yaw);break;case'brazier':brazier(x,z);break;case'arch':arch(x,z,yaw);break;
+        case'tree':bigTree(x,z,9);break;case'firs':firStacks(x,z,yaw);break;case'sleigh':sleigh(x,z,yaw+Math.PI/2);break;
+        case'hut':hut(x,z,yaw,key,it.v);break;case'table':table(x,z);break;case'lantern':lantern(x,z);break;}}
     for(const k in parts){const me=new THREE.Mesh(mergeGeometries(parts[k]),mats[k]);me.castShadow=k!=='flame';me.receiveShadow=true;me.userData.hook=k!=='flame';scene.add(me);}
     if(spin){const grp=new THREE.Group();grp.position.set(spin.x,spin.y,spin.z);for(const k in spin.parts){const me=new THREE.Mesh(mergeGeometries(spin.parts[k]),mats[k]);me.castShadow=true;grp.add(me);}scene.add(grp);spin.g=grp;}
-    window.KB_XMAS_PIECES=taken;}
+    window.KB_XMAS_PIECES=XMAS_LAYOUT.taken;}
   function tick(dt,time){acc+=dt;if(acc>0.25){acc=0;apply(time);if($('panel')&&$('hud').classList.contains('open'))ui();}snow(dt,time);if(spin)spin.g.rotation.y+=dt*0.35;}
   LANG_HOOKS.push(ui);ui();apply(0);
   return{tick,get night(){return night;},get elev(){return elev;},setTime(m){if(m===null){mode='local';}else{mode='manual';manual=m;}acc=1e9;ui();},snow:KB_SNOW,xmas:KB_XMAS};
