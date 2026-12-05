@@ -2666,14 +2666,21 @@ const XMAS_LAYOUT=(function(){if(!KB_XMAS)return null;
   const put=(t,s,m,v)=>{if(!s)return null;const it={t,x:s.x,z:s.z,r:s.r,yaw:s.yaw,key:m.key,v};items.push(it);return it;};
   for(const m of MARKETS){const k=m.key;
     if(k==='alt'){put('pyramid',spot(m,3.8,centre(m)),m);put('crib',spot(m,2,edge(m)),m);}
-    else if(k==='kneip')put('brazier',spot(m,2.8,centre(m)),m);
-    else if(k==='loeb')put('arch',spot(m,3,centre(m)),m);
-    else if(k==='ross'){put('tree',spot(m,3.4,centre(m)),m);for(let i=0;i<2;i++)put('firs',spot(m,2.2,edge(m)),m);put('sleigh',spot(m,1.6,edge(m)),m);}
+    else if(k==='kneip'){put('brazier',spot(m,2.8,centre(m)),m);put('pyramid',spot(m,3.1,centre(m)),m);}
+    else if(k==='loeb'){put('arch',spot(m,3,centre(m)),m);put('pyramid',spot(m,3.4,centre(m)),m);}
+    else if(k==='ross'){put('tree',spot(m,3.4,centre(m)),m);put('pyramid',spot(m,3.2,centre(m)),m);for(let i=0;i<2;i++)put('firs',spot(m,2.2,edge(m)),m);put('sleigh',spot(m,1.6,edge(m)),m);}
     // huts round the edges: every fourth one pours hot spiced wine, every fourth roasts chestnuts and sausages
     for(let i=0;i<(k==='kneip'?12:16);i++)if(!put('hut',spot(m,1.7,edge(m)),m,i%4===1?'wine':i%4===3?'roast':'goods'))break;
     for(let i=0;i<5;i++)put('table',spot(m,1.5,ring(m,9)),m);
     // lanterns on posts spread across the open square, each as far from the others as it can be
     const lan=[];for(let i=0;i<8;i++){const it=put('lantern',spot(m,0.3,p=>ring(m,11)(p)*0.3-Math.min(25,...lan.map(l=>Math.hypot(l.x-p[0],l.z-p[1])),25)),m);if(it)lan.push(it);}}
+  // a crib outside each church, on open ground beside its walls, facing out to the street
+  for(const L of LANDMARKS.filter(l=>['dom','kirche','steindamm','sackheim'].includes(l.key))){const cx=(L.x0+L.x1)/2,cz=(L.z0+L.z1)/2,c=[];
+    for(let d=3;d<=12;d+=1)for(let x=L.x0-d;x<=L.x1+d;x+=1.5)for(let z=L.z0-d;z<=L.z1+d;z+=1.5){if(x>L.x0-d+0.1&&x<L.x1+d-0.1&&z>L.z0-d+0.1&&z<L.z1+d-0.1)continue;c.push([x,z,d]);}
+    const ok=(x,z,st)=>canStand(x,z,2.2)&&sdWater(x,z)>4&&!inMarket(x,z,3)&&nearestStreet(x,z).d>st&&!ADVENT_DOORS.some(a=>Math.hypot(a.x-x,a.z-z)<5||Math.hypot(a.lx-x,a.lz-z)<4)&&taken.every(t=>Math.hypot(t.x-x,t.z-z)>t.r+2.8);
+    c.sort((a,b)=>a[2]-b[2]+(a[0]-b[0])*0.01);let hit=null;
+    for(const st of[0.3,-1.5])if(!hit)for(const[x,z]of c)if(ok(x,z,st)){hit={x,z,r:2,yaw:Math.atan2(x-cx,z-cz)};break;}
+    if(hit){taken.push({x:hit.x,z:hit.z,r:2});put('crib',hit,{key:L.key});}}
   return{items,taken};})();
 R.seed(10003);const npcs=[];const npcUpdate=(function(){
   // walking paths: streets (excluding wide plazas' edges) and bridge decks
@@ -2746,7 +2753,7 @@ R.seed(10003);const npcs=[];const npcUpdate=(function(){
           folk(it.v==='goods'?qk(['man','woman','burgher','lady']):holder(),x,z,it.yaw+Math.PI+(Q3()-.5)*0.6,it.v==='wine'?'mug':it.v==='roast'?'food':(Q3()<.25?'food':null),it);}}
       else if(it.t==='table')round(it,0.85,PHONE?2:3+(Q3()<.5?1:0),'mix');
       else if(it.t==='brazier')round(it,1.55,PHONE?3:5,'mix');
-      else if(it.t==='pyramid')round(it,4.4,PHONE?2:4,'food');
+      else if(it.t==='pyramid')round(it,it.r+0.7,PHONE?2:4,'food');
       else if(it.t==='tree')round(it,3.9,PHONE?2:4,'mug');}}
   const cnt=k=>npcs.filter(n=>k.includes(n.kind)).length;
   const box=new THREE.BoxGeometry(1,1,1);
@@ -4034,7 +4041,7 @@ const KB_SEASON=(function(){
       if(y<cy-BY/2)y+=BY;else if(y>cy+BY/2)y-=BY;if(x<cx-BX)x+=2*BX;else if(x>cx+BX)x-=2*BX;if(z<cz-BX)z+=2*BX;else if(z>cz+BX)z-=2*BX;p[k]=x;p[k+1]=y;p[k+2]=z;}
     flakes.geometry.attributes.position.needsUpdate=true;}
   // ---- the Christmas markets: wooden huts, lanterns and candles (no later inventions), and one centrepiece for each square ----
-  let spin=null;
+  let spins=[];
   if(KB_XMAS){
     const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(0.5,0.5,1,10),cone=new THREE.ConeGeometry(0.5,1,10),sph=new THREE.SphereGeometry(0.5,10,8),M=new THREE.Matrix4(),Qn=new THREE.Quaternion(),E=new THREE.Euler(),Vp=new THREE.Vector3(),Vs=new THREE.Vector3();
     const mats={wood:lambert({map:T.planks,color:'#8a6a4a'}),dark:lambert({map:T.planks,color:'#5a4330'}),roof:lambert({map:T.planks,color:'#6e4b30'}),fir:lambert({color:'#24492f'}),red:lambert({color:'#a3262a'}),
@@ -4072,21 +4079,41 @@ const KB_SEASON=(function(){
       for(let i=0;i<4;i++){const r=(1-i/4)*h*0.3+0.4,cy=1+i*h*0.2;f('fir',cone,0,cy+h*0.14,0,0,r*2,h*0.32,r*2);
         for(let k=0;k<9;k++){const a=k/9*6.283+i,rr=r*0.97;f(k%2?'red':'gold',sph,Math.cos(a)*rr,cy+h*0.05,Math.sin(a)*rr,0,0.3,0.3,0.3);if(k%2===0)candle(f,Math.cos(a+0.35)*rr,cy+h*0.06,Math.sin(a+0.35)*rr,0.25);}}
       f('gold',cone,0,1+h*0.8+0.4,0,0,0.3,0.6,0.3);addSolid(x,z,h*0.3+0.4,h*0.3+0.4,y+h+1);}
-    function pyramid(x,z){const y=groundH(x,z),S=1.5,f0=frame(parts,x,y,z,0);spin={x,y,z,S,parts:{}};const g0=frame(spin.parts,0,0,0,0);
-      // drawn at 1.5 times the size of the numbers below
+    // four pyramids, each its own: the Altstadt's Nativity folk, the Kneiphof's merchant ships, the Löbenicht's lantern-bearers, the Rossgarten's shepherds, sheep and angels
+    const PYR={alt:{S:1.5,n:8,post:'wood',tiers:[[1.6,2.0],[3.1,1.55],[4.5,1.1]],ride:[[0.3,1.2],[1.68,1.0],[3.18,0.7]],kind:'folk',vanes:8,top:'gold',sp:0.35},
+      kneip:{S:1.15,n:6,post:'red',tiers:[[1.5,1.8],[2.9,1.45],[4.2,1.1],[5.4,0.75]],ride:[[0.3,1.1],[1.58,0.95],[2.98,0.72],[4.28,0.48]],kind:'ships',vanes:6,top:'gold',sp:-0.3},
+      loeb:{S:1.3,n:10,post:'green',tiers:[[1.7,2.3],[3.3,1.6]],ride:[[0.3,1.45],[1.78,1.1]],kind:'lanterns',vanes:10,top:'glow',sp:0.25},
+      ross:{S:1.25,n:5,post:'blue',tiers:[[1.6,1.9],[3.1,1.45],[4.5,1.0]],ride:[[0.3,1.15],[1.68,0.9],[3.18,0.6]],kind:'shepherds',vanes:5,top:'gold',sp:-0.4}};
+
+    function pyramid(x,z,key){const o=PYR[key]||PYR.alt,y=groundH(x,z),S=o.S,f0=frame(parts,x,y,z,0),sp={x,y,z,parts:{},sp:o.sp};spins.push(sp);const g0=frame(sp.parts,0,0,0,0);
+      // drawn at S times the size of the numbers below
       const f=(m,g,lx,ly,lz,ry,sx,sy,sz,rx,rz)=>f0(m,g,lx*S,ly*S,lz*S,ry,sx*S,sy*S,sz*S,rx,rz),g=(m,gg,lx,ly,lz,ry,sx,sy,sz,rx,rz)=>g0(m,gg,lx*S,ly*S,lz*S,ry,sx*S,sy*S,sz*S,rx,rz);
-      f('dark',cyl,0,0.15,0,0,4.6,0.3,4.6);const tiers=[[1.6,2.0],[3.1,1.55],[4.5,1.1]];
-      for(let k=0;k<8;k++){const a=k/8*6.283;f('wood',cyl,Math.cos(a)*2.05,0.95,Math.sin(a)*2.05,0,0.1,1.6,0.1);f('wood',cyl,Math.cos(a)*1.6,2.45,Math.sin(a)*1.6,0,0.08,1.5,0.08);f('wood',cyl,Math.cos(a)*1.15,3.9,Math.sin(a)*1.15,0,0.07,1.4,0.07);}
-      for(const[ty,r]of tiers){f('wood',cyl,0,ty,0,0,r*2.1,0.12,r*2.1);for(let k=0;k<8;k++){const a=k/8*6.283+0.2;candle(f,Math.cos(a)*r,ty+0.06,Math.sin(a)*r,0.32);}}
-      f('wood',cyl,0,0.3+2.6,0,0,0.12,5.2,0.12);
+      const R0=o.tiers[0][1];f('dark',cyl,0,0.15,0,0,R0*2.3,0.3,R0*2.3);
+      let lo=0.3;for(const[ty,r]of o.tiers){for(let k=0;k<o.n;k++){const a=k/o.n*6.283;f(o.post,cyl,Math.cos(a)*(r+0.05),(lo+ty)/2,Math.sin(a)*(r+0.05),0,0.09,ty-lo,0.09);}
+        f('wood',cyl,0,ty,0,0,r*2.1,0.12,r*2.1);for(let k=0;k<8;k++){const a=k/8*6.283+0.2;candle(f,Math.cos(a)*r,ty+0.06,Math.sin(a)*r,0.32);}lo=ty;}
+      const top=lo+1.0;f('wood',cyl,0,(0.3+top)/2,0,0,0.12,top-0.3,0.12);
       // the turning part: figures on each tier, and the vanes on top that the candles' heat drives
       const coats=['blue','red','green','brown','cloth'];
-      for(const[ty,r]of[[0.3,1.2],[1.68,1.0],[3.18,0.7]])for(let k=0;k<5;k++){const a=k/5*6.283;figure(g,Math.cos(a)*r,ty,Math.sin(a)*r,-a,coats[k],ty<1?1.1:0.8);}
-      g('wood',cyl,0,5.5,0,0,0.5,0.1,0.5);for(let k=0;k<8;k++){const a=k/8*6.283;g('wood',box,Math.cos(a)*1.2,5.6,Math.sin(a)*1.2,-a,1.8,0.04,0.42,0.5);}
-      g('gold',sph,0,5.75,0,0,0.22,0.22,0.22);addSolid(x,z,2.4*S,2.4*S,y+6.5*S);}
+      o.ride.forEach(([ty,r],ti)=>{const big=ti===0?1.1:0.8;
+        if(o.kind==='folk')for(let k=0;k<5;k++){const a=k/5*6.283;figure(g,Math.cos(a)*r,ty,Math.sin(a)*r,-a,coats[k],big);}
+        else if(o.kind==='ships')for(let k=0;k<4;k++){const a=k/4*6.283+ti*0.4,cx=Math.cos(a)*r,cz=Math.sin(a)*r,h=ti===0?1:0.75;
+          g('brown',box,cx,ty+0.14*h,cz,-a,0.22*h,0.24*h,0.8*h);g('dark',box,cx,ty+0.28*h,cz,-a,0.24*h,0.04,0.84*h);g('wood',cyl,cx,ty+0.62*h,cz,0,0.04,0.7*h,0.04);
+          g('cloth',box,cx,ty+0.66*h,cz,-a,0.03,0.42*h,0.46*h);g('red',box,cx,ty+1.0*h,cz,-a,0.02,0.1,0.18*h);if(k%2)figure(g,Math.cos(a+0.78)*r,ty,Math.sin(a+0.78)*r,-a,coats[(k+ti)%5],big*0.85);}
+        else if(o.kind==='lanterns')for(let k=0;k<6;k++){const a=k/6*6.283+ti*0.5,cx=Math.cos(a)*r,cz=Math.sin(a)*r;figure(g,cx,ty,cz,-a,k%2?'dark':'iron',big);
+          g('glow',box,Math.cos(a+0.13)*r,ty+0.45*big,Math.sin(a+0.13)*r,0,0.12,0.16,0.12);g('iron',box,Math.cos(a+0.13)*r,ty+0.55*big,Math.sin(a+0.13)*r,0,0.14,0.03,0.14);}
+        else if(o.kind==='shepherds'){if(ti<2)for(let k=0;k<6;k++){const a=k/6*6.283+ti*0.4,cx=Math.cos(a)*r,cz=Math.sin(a)*r;
+            if(k%3===0){figure(g,cx,ty,cz,-a,'brown',big);g('wood',cyl,cx+0.16,ty+0.5*big,cz,0,0.03,1.0*big,0.03);}
+            else{g('cloth',sph,cx,ty+0.2,cz,-a,0.3,0.22,0.42);g('dark',sph,cx+Math.cos(a+1.57)*0.0,ty+0.3,cz,0,0.12,0.12,0.12);}}
+          else for(let k=0;k<4;k++){const a=k/4*6.283;figure(g,Math.cos(a)*r,ty,Math.sin(a)*r,-a,'cloth',big);g('gold',box,Math.cos(a)*r*1.12,ty+0.5*big,Math.sin(a)*r*1.12,-a,0.5,0.32,0.03,0,0.3);}}});
+      g('wood',cyl,0,top,0,0,0.5,0.1,0.5);for(let k=0;k<o.vanes;k++){const a=k/o.vanes*6.283;g('wood',box,Math.cos(a)*1.2,top+0.1,Math.sin(a)*1.2,-a,1.8,0.04,0.42,0.5);}
+      g(o.top,sph,0,top+0.25,0,0,0.22,0.22,0.22);addSolid(x,z,(R0+0.4)*S,(R0+0.4)*S,y+(top+0.6)*S);}
     function crib(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('dark',box,0,1.2,-1.1,0,3.2,2.4,0.12);f('dark',box,-1.55,1.2,-0.3,0,0.12,2.4,1.6);f('dark',box,1.55,1.2,-0.3,0,0.12,2.4,1.6);
       f('roof',box,0,2.55,-0.3,0,3.6,0.12,2.0,0.18);f('wood',box,0,0.25,0.05,0,0.8,0.35,0.45);f('cloth',sph,0,0.48,0.05,0,0.3,0.16,0.2);
       figure(f,-0.8,0,0.1,0.4,'blue',1.4);figure(f,0.8,0,0.1,-0.4,'brown',1.5);figure(f,-1.1,0,0.8,0.6,'green',1.2);f('cloth',sph,1.1,0.35,0.9,0.5,0.7,0.5,0.45);f('glow',box,0,2.2,0.3,0,0.2,0.26,0.2);
+      // the star over the stable, an angel on the roof, and two sheep at the front
+      f('gold',box,0,3.15,-0.3,0,0.5,0.5,0.06,0,0.785);f('gold',box,0,3.15,-0.3,0,0.36,0.36,0.07);f('wood',cyl,0,2.85,-0.3,0,0.05,0.5,0.05);
+      figure(f,-1.25,2.62,-0.6,0,'cloth',0.9);f('gold',box,-1.25,3.15,-0.72,0,0.7,0.3,0.03,0,0.25);
+      for(const[sx,sz]of[[0.45,1.15],[-0.35,1.3]]){f('cloth',sph,sx,0.25,sz,0.3,0.32,0.26,0.46);f('dark',sph,sx+0.06,0.36,sz+0.22,0,0.14,0.14,0.14);}
       addSolid(x,z,1.8,1.8,y+2.8);}
     function brazier(x,z){const y=groundH(x,z),f=frame(parts,x,y,z,0);for(let k=0;k<3;k++){const a=k/3*6.283;f('iron',cyl,Math.cos(a)*0.4,0.45,Math.sin(a)*0.4,0,0.06,0.9,0.06);}
       f('iron',cyl,0,0.95,0,0,1.1,0.25,1.1);f('glow',sph,0,1.08,0,0,0.9,0.22,0.9);f('flame',cone,0.1,1.25,0,0,0.25,0.4,0.25);f('flame',cone,-0.15,1.2,0.1,0,0.2,0.3,0.2);
@@ -4104,13 +4131,13 @@ const KB_SEASON=(function(){
     function sleigh(x,z,yaw){const y=groundH(x,z),f=frame(parts,x,y,z,yaw);f('red',box,0,0.7,0,0,1.2,0.6,2.2);f('red',box,0,1.15,-0.85,0,1.2,0.5,0.4);f('gold',box,-0.55,0.25,0,0,0.08,0.08,2.6);f('gold',box,0.55,0.25,0,0,0.08,0.08,2.6);
       f('gold',box,-0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('gold',box,0.55,0.45,1.32,0,0.08,0.45,0.08,0.6);f('fir',cone,0,1.25,0.3,0,0.6,0.9,0.6);addSolid(x,z,1.2,1.4,y+1.5);}
     for(const it of XMAS_LAYOUT.items){const{x,z,yaw,key}=it;
-      switch(it.t){case'pyramid':pyramid(x,z);break;case'crib':crib(x,z,yaw);break;case'brazier':brazier(x,z);break;case'arch':arch(x,z,yaw);break;
+      switch(it.t){case'pyramid':pyramid(x,z,key);break;case'crib':crib(x,z,yaw);break;case'brazier':brazier(x,z);break;case'arch':arch(x,z,yaw);break;
         case'tree':bigTree(x,z,9);break;case'firs':firStacks(x,z,yaw);break;case'sleigh':sleigh(x,z,yaw+Math.PI/2);break;
         case'hut':hut(x,z,yaw,key,it.v);break;case'table':table(x,z);break;case'lantern':lantern(x,z);break;}}
     for(const k in parts){const me=new THREE.Mesh(mergeGeometries(parts[k]),mats[k]);me.castShadow=k!=='flame';me.receiveShadow=true;me.userData.hook=k!=='flame';scene.add(me);}
-    if(spin){const grp=new THREE.Group();grp.position.set(spin.x,spin.y,spin.z);for(const k in spin.parts){const me=new THREE.Mesh(mergeGeometries(spin.parts[k]),mats[k]);me.castShadow=true;grp.add(me);}scene.add(grp);spin.g=grp;}
+    for(const sp of spins){const grp=new THREE.Group();grp.position.set(sp.x,sp.y,sp.z);for(const k in sp.parts){const me=new THREE.Mesh(mergeGeometries(sp.parts[k]),mats[k]);me.castShadow=true;grp.add(me);}scene.add(grp);sp.g=grp;}
     window.KB_XMAS_PIECES=XMAS_LAYOUT.taken;}
-  function tick(dt,time){acc+=dt;if(acc>0.25){acc=0;apply(time);if($('panel')&&$('hud').classList.contains('open'))ui();}snow(dt,time);if(spin)spin.g.rotation.y+=dt*0.35;}
+  function tick(dt,time){acc+=dt;if(acc>0.25){acc=0;apply(time);if($('panel')&&$('hud').classList.contains('open'))ui();}snow(dt,time);for(const sp of spins)sp.g.rotation.y+=dt*sp.sp;}
   LANG_HOOKS.push(ui);ui();apply(0);
   return{tick,get night(){return night;},get elev(){return elev;},setTime(m){if(m===null){mode='local';}else{mode='manual';manual=m;}acc=1e9;ui();},snow:KB_SNOW,xmas:KB_XMAS};
 })();
