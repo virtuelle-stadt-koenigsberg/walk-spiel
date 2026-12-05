@@ -3776,11 +3776,15 @@ await nextFrame();
 const cvs=renderer.domElement;
 const locked=()=>document.pointerLockElement===cvs;
 let mouseDown=false,lookId=null,lastX=0,lastY=0;
+// where the browser refuses to capture the mouse (some embedded views do), plain mouse movement over the view turns it instead
+let freeLook=false;document.addEventListener('pointerlockerror',()=>{freeLook=true;});
+function lockMouse(){if(!cvs.requestPointerLock){freeLook=true;return;}try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{freeLook=true;});}catch(_){freeLook=true;}
+  setTimeout(()=>{if(started&&!locked())freeLook=true;},600);}
 cvs.addEventListener('pointerdown',e=>{if(!started)return;
-  if(e.pointerType==='mouse'){mouseDown=true;if(!locked()&&cvs.requestPointerLock){try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(_){}}}
+  if(e.pointerType==='mouse'){mouseDown=true;if(!locked())lockMouse();}
   else if(lookId===null){lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;}});
 window.addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'){if(locked()||mouseDown){P.yaw-=e.movementX*0.0024;P.pitch-=e.movementY*0.0024;}}
+  if(e.pointerType==='mouse'){if(locked()||mouseDown||(freeLook&&started&&e.target===cvs)){P.yaw-=e.movementX*0.0024;P.pitch-=e.movementY*0.0024;}}
   else if(e.pointerId===lookId){P.yaw-=(e.clientX-lastX)*0.006;P.pitch-=(e.clientY-lastY)*0.006;lastX=e.clientX;lastY=e.clientY;}
   P.pitch=clamp(P.pitch,-1.35,1.35);});
 window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')mouseDown=false;if(e.pointerId===lookId)lookId=null;});
@@ -3804,7 +3808,7 @@ stick.addEventListener('pointerup',joyEnd);stick.addEventListener('pointercancel
 function setBeginLabel(){if(!window.KB_READY)return;const b=$('begin');b.disabled=false;b.textContent=t(everStarted?'resume':'begin');}
 $('begin').addEventListener('click',()=>{{const h=$('hint');h.classList.remove('faded');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.add('faded'),12000);}setPanel(false);GSFX.unlock();const first=!everStarted;started=true;everStarted=true;$('intro').hidden=true;$('hud').hidden=false;sizeMap();lastPlace='';updatePlace(null);
   if(first)P.pitch=0.02;
-  if(!isTouch&&cvs.requestPointerLock){try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(_){}}
+  if(!isTouch)lockMouse();
   cvs.focus();
   Music.start();
   if(first)setTimeout(()=>toast(t('welcome')),600);});
