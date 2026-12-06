@@ -11,7 +11,7 @@ const end = html.indexOf('})();', start) + 5;
 assert.ok(start > 0 && end > start, 'KBNET block found in index.html');
 const SRC = html.slice(start, end);
 
-// Builds a fresh KBNET with stubbed browser globals. `base` overrides the empty KBNET_BASE.
+// Builds a fresh KBNET with stubbed browser globals. `base` overrides KBNET_BASE.
 function load({ base = 'https://api.test', search = '', fetchImpl, storage = new Map(), now = () => Date.now() } = {}) {
   const calls = [];
   const env = {
@@ -31,7 +31,7 @@ function load({ base = 'https://api.test', search = '', fetchImpl, storage = new
       return fetchImpl ? fetchImpl(url, opts) : new Response('{}', { status: 200 });
     },
   };
-  const src = SRC.replace("const KBNET_BASE='';", `const KBNET_BASE=${JSON.stringify(base)};`);
+  const src = SRC.replace(/const KBNET_BASE='[^']*';/, `const KBNET_BASE=${JSON.stringify(base)};`);
   const KBNET = new Function(...Object.keys(env), `${src}\nreturn KBNET;`)(...Object.values(env));
   return { KBNET, calls, storage };
 }
@@ -39,7 +39,7 @@ const json = (status, body) => new Response(body === undefined ? null : JSON.str
 const walk = { seq: '674532641', duration_s: 300, day: '2026-12-06', posted: false };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-test('ships switched off: no address, no requests, no player ID', async () => {
+test('switched off (empty address): no requests, no player ID', async () => {
   const { KBNET, calls, storage } = load({ base: '' });
   assert.equal(KBNET.enabled(), false);
   KBNET.event('load');
@@ -48,6 +48,10 @@ test('ships switched off: no address, no requests, no player ID', async () => {
   await wait(80);
   assert.equal(calls.length, 0);
   assert.equal(storage.size, 0);
+});
+
+test('ships pointing at the deployed server', () => {
+  assert.match(SRC, /const KBNET_BASE='https:\/\/walk-spiel-server\.thinkpanda\.workers\.dev';/);
 });
 
 test('?api= accepts only localhost', () => {
