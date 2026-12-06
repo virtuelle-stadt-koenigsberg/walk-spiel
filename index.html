@@ -281,6 +281,22 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 #advent .trow{display:flex;justify-content:space-between;gap:10px}
 #advent .trow button{background:var(--prussian);color:var(--parchment);border:0;border-radius:2px;padding:6px 14px;font-size:13px}
 #advent .trow button#advBack{background:none;color:var(--prussian);border:1px solid var(--prussian)}
+/* Today's bridge board (server): parchment card like the Advent calendar */
+#board{box-sizing:border-box;position:fixed;z-index:10;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));width:min(92vw,460px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;
+  background:var(--parchment);color:var(--ink);border:2px solid var(--gold-deep);border-radius:4px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#board .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#brdHead{font-family:var(--display);font-size:24px;font-weight:700;color:var(--prussian)}
+#brdX{background:none;border:0;font-size:26px;line-height:1;color:#7a5a1e;padding:0 4px}
+#brdProv,#brdNote,#brdMsg{font-size:12px;line-height:1.45;color:#6d6458;margin:4px 0 10px}
+#brdMsg{font-size:13.5px;color:#3d3a34}
+#brdForm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+#brdName{flex:1 1 160px;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--gold-deep);border-radius:2px;background:#fffaf0;color:var(--ink)}
+#brdPost{background:var(--prussian);color:var(--parchment);border:0;border-radius:2px;padding:6px 14px;font-size:13px}
+#brdList{list-style:none;margin:0;padding:0;border-top:1px solid rgba(185,138,42,.4)}
+#brdList li{display:grid;grid-template-columns:2em 1fr auto auto;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(185,138,42,.25);font-size:14px}
+#brdList .r{font-family:var(--display);font-weight:700;color:var(--prussian)}
+#brdList .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#brdList .c,#brdList .d{font-size:12px;color:#6d6458;white-space:nowrap}
 </style>
 
 <div id="app"></div>
@@ -326,7 +342,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
     <button id="listToggle" type="button" aria-expanded="true" aria-controls="blist"><i>▾</i> <span data-i18n="seven">The seven bridges</span></button>
     <ol id="blist"></ol>
     <p id="euler"></p>
-    <div class="row"><button id="menu" type="button" data-i18n="menu">Menu</button><button id="reset" type="button" data-i18n="reset">Start a new walk</button><button id="advOpen" type="button" data-i18n="advBtn">Advent calendar</button></div>
+    <div class="row"><button id="menu" type="button" data-i18n="menu">Menu</button><button id="reset" type="button" data-i18n="reset">Start a new walk</button><button id="advOpen" type="button" data-i18n="advBtn">Advent calendar</button><button id="brdOpen" type="button" data-i18n="brdBtn" hidden>Today’s board</button></div>
     <div class="langs mini" role="group" aria-label="Language" id="langHud"></div>
     <div class="musicrow mini"><span data-i18n="music">Music</span><div class="langs mini" id="musicHud" role="group" aria-label="Music"></div></div>
     <div class="musicrow mini setrow" id="todRow"><span data-i18n="tod">Time of day</span><input type="range" id="todR" min="0" max="1435" step="5"><b id="todV"></b><div class="langs mini"><button id="todLocal" type="button" data-i18n="todLocal">Local time</button></div></div>
@@ -351,6 +367,9 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 <div id="advent" hidden role="dialog" aria-labelledby="advHead"><div class="who"><b id="advHead"></b><button id="advX" type="button">×</button></div>
   <div id="advListV"><p id="advIntro"></p><ol id="advGrid"></ol></div>
   <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
+<div id="board" hidden role="dialog" aria-labelledby="brdHead"><div class="who"><b id="brdHead"></b><button id="brdX" type="button">×</button></div>
+  <p id="brdProv"></p><div id="brdForm" hidden><input id="brdName" type="text" maxlength="20" autocomplete="off" spellcheck="false"><button id="brdPost" type="button"></button></div><p id="brdNote" hidden></p>
+  <p id="brdMsg" aria-live="polite"></p><ol id="brdList"></ol></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer id="credit">© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></footer>
 
@@ -1347,7 +1366,42 @@ ru:{stick:'Автопосадка',stickOff:'Выкл.',stickOn:'Всегда',t
 'zh-Hant':{stick:'自動著陸',stickOff:'關',stickOn:'一律',tod:'時刻',todLocal:'當地時間',xm_alt:'聖誕市集・燭光塔與馬槽',xm_kneip:'聖誕市集・杏仁糖與薑餅',xm_loeb:'聖誕市集・木雕匠與製燭匠',xm_ross:'聖誕市集・冷杉與雪橇'},
 ja:{stick:'自動着地',stickOff:'オフ',stickOn:'常に',tod:'時刻',todLocal:'現地時刻',xm_alt:'クリスマス市・ろうそくのピラミッドと飼い葉桶',xm_kneip:'クリスマス市・マジパンとレープクーヘン',xm_loeb:'クリスマス市・木彫り職人とろうそく職人',xm_ross:'クリスマス市・モミの木とそり'},
 ko:{stick:'自動 着陸',stickOff:'끄기',stickOn:'항상',tod:'時刻',todLocal:'現地 時刻',xm_alt:'聖誕 市場 · 촛불 피라미드와 구유',xm_kneip:'聖誕 市場 · 마지팬과 生薑빵',xm_loeb:'聖誕 市場 · 木彫 匠人과 초 匠人',xm_ross:'聖誕 市場 · 전나무와 썰매'}};
-const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT,SEASI];
+// Today's bridge board (walk-spiel-server). Shown only when KBNET has a server address.
+const BOARDI18N={
+en:{brdBtn:'Today’s board',brdTitle:'Today’s bridge board',brdProv:'Provisional: each walk is checked against the map of 1736, but not yet replayed.',brdPostCta:'Post to today’s board',
+  brdName:'Your name (optional)',brdNameNote:'Your name is shown to everyone. Leave it empty to appear as a Wanderer.',brdPost:'Post my walk',brdEmpty:'No walks on the board yet today.',
+  brdClosed:'The board is closed for now. Your walk still counts here.',brdLoading:'Fetching the board…',brdPosted:n=>`Posted. Your place today: ${n}`,brdCap:'You have posted enough walks for today.',
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} crossings`,brdJump:'Crossed the river without a bridge',brdClose:'Close'},
+de:{brdBtn:'Tagestafel',brdTitle:'Die Brückentafel von heute',brdProv:'Vorläufig: Jeder Weg wird mit dem Stadtplan von 1736 geprüft, aber noch nicht nachgespielt.',brdPostCta:'Auf die Tagestafel setzen',
+  brdName:'Ihr Name (freiwillig)',brdNameNote:'Ihr Name ist für alle sichtbar. Lassen Sie das Feld leer, um als Wanderer zu erscheinen.',brdPost:'Meinen Weg eintragen',brdEmpty:'Heute steht noch kein Weg auf der Tafel.',
+  brdClosed:'Die Tafel ist gerade geschlossen. Ihr Weg zählt hier trotzdem.',brdLoading:'Die Tafel wird geholt…',brdPosted:n=>`Eingetragen. Ihr Platz heute: ${n}`,brdCap:'Für heute haben Sie genug Wege eingetragen.',
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} Überquerungen`,brdJump:'Ohne Brücke über den Fluss gelangt',brdClose:'Schließen'},
+fr:{brdBtn:'Tableau du jour',brdTitle:'Le tableau des ponts du jour',brdProv:'Provisoire : chaque promenade est vérifiée sur le plan de 1736, mais pas encore rejouée.',brdPostCta:'Inscrire au tableau du jour',
+  brdName:'Votre nom (facultatif)',brdNameNote:'Votre nom est visible de tous. Laissez le champ vide pour apparaître comme Promeneur.',brdPost:'Inscrire ma promenade',brdEmpty:'Aucune promenade au tableau aujourd’hui.',
+  brdClosed:'Le tableau est fermé pour le moment. Votre promenade compte quand même ici.',brdLoading:'Chargement du tableau…',brdPosted:n=>`Inscrit. Votre place aujourd’hui : ${n}`,brdCap:'Vous avez inscrit assez de promenades pour aujourd’hui.',
+  brdWanderer:n=>`Promeneur ${n}`,brdCross:n=>`${n} traversées`,brdJump:'A franchi le fleuve sans pont',brdClose:'Fermer'},
+pl:{brdBtn:'Tablica dnia',brdTitle:'Dzisiejsza tablica mostów',brdProv:'Wstępnie: każdy spacer jest sprawdzany z planem miasta z 1736 roku, ale jeszcze nie odtwarzany.',brdPostCta:'Wpisz na dzisiejszą tablicę',
+  brdName:'Twoje imię (opcjonalnie)',brdNameNote:'Twoje imię zobaczą wszyscy. Zostaw puste, aby pojawić się jako Wędrowiec.',brdPost:'Wpisz mój spacer',brdEmpty:'Dziś na tablicy nie ma jeszcze żadnego spaceru.',
+  brdClosed:'Tablica jest teraz zamknięta. Twój spacer i tak się tu liczy.',brdLoading:'Pobieranie tablicy…',brdPosted:n=>`Wpisano. Twoje miejsce dziś: ${n}`,brdCap:'Na dziś wpisano już wystarczająco wiele spacerów.',
+  brdWanderer:n=>`Wędrowiec ${n}`,brdCross:n=>`przejścia: ${n}`,brdJump:'Przeprawa przez rzekę bez mostu',brdClose:'Zamknij'},
+ru:{brdBtn:'Доска дня',brdTitle:'Сегодняшняя доска мостов',brdProv:'Предварительно: каждая прогулка сверяется с планом города 1736 года, но пока не воспроизводится.',brdPostCta:'Записать на доску дня',
+  brdName:'Ваше имя (необязательно)',brdNameNote:'Ваше имя увидят все. Оставьте поле пустым, чтобы появиться как Странник.',brdPost:'Записать мою прогулку',brdEmpty:'Сегодня на доске пока нет прогулок.',
+  brdClosed:'Доска сейчас закрыта. Ваша прогулка всё равно засчитана здесь.',brdLoading:'Загрузка доски…',brdPosted:n=>`Записано. Ваше место сегодня: ${n}`,brdCap:'На сегодня вы записали достаточно прогулок.',
+  brdWanderer:n=>`Странник ${n}`,brdCross:n=>`переходов: ${n}`,brdJump:'Перебрался через реку без моста',brdClose:'Закрыть'},
+'zh-Hant':{brdBtn:'今日榜',brdTitle:'今日過橋榜',brdProv:'暫定：每段路線都已對照1736年的城市地圖檢查，但尚未重播驗證。',brdPostCta:'登上今日榜',
+  brdName:'你的名字（可不填）',brdNameNote:'名字會公開給所有人看。不填就以「旅人」身分出現。',brdPost:'登記我的路線',brdEmpty:'今天榜上還沒有路線。',
+  brdClosed:'榜單暫時關閉。你的路線在這裡照樣算數。',brdLoading:'正在讀取榜單…',brdPosted:n=>`已登記。你今天的名次：第${n}名`,brdCap:'你今天登記的路線已經夠多了。',
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`過橋${n}次`,brdJump:'不經橋樑渡過了河',brdClose:'關閉'},
+ja:{brdBtn:'今日の番付',brdTitle:'今日の橋の番付',brdProv:'暫定：どの道のりも1736年の市街図と照らし合わせていますが、まだ再生による確認はしていません。',brdPostCta:'今日の番付に載せる',
+  brdName:'お名前（任意）',brdNameNote:'お名前は全員に表示されます。空欄なら「旅人」として載ります。',brdPost:'道のりを登録する',brdEmpty:'今日はまだ番付に道のりがありません。',
+  brdClosed:'番付はただいま閉じています。ここでの道のりはそのまま有効です。',brdLoading:'番付を取得中…',brdPosted:n=>`登録しました。今日の順位：${n}位`,brdCap:'今日はもう十分に登録しました。',
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`${n}回渡橋`,brdJump:'橋を使わずに川を越えました',brdClose:'閉じる'},
+ko:{brdBtn:'오늘의 榜',brdTitle:'오늘의 다리 榜',brdProv:'暫定: 모든 길은 1736년 地圖로 確認하지만, 아직 再生 檢證은 하지 않습니다.',brdPostCta:'오늘의 榜에 올리기',
+  brdName:'이름 (選擇)',brdNameNote:'이름은 모두에게 보입니다. 비워 두면 나그네로 나옵니다.',brdPost:'내 길 登錄',brdEmpty:'오늘은 아직 榜에 오른 길이 없습니다.',
+  brdClosed:'榜은 只今 닫혀 있습니다. 여기서의 길은 그대로 認定됩니다.',brdLoading:'榜을 불러오는 中…',brdPosted:n=>`登錄했습니다. 오늘 順位: ${n}位`,brdCap:'오늘은 充分히 登錄했습니다.',
+  brdWanderer:n=>`나그네 ${n}`,brdCross:n=>`${n}回 건넘`,brdJump:'다리 없이 江을 건넜습니다',brdClose:'닫기'}
+};
+const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT,SEASI,BOARDI18N];
 const KB_TOUCH=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 // touch screens get their own wording where the controls differ (key k+'_t')
 function t(k){if(KB_TOUCH&&!k.endsWith('_t')){const v=tRaw(k+'_t');if(v!==undefined)return v;}return tRaw(k);}
@@ -3419,7 +3473,7 @@ function flightStep0(h,mf,ms,thr){
   trackBridges();return true;}
 function gearUpdate(dt,time){
   if(GEAR.brace&&!GEAR.air)endBrace();{const lb=$('landBtn'),show=!!(GEAR.has&&GEAR.air);if(lb.hidden===show)lb.hidden=!show;}
-  if(!GEAR.has){GEAR.spotSpin.rotation.y=time*1.5;if(started&&Math.hypot(P.x-GEAR_SPOT.x,P.z-GEAR_SPOT.z)<2.6){GEAR.has=true;GEAR.spotObj.visible=false;toast(t('gPick'),6500);try{Music.set('sturm');renderMusic();}catch(_){}updateGearUI();showGearHelp();}}
+  if(!GEAR.has){GEAR.spotSpin.rotation.y=time*1.5;if(started&&Math.hypot(P.x-GEAR_SPOT.x,P.z-GEAR_SPOT.z)<2.6){GEAR.has=true;KBNET.event('gear');GEAR.spotObj.visible=false;toast(t('gPick'),6500);try{Music.set('sturm');renderMusic();}catch(_){}updateGearUI();showGearHelp();}}
   for(const st of STATIONS)st.flag.rotation.y=Math.sin(time*2+st.x)*0.25;
   let near=false;if(GEAR.has&&!GEAR.air)for(const st of STATIONS)if(Math.hypot(P.x-st.x,P.z-st.z)<7){near=true;break;}
   if(near){const before=GEAR.gas;GEAR.gas=Math.min(1,GEAR.gas+dt/4);if(before<1&&!GEAR.atStation)toast(t('gRefill'),1800);GEAR.warnedEmpty=false;}
@@ -3519,6 +3573,8 @@ const APPLY_URL='https://www.kb.institute/';
 await nextFrame();
 /* ---------------- Tally ---------------- */
 const counts=BR.map(()=>0);let total=0,broken=-1,allDone=false,solved=false;
+// for the board: bridge order (1-7) and time of this walk, frozen when all seven are crossed
+let walkSeq=[],walkT0=0,walkDone=null;
 const blist=$('blist');
 BR.forEach(b=>{const li=document.createElement('li');li.innerHTML=`<span class="num">${b.num}</span><span class="nm"><span class="bn"></span> <small></small></span><span class="ct">×0</span>`;blist.appendChild(li);b.li=li;});
 function renderList(){BR.forEach(b=>{b.li.querySelector('.bn').textContent=bShort(b);b.li.querySelector('small').textContent=bDir(b);});}
@@ -3531,19 +3587,22 @@ function updateHUD(){const distinct=counts.filter(c=>c>0).length;$('distinct').t
   else if(broken>=0)msg=t('eBroken')(bName(BR[broken]));
   else msg=t('eProg')(distinct);
   if(allDone&&total===7)msg+=`<span class="cta"><a class="primary" href="${APPLY_URL}" target="_blank" rel="noopener">${t('ctaApply')}</a><a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">${t('ctaFollow')}</a></span>`;
+  if(walkDone&&!walkDone.posted&&typeof KBNET!=='undefined'&&KBNET.enabled())msg+=`<span class="cta"><a href="#" data-board-post>${t('brdPostCta')}</a></span>`;
   $('euler').innerHTML=msg;}
 let toastTimer=0;
 function toast(html,ms){const el=$('toast');el.innerHTML=html;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),ms||2600);}
 function crossed(b){if(solved)return; // the puzzle is solved: the tally stays at seven until a new walk
   counts[b.i]++;total++;if(counts[b.i]===2&&broken<0&&!allDone)broken=b.i;
   const distinct=counts.filter(c=>c>0).length;
-  if(distinct===7&&!allDone){allDone=true;setTimeout(()=>setPanel(true),1200);if(total===7){solved=true;toast(t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);}
+  if(!allDone){const now=performance.now();if(!walkSeq.length)walkT0=now;walkSeq.push(b.i+1);
+    if(distinct===7)walkDone={seq:walkSeq.join(''),duration_s:Math.round((now-walkT0)/1000),day:KBNET.localDay(),posted:false};}
+  if(distinct===7&&!allDone){KBNET.event('all7');if(total===7)KBNET.event('solved7');allDone=true;setTimeout(()=>setPanel(true),1200);if(total===7){solved=true;toast(t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);}
   else toast(`<b>${b.num} · ${bName(b)}</b><br>${counts[b.i]===1?t('first'):t('nth')(counts[b.i])} · ${bDir(b)}`);
   updateHUD();}
 function trackBridges(){for(const b of BR){const l=bLocal(b,P.x,P.z);const inside=Math.abs(l.t)<b.L/2&&Math.abs(l.s)<b.W/2+0.6&&(P.feet===undefined||P.feet-deckY(b,clamp(l.t,-b.L/2,b.L/2))<2.5);
   if(inside&&!b.inside){b.inside=true;b.entry=Math.sign(l.t)||1;}
   else if(!inside&&b.inside){b.inside=false;const ex=Math.sign(l.t);if(ex!==0&&ex!==b.entry&&Math.abs(l.t)>b.L/2-12)crossed(b);}}}
-$('reset').addEventListener('click',()=>{counts.fill(0);total=0;broken=-1;allDone=false;solved=false;updateHUD();toast(t('newWalk'));});
+$('reset').addEventListener('click',()=>{counts.fill(0);total=0;broken=-1;allDone=false;solved=false;walkSeq=[];walkT0=0;walkDone=null;updateHUD();toast(t('newWalk'));});
 // the corner counter: one chip per bridge, and the panel that opens from it or from the menu button
 {const chips=$('chips');BR.forEach(b=>{const i=document.createElement('i');i.textContent=b.num;chips.appendChild(i);b.chip=i;});}
 function setPanel(open){$('hud').classList.toggle('open',open);for(const id of['pill','hudMenu'])$(id).setAttribute('aria-expanded',open);if(open){$('ctrlHint').textContent=$('hint').textContent;$('ctrlHint').hidden=isTouch;}}
@@ -3853,7 +3912,7 @@ const joyEnd=e=>{if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;knob.style.t
 stick.addEventListener('pointerup',joyEnd);stick.addEventListener('pointercancel',joyEnd);
 
 function setBeginLabel(){if(!window.KB_READY)return;const b=$('begin');b.disabled=false;b.textContent=t(everStarted?'resume':'begin');}
-$('begin').addEventListener('click',()=>{{const h=$('hint');h.classList.remove('faded');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.add('faded'),12000);}setPanel(false);GSFX.unlock();const first=!everStarted;started=true;everStarted=true;$('intro').hidden=true;$('hud').hidden=false;sizeMap();lastPlace='';updatePlace(null);
+$('begin').addEventListener('click',()=>{KBNET.event('begin');{const h=$('hint');h.classList.remove('faded');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.add('faded'),12000);}setPanel(false);GSFX.unlock();const first=!everStarted;started=true;everStarted=true;$('intro').hidden=true;$('hud').hidden=false;sizeMap();lastPlace='';updatePlace(null);
   if(first)P.pitch=0.02;
   if(!isTouch)lockMouse();
   cvs.focus();
@@ -4020,7 +4079,7 @@ const ADV=(function(){
     if(cur){$('advNum').textContent=t('advDoor')(cur);$('advT').textContent=t('adv'+cur+'T');$('advP').textContent=t('advWhere')+t('adv'+cur+'P');
       $('advS').textContent=t('adv'+cur+'S');$('advR').textContent=t('advReal');$('advBack').textContent=t('advAll');$('advMap').textContent=t('advShow');}
     for(const d of ADVENT_DOORS)if(d.mesh)d.mesh.visible=adventOpen(d.n);}
-  function open(n){cur=n&&avail(n)?n:0;render();dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}}
+  function open(n){cur=n&&avail(n)?n:0;if(cur)KBNET.event('advent_door');render();dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}}
   function show(n){cur=n;render();}
   function close(){dlg.hidden=true;near=0;}
   $('advOpen').addEventListener('click',()=>{setPanel(false);open(0);});
@@ -4040,6 +4099,81 @@ const ADV=(function(){
     ctx.fillStyle='#f2c94c';ctx.fill();ctx.lineWidth=Math.max(1.2,u*0.5);ctx.strokeStyle='#13202c';ctx.stroke();}}
   render();
   return{render,open,close,tick,drawStars,setDate(s){ADVENT_NOW=()=>new Date(s);greeted=false;seen.clear();render();}};
+})();
+/* ---------------- Server: today's board and event counters (walk-spiel-server) ----------------
+   The game never depends on the server. Every call has a 4 s timeout; any failure closes the board
+   for 5 minutes, and a quota answer closes it until 00:00 UTC (memory only, nothing stored).
+   KBNET_BASE is empty until the server is deployed: then the board button and the post link stay hidden
+   and no request is ever made. For local testing: ?api=http://localhost:8787
+   Stored on the device: 'kb1736-player', a random ID, created only when the player first posts a walk. */
+const KBNET=(function(){
+  const KBNET_BASE='';
+  let base=KBNET_BASE;
+  try{const q=new URLSearchParams(location.search).get('api');if(q&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q))base=q;}catch(_){}
+  let offUntil=0,memId=null;const queue=[],sent=new Set();let flushT=0;
+  const enabled=()=>!!base;
+  const up=()=>enabled()&&Date.now()>=offUntil;
+  const nextUtcMidnight=()=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1);};
+  const pad=n=>String(n).padStart(2,'0');
+  function localDay(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function playerId(){try{let v=localStorage.getItem('kb1736-player');if(!v){v=crypto.randomUUID();localStorage.setItem('kb1736-player',v);}return v;}
+    catch(_){try{return memId||(memId=crypto.randomUUID());}catch(__){return null;}}}
+  // returns {status, body} or null when the server is unavailable
+  async function call(path,body,keepalive){
+    if(!up())return null;
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4000);
+    try{
+      const r=await fetch(base+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'text/plain'}:undefined,body:body?JSON.stringify(body):undefined,
+        credentials:'omit',signal:ac.signal,keepalive:!!keepalive});
+      let j=null;if(r.status!==204){try{j=await r.json();}catch(_){}}
+      if(r.status>=500){offUntil=j&&j.quota?nextUtcMidnight():Date.now()+300000;return null;}
+      if(r.status===429&&!(j&&j.error==='cap')){offUntil=nextUtcMidnight();return null;} // the free plan's daily request limit
+      return{status:r.status,body:j};
+    }catch(_){offUntil=Date.now()+300000;return null;}
+    finally{clearTimeout(tm);}}
+  // event counters: each name at most once a session, sent in one batch at most every 60 s
+  function flush(keepalive){clearTimeout(flushT);flushT=0;if(!queue.length||!up())return;
+    const evs=queue.splice(0,20).map(name=>({name,lang:LANG,tier:PHONE?'phone':'rich'}));call('/events',{events:evs},keepalive);}
+  function event(name){if(!enabled()||sent.has(name))return;sent.add(name);queue.push(name);if(!flushT)flushT=setTimeout(flush,name==='load'?5000:60000);}
+  window.addEventListener('pagehide',()=>flush(true));
+  return{enabled,up,localDay,event,
+    board:day=>call('/board?day='+encodeURIComponent(day||localDay())),
+    post:(w,name)=>{if(!up())return Promise.resolve(null);const id=playerId();if(!id)return Promise.resolve(null);
+      const b={player_id:id,day:w.day,seq:w.seq,duration_s:w.duration_s};if(name)b.name=name;return call('/result',b);}};
+})();
+KBNET.event('load');
+const BOARD=(function(){
+  const dlg=$('board'),list=$('brdList'),msgEl=$('brdMsg');let state='idle',entries=[],msg='',busy=false;
+  if(KBNET.enabled())$('brdOpen').hidden=false;
+  const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function render(){$('brdHead').textContent=t('brdTitle');$('brdX').setAttribute('aria-label',t('brdClose'));$('brdProv').textContent=t('brdProv');
+    $('brdName').placeholder=t('brdName');$('brdName').setAttribute('aria-label',t('brdName'));$('brdPost').textContent=t('brdPost');$('brdNote').textContent=t('brdNameNote');
+    const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up());$('brdForm').hidden=!canPost;$('brdNote').hidden=!canPost;$('brdPost').disabled=busy;
+    msgEl.textContent=msg||(state==='loading'?t('brdLoading'):state==='closed'?t('brdClosed'):state==='ok'&&!entries.length?t('brdEmpty'):'');
+    list.innerHTML='';
+    for(const e of entries){const li=document.createElement('li');
+      const cell=(c,txt)=>{const s=document.createElement('span');s.className=c;s.textContent=txt;li.appendChild(s);return s;};
+      cell('r',e.rank);cell('n',e.name||t('brdWanderer')(e.wanderer));
+      const c=cell('c',t('brdCross')(e.crossings)+(e.jumped?' ✈':''));if(e.jumped)c.title=t('brdJump');
+      cell('d',mmss(e.duration_s));list.appendChild(li);}}
+  async function load(){state='loading';render();const r=await KBNET.board(walkDone?walkDone.day:undefined);
+    if(r&&r.status===200&&r.body&&Array.isArray(r.body.entries)){state='ok';entries=r.body.entries;}else{state='closed';entries=[];}render();}
+  function open(){msg='';dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}KBNET.event('board_view');load();}
+  function close(){dlg.hidden=true;}
+  async function post(){if(!walkDone||walkDone.posted||busy)return;busy=true;render();
+    const r=await KBNET.post(walkDone,$('brdName').value.trim());busy=false;
+    if(r&&r.status===201){walkDone.posted=true;KBNET.event('result_posted');msg=r.body&&r.body.rank?t('brdPosted')(r.body.rank):'';updateHUD();}
+    else if(r&&r.status===429){walkDone.posted=true;msg=t('brdCap');updateHUD();}
+    else{msg=t('brdClosed');}
+    await load();}
+  $('brdOpen').addEventListener('click',()=>{setPanel(false);open();});
+  $('brdX').addEventListener('click',close);
+  $('brdPost').addEventListener('click',post);
+  $('brdName').addEventListener('keydown',e=>{if(e.key==='Enter')post();}); // the walking keys already ignore text fields
+  $('euler').addEventListener('click',e=>{if(e.target.closest('[data-board-post]')){e.preventDefault();setPanel(false);open();}});
+  window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!dlg.hidden)close();});
+  LANG_HOOKS.push(()=>{if(!dlg.hidden)render();});
+  return{open,close,render};
 })();
 /* ---------------- Time of day, snowfall and the Christmas markets ---------------- */
 // The sun follows the player's local clock (or the time they pick), at Königsberg's latitude and today's date.
