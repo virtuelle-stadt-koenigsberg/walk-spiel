@@ -3103,7 +3103,7 @@ P.feet=groundH(P.x,P.z);GEAR.safe.f=P.feet;
  if(parts.length){SOLIDS.length=0;SOLIDS.push(...parts);}
  for(const g of GATES){const ew=g.dx!==0;SOLIDS.push(ew?[g.x-6.5,g.x+6.5,g.z-10,g.z+10,g.y0+24,g.y0]:[g.x-10,g.x+10,g.z-6.5,g.z+6.5,g.y0+24,g.y0]);}}
 for(const[x0,x1,z0,z1]of UNI_WALLS)SOLIDS.push([x0,x1,z0,z1,minGround(x0,x1,z0,z1)+1.5]);
-for(const c of CARGO)SOLIDS.push([c.x-c.hx,c.x+c.hx,c.z-c.hz,c.z+c.hz,c.top]); // crates and barrels on the quay and piers
+for(const c of CARGO){const q=[c.x-c.hx,c.x+c.hx,c.z-c.hz,c.z+c.hz,c.top];q.wood=true;SOLIDS.push(q);} // crates and barrels on the quay and piers
 const eyeH=()=>HORSE.mounted?2.75:1.7;
 // ground or deck under (x,z), raised by any roof the feet are already above; block=true if a wall is in the way
 let STEP=0.7;
@@ -3125,6 +3125,24 @@ function surfaceAt(x,z,feet,r){const b=bridgeAt(x,z),pr=b?null:pierAt(x,z);let g
   for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const list=grid.get((ix+a)+','+(iz+c));if(list)for(const o of list)if(boxHit(x,z,o,r)){const top=o.house?houseTop(o.house,x,z):o.top;if(top<=feet+STEP)g=Math.max(g,top);else block=true;}}
   for(const q of SOLIDS)if(x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r){if(q[5]!==undefined&&feet+1.9<q[5])continue;if(q[6])continue;if(q[4]<=feet+STEP)g=Math.max(g,q[4]);else block=true;}
   return{g,block,bridge:!!(b||pr)};}
+// what a thing at (x,z) is made of, for the sound of hitting it: top=true asks about the roof you come down on, otherwise the wall in your way.
+// Half-timbered houses, warehouses, huts, crates and trees are wood; plastered houses, churches, the castle, gates and the city walls are stone.
+// A roof sounds like the building under it (a landmark's tiled roof takes the material of its walls).
+const WOOD_MAPS=new Set([T.timber,T.wood,T.planks]);
+function matAt(x,z,feet,r,top){let best=null,bestY=-1e9;const pick=(y,m)=>{if(y>bestY){bestY=y;best=m;}},hit=y=>top?y<=feet+STEP:y>feet+STEP;
+  const wt=wallTop(x,z);if(wt!==null&&hit(wt))pick(wt,'stone');
+  const ix=Math.floor(x/10),iz=Math.floor(z/10);
+  for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const list=grid.get((ix+a)+','+(iz+c));if(list)for(const o of list)if(boxHit(x,z,o,r)){const y=o.house?houseTop(o.house,x,z):o.top;if(hit(y))pick(y,o.house?(o.house.pl?'stone':'wood'):'wood');}}
+  let wallM=null,wallY=-1e9;
+  for(const q of SOLIDS)if(x>q[0]-r&&x<q[1]+r&&z>q[2]-r&&z<q[3]+r){if(q[5]!==undefined&&feet+1.9<q[5])continue;if(q[6])continue;
+    const m=q[7]&&q[7].material,roofish=q[7]&&(!m||!m.map||m.map===T.tile),mm=q.wood||(m&&m.map&&WOOD_MAPS.has(m.map))?'wood':'stone';
+    if(!roofish&&q[4]>wallY){wallY=q[4];wallM=mm;}if(hit(q[4]))pick(q[4],roofish?'roof':mm);}
+  if(best==='roof')best=wallM||'stone';return best||(top?null:'stone');}
+let bumpT=0;
+// you smash into a wall at speed v along one axis (sx,sz says which way): the sound pans to the side you hit
+function bump(x,z,v,sx,sz){const a=Math.abs(v),now=performance.now();if(a<6||now-bumpT<300)return;bumpT=now;
+  const m=matAt(x,z,P.feet,0.35,false),pan=Math.max(-0.7,Math.min(0.7,(sx*Math.cos(P.yaw)-sz*Math.sin(P.yaw))*Math.sign(v)*0.7));
+  try{GSFX.impact(m==='wood'?'woodWall':'stoneWall',a/28,pan);}catch(_){}}
 // the gates are shut: you may walk on the ramparts and gatehouses, but never past the outer parapet (walking, riding or flying)
 function inBounds(x,z){const wi=wallInfo(x,z);if(wi&&wi.ad<20)return wi.d<2.3;return wallG(x,z)<1;}
 // pick-up point in front of the University, and gas stations at the docks, the markets and the castle
@@ -3216,6 +3234,31 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
     // 5 brick grit and splinters falling
     for(let k=0;k<12;k++){const tt=t+0.04+Math.random()*0.35,n=nsrc(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=3;bp.frequency.value=900+Math.random()*3200;
       n.connect(bp);bp.connect(g);g.connect(p);env(g,tt,0.001,0.16*(1-k/13),0.02+Math.random()*0.03);n.start(tt,Math.random());n.stop(tt+0.06);}}
+  // flying into things: you hit a wall or come down on a roof, and it sounds like what it is made of
+  // a few damped resonances: the body of a plank, a beam or a stone block ringing for an instant
+  function modes(t,dest,list,vol){for(const[f,a,d]of list){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*(0.97+Math.random()*0.06);o.connect(g);g.connect(dest);env(g,t,0.001,a*vol,d);o.start(t);o.stop(t+d+0.05);}}
+  function burst(t,dest,type,f,q,vol,dec){const n=nsrc(),fl=ctx.createBiquadFilter(),g=ctx.createGain();fl.type=type;fl.frequency.value=f;fl.Q.value=q;n.connect(fl);fl.connect(g);g.connect(dest);env(g,t,0.001,vol,dec);n.start(t,Math.random()*1.5);n.stop(t+dec+0.05);}
+  function body(t,dest,f,vol,dec){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*0.45,t+0.06);o.connect(g);g.connect(dest);env(g,t,0.001,vol,dec);o.start(t);o.stop(t+dec+0.05);}
+  function impact(kind,vol,pan){if(!init())return;vol=Math.max(0.15,Math.min(1,vol));const t=ctx.currentTime,p=ctx.createStereoPanner();p.pan.value=pan||0;p.connect(out);
+    const send=ctx.createGain();send.gain.value=0.35;send.connect(room());const to=ctx.createGain();to.connect(p);to.connect(send);const v=0.92+Math.random()*0.16;
+    if(kind==='woodWall'){// a hollow boom through the timber frame, the planks knock, the old wood groans
+      body(t,to,95*v,0.9*vol,0.28);burst(t,to,'bandpass',650*v,1.6,0.75*vol,0.09);
+      modes(t,to,[[182,0.3,0.22],[311,0.22,0.16],[468,0.16,0.12],[733,0.09,0.08]],vol);
+      {const o=ctx.createOscillator(),bp=ctx.createBiquadFilter(),g=ctx.createGain(),tt=t+0.09;o.type='sawtooth';o.frequency.setValueAtTime(70*v,tt);o.frequency.linearRampToValueAtTime(95*v,tt+0.35);
+        bp.type='bandpass';bp.frequency.value=520;bp.Q.value=5;o.connect(bp);bp.connect(g);g.connect(p);env(g,tt,0.05,0.12*vol,0.3);o.start(tt);o.stop(tt+0.45);}
+      for(let k=0;k<4;k++)burst(t+0.05+Math.random()*0.2,p,'bandpass',1400+Math.random()*1600,4,0.08*vol,0.02);}
+    else if(kind==='stoneWall'){// a dead, heavy thud against masonry, a sharp slap, then grit and mortar trickling down
+      body(t,to,70*v,1.0*vol,0.2);burst(t,to,'lowpass',220,0.7,0.9*vol,0.12);burst(t,to,'highpass',2300*v,0.7,0.7*vol,0.035);
+      modes(t,to,[[1180,0.05,0.05],[1870,0.04,0.04]],vol);
+      for(let k=0;k<14;k++){const tt=t+0.06+Math.random()*0.6;burst(tt,p,'bandpass',1800+Math.random()*4200,3,0.13*vol*(1-k/16),0.012+Math.random()*0.025);}}
+    else if(kind==='woodRoof'){// boots come down on boards and shingles: two knocks, a springy plank, a shingle rattles loose
+      for(const[dt,a]of[[0,1],[0.055+Math.random()*0.03,0.7]]){body(t+dt,to,130*v,0.6*a*vol,0.14);burst(t+dt,to,'bandpass',900*v,1.8,0.55*a*vol,0.05);
+        modes(t+dt,to,[[240,0.22,0.16],[395,0.16,0.11],[610,0.1,0.07]],a*vol);}
+      for(let k=0;k<5;k++)burst(t+0.08+Math.random()*0.25,p,'bandpass',1100+Math.random()*900,6,0.09*vol,0.025);}
+    else{// boots land on clay tiles over stone: a solid thud and the tiles clink and clatter against each other
+      body(t,to,85*v,0.8*vol,0.16);burst(t,to,'lowpass',300,0.7,0.6*vol,0.08);
+      for(let k=0;k<9;k++){const tt=t+(k?0.015+Math.random()*0.32:0.005),f=2100+Math.random()*1900;
+        modes(tt,p,[[f,0.06,0.05],[f*1.53,0.03,0.035]],vol*(1-k/11));burst(tt,p,'bandpass',f*0.8,5,0.07*vol*(1-k/11),0.015);}}}
   // the line comes home: it snaps free, whips back with a rising zip, the spring spool winds it in (fast, then slowing) and the hook seats in the housing with a clack
   function release(pan){if(!init())return;const t=ctx.currentTime,v=0.9+Math.random()*0.2,p=ctx.createStereoPanner();p.pan.value=pan;p.connect(out);
     tick(t,p,2600*v,0.32,0.018);zip(t+0.015,p,0.26*v,1900*v,6400*v,0.24,5);
@@ -3287,7 +3330,7 @@ const GSFX=(function(){let ctx=null,out=null,noise=null,hiss=null;
       if(best<70)creak(panTo(sx,sz,P),0.09/(1+best/12));}
     const D=new Date(),hr=D.getHours();if(amb.hour===null)amb.hour=D.getMinutes()===0?-1:hr;
     if(D.getMinutes()===0&&amb.hour!==hr){amb.hour=hr;const n=hr%12||12;BELLS.forEach(([x,z,f],bi)=>{const d=Math.hypot(x-P.x,z-P.z),v=0.5/(1+d/160),pn=panTo(x,z,P)*0.7;for(let k=0;k<n;k++)bell(t+0.5+bi*0.7+k*2.6,f,v,pn);});}}
-  return{latch(){if(!init())return;const t=ctx.currentTime;tick(t,out,2900,0.3,0.015);thunk(t+0.01,out,0.22,240);},fire,hook,release,gas,clop,wind:windSet,cable,whoosh,reel,ambient,unlock(){init();}};})();
+  return{latch(){if(!init())return;const t=ctx.currentTime;tick(t,out,2900,0.3,0.015);thunk(t+0.01,out,0.22,240);},fire,hook,release,impact,gas,clop,wind:windSet,cable,whoosh,reel,ambient,unlock(){init();}};})();
 // reload: each hook arm needs 0.7 s before it can fire again, and any two shots are at least 0.25 s apart
 const HOOK_RELOAD=0.7,HOOK_GAP=0.25,hookShot=[-9,-9];let lastShot=-9;
 function fireHook(i){if(!GEAR.has||!started||GEAR.swim)return;
@@ -3359,9 +3402,11 @@ function flightStep0(h,mf,ms,thr){
   GEAR.vx+=ax*h;GEAR.vy+=ay*h;GEAR.vz+=az*h;const dr=1-0.06*h;GEAR.vx*=dr;GEAR.vy*=dr;GEAR.vz*=dr;
   const sp=Math.hypot(GEAR.vx,GEAR.vy,GEAR.vz);if(sp>55){const k=55/sp;GEAR.vx*=k;GEAR.vy*=k;GEAR.vz*=k;}
   const nx=P.x+GEAR.vx*h,nz=P.z+GEAR.vz*h;
-  if(inBounds(nx,P.z)&&!surfaceAt(nx,P.z,P.feet,0.35).block)P.x=nx;else if(mantle(nx,P.z))return true;else if(thr&&inBounds(nx,P.z)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vx*=0.6;}else GEAR.vx=0;
-  if(inBounds(P.x,nz)&&!surfaceAt(P.x,nz,P.feet,0.35).block)P.z=nz;else if(mantle(P.x,nz))return true;else if(thr&&inBounds(P.x,nz)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vz*=0.6;}else GEAR.vz=0;
+  if(inBounds(nx,P.z)&&!surfaceAt(nx,P.z,P.feet,0.35).block)P.x=nx;else if(mantle(nx,P.z))return true;else{bump(nx,P.z,GEAR.vx,1,0);if(thr&&inBounds(nx,P.z)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vx*=0.6;}else GEAR.vx=0;}
+  if(inBounds(P.x,nz)&&!surfaceAt(P.x,nz,P.feet,0.35).block)P.z=nz;else if(mantle(P.x,nz))return true;else{bump(P.x,nz,GEAR.vz,0,1);if(thr&&inBounds(P.x,nz)){GEAR.vy=Math.max(GEAR.vy,5);GEAR.vz*=0.6;}else GEAR.vz=0;}
   const nf=Math.min(160,P.feet+GEAR.vy*h);const s=surfaceAt(P.x,P.z,Math.max(P.feet,nf),0.6);
+  // coming down on a roof: boots on boards, or on tiles over stone
+  if(nf<=s.g&&GEAR.vy<-3.5&&P.feet>=s.g&&s.g>groundH(P.x,P.z)+2){const m=matAt(P.x,P.z,s.g,0.6,true);if(m)try{GSFX.impact(m==='wood'?'woodRoof':'stoneRoof',-GEAR.vy/22,0);}catch(_){}}
   if(nf<=s.g&&(GEAR.brace||autoB)){P.feet=s.g;for(const i of[0,1])if(GEAR.hooks[i]){GEAR.hooks[i]=null;GSFX.release(i?0.35:-0.35);}GEAR.air=false;GEAR.vx=GEAR.vy=GEAR.vz=0;if(P.feet>groundH(P.x,P.z)+2)P.levelT=0.8;endBrace();}
   else if(nf<=s.g){P.feet=s.g;if(GEAR.vy<0)GEAR.vy=0;
     const roof=P.feet>groundH(P.x,P.z)+2;if(!(thr&&roof)&&!GEAR.hooks[0]&&!GEAR.hooks[1]){const hs=Math.hypot(GEAR.vx,GEAR.vz);
@@ -4147,7 +4192,7 @@ const KB_SEASON=(function(){
 })();
 window.KB_SEASON=KB_SEASON;
 window.KB_ADV=ADV;
-window.__kb={season:KB_SEASON,advent:ADV,flightStep,GEAR,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
+window.__kb={season:KB_SEASON,advent:ADV,flightStep,GEAR,matAt,GSFX,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
 });
 </script>
 
