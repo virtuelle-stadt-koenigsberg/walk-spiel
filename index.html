@@ -297,6 +297,17 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 #brdList .r{font-family:var(--display);font-weight:700;color:var(--prussian)}
 #brdList .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #brdList .c,#brdList .d{font-size:12px;color:#6d6458;white-space:nowrap}
+#brdList li.me{background:rgba(185,138,42,.2);font-weight:600;margin:0 -6px;padding-left:6px;padding-right:6px}
+#brdList li.me .r:empty::before{content:'·'}
+#brdList li.gap{display:block;text-align:center;color:#6d6458;padding:2px 0;border-bottom:0}
+#board img.flag{width:20px;height:15px;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#brdYou{font-size:15px;margin:6px 0 2px;color:var(--ink)}
+#brdYou b{font-family:var(--display);color:var(--prussian)}
+#brdFields{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+#brdFields .cty{display:flex;align-items:center;flex:1 1 140px;min-width:0}
+#brdCountry{flex:1;min-width:0;font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--gold-deep);border-radius:2px;background:#fffaf0;color:var(--ink)}
+#brdAs{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:14px}
+#brdChange{background:none;border:0;padding:0;color:var(--prussian);text-decoration:underline;font:inherit;font-size:13px}
 </style>
 
 <div id="app"></div>
@@ -368,7 +379,10 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
   <div id="advListV"><p id="advIntro"></p><ol id="advGrid"></ol></div>
   <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
 <div id="board" hidden role="dialog" aria-labelledby="brdHead"><div class="who"><b id="brdHead"></b><button id="brdX" type="button">×</button></div>
-  <p id="brdProv"></p><div id="brdForm" hidden><input id="brdName" type="text" maxlength="20" autocomplete="off" spellcheck="false"><button id="brdPost" type="button"></button></div><p id="brdNote" hidden></p>
+  <p id="brdYou" hidden></p><p id="brdProv"></p>
+  <div id="brdForm" hidden><div id="brdAs" hidden><span id="brdAsTxt"></span><button id="brdChange" type="button"></button></div>
+    <div id="brdFields"><input id="brdName" type="text" maxlength="20" autocomplete="off" spellcheck="false"><span class="cty"><img id="brdFlag" class="flag" alt="" hidden><select id="brdCountry"></select></span></div>
+    <button id="brdPost" type="button"></button></div><p id="brdNote" hidden></p>
   <p id="brdMsg" aria-live="polite"></p><ol id="brdList"></ol></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer id="credit">© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></footer>
@@ -1371,35 +1385,43 @@ const BOARDI18N={
 en:{brdBtn:'Today’s board',brdTitle:'Today’s bridge board',brdProv:'Provisional: each walk is checked against the map of 1736, but not yet replayed.',brdPostCta:'Post to today’s board',
   brdName:'Your name (optional)',brdNameNote:'Your name is shown to everyone. Leave it empty to appear as a Wanderer.',brdPost:'Post my walk',brdEmpty:'No walks on the board yet today.',
   brdClosed:'The board is closed for now. Your walk still counts here.',brdLoading:'Fetching the board…',brdPosted:n=>`Posted. Your place today: ${n}`,brdCap:'You have posted enough walks for today.',
-  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} crossings`,brdJump:'Crossed the river without a bridge',brdClose:'Close'},
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} crossings`,brdJump:'Crossed the river without a bridge',brdClose:'Close',
+  brdYou:'Your walk',brdYouRow:'You',brdCountry:'Country',brdNoCountry:'No flag',brdAs:n=>`Posting as ${n}`,brdChange:'Change',brdKeep:'Your name and flag are kept on this device for next time.'},
 de:{brdBtn:'Tagestafel',brdTitle:'Die Brückentafel von heute',brdProv:'Vorläufig: Jeder Weg wird mit dem Stadtplan von 1736 geprüft, aber noch nicht nachgespielt.',brdPostCta:'Auf die Tagestafel setzen',
   brdName:'Ihr Name (freiwillig)',brdNameNote:'Ihr Name ist für alle sichtbar. Lassen Sie das Feld leer, um als Wanderer zu erscheinen.',brdPost:'Meinen Weg eintragen',brdEmpty:'Heute steht noch kein Weg auf der Tafel.',
   brdClosed:'Die Tafel ist gerade geschlossen. Ihr Weg zählt hier trotzdem.',brdLoading:'Die Tafel wird geholt…',brdPosted:n=>`Eingetragen. Ihr Platz heute: ${n}`,brdCap:'Für heute haben Sie genug Wege eingetragen.',
-  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} Überquerungen`,brdJump:'Ohne Brücke über den Fluss gelangt',brdClose:'Schließen'},
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} Überquerungen`,brdJump:'Ohne Brücke über den Fluss gelangt',brdClose:'Schließen',
+  brdYou:'Ihr Weg',brdYouRow:'Sie',brdCountry:'Land',brdNoCountry:'Keine Flagge',brdAs:n=>`Eintrag als ${n}`,brdChange:'Ändern',brdKeep:'Name und Flagge bleiben für das nächste Mal auf diesem Gerät gespeichert.'},
 fr:{brdBtn:'Tableau du jour',brdTitle:'Le tableau des ponts du jour',brdProv:'Provisoire : chaque promenade est vérifiée sur le plan de 1736, mais pas encore rejouée.',brdPostCta:'Inscrire au tableau du jour',
   brdName:'Votre nom (facultatif)',brdNameNote:'Votre nom est visible de tous. Laissez le champ vide pour apparaître comme Promeneur.',brdPost:'Inscrire ma promenade',brdEmpty:'Aucune promenade au tableau aujourd’hui.',
   brdClosed:'Le tableau est fermé pour le moment. Votre promenade compte quand même ici.',brdLoading:'Chargement du tableau…',brdPosted:n=>`Inscrit. Votre place aujourd’hui : ${n}`,brdCap:'Vous avez inscrit assez de promenades pour aujourd’hui.',
-  brdWanderer:n=>`Promeneur ${n}`,brdCross:n=>`${n} traversées`,brdJump:'A franchi le fleuve sans pont',brdClose:'Fermer'},
+  brdWanderer:n=>`Promeneur ${n}`,brdCross:n=>`${n} traversées`,brdJump:'A franchi le fleuve sans pont',brdClose:'Fermer',
+  brdYou:'Votre promenade',brdYouRow:'Vous',brdCountry:'Pays',brdNoCountry:'Sans drapeau',brdAs:n=>`Inscription au nom de ${n}`,brdChange:'Modifier',brdKeep:'Votre nom et votre drapeau restent enregistrés sur cet appareil pour la prochaine fois.'},
 pl:{brdBtn:'Tablica dnia',brdTitle:'Dzisiejsza tablica mostów',brdProv:'Wstępnie: każdy spacer jest sprawdzany z planem miasta z 1736 roku, ale jeszcze nie odtwarzany.',brdPostCta:'Wpisz na dzisiejszą tablicę',
   brdName:'Twoje imię (opcjonalnie)',brdNameNote:'Twoje imię zobaczą wszyscy. Zostaw puste, aby pojawić się jako Wędrowiec.',brdPost:'Wpisz mój spacer',brdEmpty:'Dziś na tablicy nie ma jeszcze żadnego spaceru.',
   brdClosed:'Tablica jest teraz zamknięta. Twój spacer i tak się tu liczy.',brdLoading:'Pobieranie tablicy…',brdPosted:n=>`Wpisano. Twoje miejsce dziś: ${n}`,brdCap:'Na dziś wpisano już wystarczająco wiele spacerów.',
-  brdWanderer:n=>`Wędrowiec ${n}`,brdCross:n=>`przejścia: ${n}`,brdJump:'Przeprawa przez rzekę bez mostu',brdClose:'Zamknij'},
+  brdWanderer:n=>`Wędrowiec ${n}`,brdCross:n=>`przejścia: ${n}`,brdJump:'Przeprawa przez rzekę bez mostu',brdClose:'Zamknij',
+  brdYou:'Twój spacer',brdYouRow:'Ty',brdCountry:'Kraj',brdNoCountry:'Bez flagi',brdAs:n=>`Wpis jako ${n}`,brdChange:'Zmień',brdKeep:'Imię i flaga zostaną zapamiętane na tym urządzeniu na następny raz.'},
 ru:{brdBtn:'Доска дня',brdTitle:'Сегодняшняя доска мостов',brdProv:'Предварительно: каждая прогулка сверяется с планом города 1736 года, но пока не воспроизводится.',brdPostCta:'Записать на доску дня',
   brdName:'Ваше имя (необязательно)',brdNameNote:'Ваше имя увидят все. Оставьте поле пустым, чтобы появиться как Странник.',brdPost:'Записать мою прогулку',brdEmpty:'Сегодня на доске пока нет прогулок.',
   brdClosed:'Доска сейчас закрыта. Ваша прогулка всё равно засчитана здесь.',brdLoading:'Загрузка доски…',brdPosted:n=>`Записано. Ваше место сегодня: ${n}`,brdCap:'На сегодня вы записали достаточно прогулок.',
-  brdWanderer:n=>`Странник ${n}`,brdCross:n=>`переходов: ${n}`,brdJump:'Перебрался через реку без моста',brdClose:'Закрыть'},
+  brdWanderer:n=>`Странник ${n}`,brdCross:n=>`переходов: ${n}`,brdJump:'Перебрался через реку без моста',brdClose:'Закрыть',
+  brdYou:'Ваша прогулка',brdYouRow:'Вы',brdCountry:'Страна',brdNoCountry:'Без флага',brdAs:n=>`Запись от имени ${n}`,brdChange:'Изменить',brdKeep:'Имя и флаг сохранятся на этом устройстве до следующего раза.'},
 'zh-Hant':{brdBtn:'今日榜',brdTitle:'今日過橋榜',brdProv:'暫定：每段路線都已對照1736年的城市地圖檢查，但尚未重播驗證。',brdPostCta:'登上今日榜',
   brdName:'你的名字（可不填）',brdNameNote:'名字會公開給所有人看。不填就以「旅人」身分出現。',brdPost:'登記我的路線',brdEmpty:'今天榜上還沒有路線。',
   brdClosed:'榜單暫時關閉。你的路線在這裡照樣算數。',brdLoading:'正在讀取榜單…',brdPosted:n=>`已登記。你今天的名次：第${n}名`,brdCap:'你今天登記的路線已經夠多了。',
-  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`過橋${n}次`,brdJump:'不經橋樑渡過了河',brdClose:'關閉'},
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`過橋${n}次`,brdJump:'不經橋樑渡過了河',brdClose:'關閉',
+  brdYou:'你的路線',brdYouRow:'你',brdCountry:'國家／地區',brdNoCountry:'不顯示旗幟',brdAs:n=>`以「${n}」登記`,brdChange:'更改',brdKeep:'名字和旗幟會保存在這台裝置上，下次直接使用。'},
 ja:{brdBtn:'今日の番付',brdTitle:'今日の橋の番付',brdProv:'暫定：どの道のりも1736年の市街図と照らし合わせていますが、まだ再生による確認はしていません。',brdPostCta:'今日の番付に載せる',
   brdName:'お名前（任意）',brdNameNote:'お名前は全員に表示されます。空欄なら「旅人」として載ります。',brdPost:'道のりを登録する',brdEmpty:'今日はまだ番付に道のりがありません。',
   brdClosed:'番付はただいま閉じています。ここでの道のりはそのまま有効です。',brdLoading:'番付を取得中…',brdPosted:n=>`登録しました。今日の順位：${n}位`,brdCap:'今日はもう十分に登録しました。',
-  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`${n}回渡橋`,brdJump:'橋を使わずに川を越えました',brdClose:'閉じる'},
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`${n}回渡橋`,brdJump:'橋を使わずに川を越えました',brdClose:'閉じる',
+  brdYou:'あなたの道のり',brdYouRow:'あなた',brdCountry:'国・地域',brdNoCountry:'旗なし',brdAs:n=>`「${n}」として登録`,brdChange:'変更',brdKeep:'お名前と旗はこの端末に保存され、次回も使われます。'},
 ko:{brdBtn:'오늘의 榜',brdTitle:'오늘의 다리 榜',brdProv:'暫定: 모든 길은 1736년 地圖로 確認하지만, 아직 再生 檢證은 하지 않습니다.',brdPostCta:'오늘의 榜에 올리기',
   brdName:'이름 (選擇)',brdNameNote:'이름은 모두에게 보입니다. 비워 두면 나그네로 나옵니다.',brdPost:'내 길 登錄',brdEmpty:'오늘은 아직 榜에 오른 길이 없습니다.',
   brdClosed:'榜은 只今 닫혀 있습니다. 여기서의 길은 그대로 認定됩니다.',brdLoading:'榜을 불러오는 中…',brdPosted:n=>`登錄했습니다. 오늘 順位: ${n}位`,brdCap:'오늘은 充分히 登錄했습니다.',
-  brdWanderer:n=>`나그네 ${n}`,brdCross:n=>`${n}回 건넘`,brdJump:'다리 없이 江을 건넜습니다',brdClose:'닫기'}
+  brdWanderer:n=>`나그네 ${n}`,brdCross:n=>`${n}回 건넘`,brdJump:'다리 없이 江을 건넜습니다',brdClose:'닫기',
+  brdYou:'나의 길',brdYouRow:'나',brdCountry:'國家',brdNoCountry:'旗 없음',brdAs:n=>`登錄 이름: ${n}`,brdChange:'變更',brdKeep:'이름과 旗는 다음番을 위해 이 機器에 保存됩니다.'}
 };
 const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT,SEASI,BOARDI18N];
 const KB_TOUCH=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
@@ -3575,6 +3597,9 @@ await nextFrame();
 const counts=BR.map(()=>0);let total=0,broken=-1,allDone=false,solved=false;
 // for the board: bridge order (1-7) and time of this walk, frozen when all seven are crossed
 let walkSeq=[],walkT0=0,walkDone=null;
+// Did the walk cross the river without a bridge? Same check as the server (walk-spiel-server src/walk.js).
+const WALK_LANDS=['LS','NL','KL','KS','KS','KN','KN'];
+function walkJumped(seq){let at='KNSL';for(const ch of seq){const[a,b]=WALK_LANDS[+ch-1];let nx='';if(at.includes(a))nx+=b;if(at.includes(b))nx+=a;if(!nx)return true;at=nx;}return false;}
 const blist=$('blist');
 BR.forEach(b=>{const li=document.createElement('li');li.innerHTML=`<span class="num">${b.num}</span><span class="nm"><span class="bn"></span> <small></small></span><span class="ct">×0</span>`;blist.appendChild(li);b.li=li;});
 function renderList(){BR.forEach(b=>{b.li.querySelector('.bn').textContent=bShort(b);b.li.querySelector('small').textContent=bDir(b);});}
@@ -3595,8 +3620,8 @@ function crossed(b){if(solved)return; // the puzzle is solved: the tally stays a
   counts[b.i]++;total++;if(counts[b.i]===2&&broken<0&&!allDone)broken=b.i;
   const distinct=counts.filter(c=>c>0).length;
   if(!allDone){const now=performance.now();if(!walkSeq.length)walkT0=now;walkSeq.push(b.i+1);
-    if(distinct===7)walkDone={seq:walkSeq.join(''),duration_s:Math.round((now-walkT0)/1000),day:KBNET.localDay(),posted:false};}
-  if(distinct===7&&!allDone){KBNET.event('all7');if(total===7)KBNET.event('solved7');allDone=true;setTimeout(()=>setPanel(true),1200);if(total===7){solved=true;toast(t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);}
+    if(distinct===7){const seq=walkSeq.join('');walkDone={seq,crossings:seq.length,jumped:walkJumped(seq),duration_s:Math.round((now-walkT0)/1000),day:KBNET.localDay(),posted:false};}}
+  if(distinct===7&&!allDone){KBNET.event('all7');if(total===7)KBNET.event('solved7');allDone=true;setTimeout(()=>setPanel(true),1200);setTimeout(()=>BOARD.open(),1600);if(total===7){solved=true;toast(t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);}
   else toast(`<b>${b.num} · ${bName(b)}</b><br>${counts[b.i]===1?t('first'):t('nth')(counts[b.i])} · ${bDir(b)}`);
   updateHUD();}
 function trackBridges(){for(const b of BR){const l=bLocal(b,P.x,P.z);const inside=Math.abs(l.t)<b.L/2&&Math.abs(l.s)<b.W/2+0.6&&(P.feet===undefined||P.feet-deckY(b,clamp(l.t,-b.L/2,b.L/2))<2.5);
@@ -4105,7 +4130,8 @@ const ADV=(function(){
    for 5 minutes, and a quota answer closes it until 00:00 UTC (memory only, nothing stored).
    KBNET_BASE is the deployed server. Set it to '' to switch the server off: then the board button and the
    post link stay hidden and no request is ever made. For local testing: ?api=http://localhost:8787
-   Stored on the device: 'kb1736-player', a random ID, created only when the player first posts a walk. */
+   Stored on the device: 'kb1736-player', a random ID, created only when the player first posts a walk, and
+   'kb1736-passport' {name, country}, saved when a walk is posted, so the name is asked for only once. */
 const KBNET=(function(){
   const KBNET_BASE='https://walk-spiel-server.thinkpanda.workers.dev';
   let base=KBNET_BASE;
@@ -4113,7 +4139,7 @@ const KBNET=(function(){
   let offUntil=0,memId=null;const queue=[],sent=new Set();let flushT=0;
   const enabled=()=>!!base;
   const up=()=>enabled()&&Date.now()>=offUntil;
-  const nextUtcMidnight=()=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1);};
+  const nextUtcMidnight=()=>{const d=new Date(Date.now());return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1);};
   const pad=n=>String(n).padStart(2,'0');
   function localDay(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
   function playerId(){try{let v=localStorage.getItem('kb1736-player');if(!v){v=crypto.randomUUID();localStorage.setItem('kb1736-player',v);}return v;}
@@ -4138,38 +4164,73 @@ const KBNET=(function(){
   window.addEventListener('pagehide',()=>flush(true));
   return{enabled,up,localDay,event,
     board:day=>call('/board?day='+encodeURIComponent(day||localDay())),
-    post:(w,name)=>{if(!up())return Promise.resolve(null);const id=playerId();if(!id)return Promise.resolve(null);
-      const b={player_id:id,day:w.day,seq:w.seq,duration_s:w.duration_s};if(name)b.name=name;return call('/result',b);}};
+    post:(w,name,country)=>{if(!up())return Promise.resolve(null);const id=playerId();if(!id)return Promise.resolve(null);
+      const b={player_id:id,day:w.day,seq:w.seq,duration_s:w.duration_s};if(name)b.name=name;if(country)b.country=country;return call('/result',b);}};
 })();
 KBNET.event('load');
 const BOARD=(function(){
-  const dlg=$('board'),list=$('brdList'),msgEl=$('brdMsg');let state='idle',entries=[],msg='',busy=false;
+  const dlg=$('board'),list=$('brdList'),msgEl=$('brdMsg'),sel=$('brdCountry'),nameIn=$('brdName');
+  let state='idle',entries=[],msg='',busy=false,hint='',editing=false,form={name:'',country:''},selLang='';
   if(KBNET.enabled())$('brdOpen').hidden=false;
+  const FLAGS=new Set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ')); // flags/xx.svg: flag-icons 7.6.0, MIT
+  // The passport file, so far: the name and flag the player last posted with.
+  const PASS={get(){try{const v=JSON.parse(localStorage.getItem('kb1736-passport')||'null')||{};
+      return{name:typeof v.name==='string'?v.name.slice(0,20):'',country:FLAGS.has(v.country)?v.country:''};}catch(_){return{name:'',country:''};}},
+    set(p){try{localStorage.setItem('kb1736-passport',JSON.stringify({name:p.name,country:p.country}));}catch(_){}}};
   const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  function render(){$('brdHead').textContent=t('brdTitle');$('brdX').setAttribute('aria-label',t('brdClose'));$('brdProv').textContent=t('brdProv');
-    $('brdName').placeholder=t('brdName');$('brdName').setAttribute('aria-label',t('brdName'));$('brdPost').textContent=t('brdPost');$('brdNote').textContent=t('brdNameNote');
-    const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up());$('brdForm').hidden=!canPost;$('brdNote').hidden=!canPost;$('brdPost').disabled=busy;
-    msgEl.textContent=msg||(state==='loading'?t('brdLoading'):state==='closed'?t('brdClosed'):state==='ok'&&!entries.length?t('brdEmpty'):'');
-    list.innerHTML='';
-    for(const e of entries){const li=document.createElement('li');
-      const cell=(c,txt)=>{const s=document.createElement('span');s.className=c;s.textContent=txt;li.appendChild(s);return s;};
-      cell('r',e.rank);cell('n',e.name||t('brdWanderer')(e.wanderer));
-      const c=cell('c',t('brdCross')(e.crossings)+(e.jumped?' ✈':''));if(e.jumped)c.title=t('brdJump');
-      cell('d',mmss(e.duration_s));list.appendChild(li);}}
-  async function load(){state='loading';render();const r=await KBNET.board(walkDone?walkDone.day:undefined);
-    if(r&&r.status===200&&r.body&&Array.isArray(r.body.entries)){state='ok';entries=r.body.entries;}else{state='closed';entries=[];}render();}
-  function open(){msg='';dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}KBNET.event('board_view');load();}
+  let names=null;const cname=c=>{try{names=names&&names.lang===LANG?names:{lang:LANG,dn:new Intl.DisplayNames([LANG],{type:'region'})};return names.dn.of(c)||c;}catch(_){return c;}};
+  function flag(c){const i=document.createElement('img');i.className='flag';i.src='flags/'+c.toLowerCase()+'.svg';i.alt=i.title=cname(c);i.loading='lazy';i.width=20;i.height=15;return i;}
+  function fillCountries(){if(selLang===LANG)return;selLang=LANG;sel.innerHTML='';const o0=document.createElement('option');o0.value='';o0.textContent=t('brdNoCountry');sel.appendChild(o0);
+    for(const[c,n]of[...FLAGS].map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1],LANG))){const o=document.createElement('option');o.value=c;o.textContent=n;sel.appendChild(o);}}
+  function row(e,me){const li=document.createElement('li');if(me)li.className='me';
+    const cell=(c,txt)=>{const s=document.createElement('span');s.className=c;s.textContent=txt;li.appendChild(s);return s;};
+    cell('r',e.rank||'');const n=cell('n','');if(e.country&&FLAGS.has(e.country))n.appendChild(flag(e.country));
+    n.appendChild(document.createTextNode(e.name||(e.wanderer?t('brdWanderer')(e.wanderer):t('brdYouRow'))));
+    const c=cell('c',t('brdCross')(e.crossings)+(e.jumped?' ✈':''));if(e.jumped)c.title=t('brdJump');
+    cell('d',mmss(e.duration_s));return li;}
+  function render(){$('brdHead').textContent=t('brdTitle');$('brdX').setAttribute('aria-label',t('brdClose'));$('brdProv').textContent=t('brdProv');$('brdProv').hidden=state!=='ok';
+    nameIn.placeholder=t('brdName');nameIn.setAttribute('aria-label',t('brdName'));$('brdPost').textContent=t('brdPost');$('brdChange').textContent=t('brdChange');
+    fillCountries();sel.setAttribute('aria-label',t('brdCountry'));sel.value=form.country;$('brdFlag').hidden=!form.country;if(form.country){$('brdFlag').src='flags/'+form.country.toLowerCase()+'.svg';$('brdFlag').title=cname(form.country);}
+    // the player's own result, shown even when the server is down
+    const you=$('brdYou');you.hidden=!walkDone;
+    if(walkDone){you.innerHTML='';const b=document.createElement('b');b.textContent=t('brdYou');you.append(b,' · '+t('brdCross')(walkDone.crossings)+' · '+mmss(walkDone.duration_s)+(walkDone.jumped?' · ✈ '+t('brdJump'):''));}
+    const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up()),pass=PASS.get(),asked=!pass.name||editing;
+    $('brdForm').hidden=!canPost;$('brdNote').hidden=!canPost;$('brdPost').disabled=busy;
+    $('brdFields').hidden=!asked;$('brdAs').hidden=asked;
+    if(!asked){const a=$('brdAsTxt');a.textContent='';if(pass.country&&form.country===pass.country)a.appendChild(flag(pass.country));a.appendChild(document.createTextNode(t('brdAs')(pass.name)));}
+    $('brdNote').textContent=t('brdNameNote')+' '+t('brdKeep');
+    msgEl.textContent=msg||(state==='loading'?t('brdLoading'):state==='closed'?t('brdClosed'):state==='ok'&&!entries.length&&!walkDone?t('brdEmpty'):'');
+    list.innerHTML='';if(state!=='ok')return;
+    const own=walkDone&&walkDone.own;let shown=false;
+    for(const e of entries){const me=!!(own&&e.id===own.id);shown=shown||me;list.appendChild(row(e,me));}
+    let mine=null;
+    if(own&&!shown&&own.rank)mine={...own};
+    else if(walkDone&&!walkDone.posted){ // where this walk would stand: fewest crossings, then time; ties go after earlier posts
+      mine={crossings:walkDone.crossings,jumped:walkDone.jumped,duration_s:walkDone.duration_s,name:asked?nameIn.value.trim():pass.name,country:form.country};
+      const at=entries.filter(e=>e.crossings<mine.crossings||(e.crossings===mine.crossings&&e.duration_s<=mine.duration_s)).length;
+      if(at<entries.length){list.insertBefore(row(mine,true),list.children[at]);mine=null;}}
+    if(mine){if(entries.length){const g=document.createElement('li');g.className='gap';g.textContent='⋯';list.appendChild(g);}list.appendChild(row(mine,true));}}
+  async function load(){if(!KBNET.enabled()){state='off';render();return;}state='loading';render();const r=await KBNET.board(walkDone?walkDone.day:undefined);
+    if(r&&r.status===200&&r.body&&Array.isArray(r.body.entries)){state='ok';entries=r.body.entries;
+      if(FLAGS.has(r.body.country_hint)){hint=r.body.country_hint;if(!form.country&&!PASS.get().country)form.country=hint;}}
+    else{state='closed';entries=[];}render();}
+  function open(){msg='';editing=false;const pass=PASS.get();form={name:pass.name,country:pass.country||hint};nameIn.value=pass.name;
+    dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}KBNET.event('board_view');load();}
   function close(){dlg.hidden=true;}
-  async function post(){if(!walkDone||walkDone.posted||busy)return;busy=true;render();
-    const r=await KBNET.post(walkDone,$('brdName').value.trim());busy=false;
-    if(r&&r.status===201){walkDone.posted=true;KBNET.event('result_posted');msg=r.body&&r.body.rank?t('brdPosted')(r.body.rank):'';updateHUD();}
-    else if(r&&r.status===429){walkDone.posted=true;msg=t('brdCap');updateHUD();}
+  async function post(){if(!walkDone||walkDone.posted||busy)return;const w=walkDone,pass=PASS.get(),asked=!pass.name||editing;
+    const name=asked?nameIn.value.trim():pass.name,country=form.country;busy=true;render();
+    const r=await KBNET.post(w,name,country);busy=false;
+    if(r&&r.status===201){w.posted=true;w.own=r.body;editing=false;PASS.set({name,country});KBNET.event('result_posted');msg=r.body&&r.body.rank?t('brdPosted')(r.body.rank):'';updateHUD();}
+    else if(r&&r.status===429){w.posted=true;msg=t('brdCap');updateHUD();}
     else{msg=t('brdClosed');}
-    await load();}
+    await load();const me=list.querySelector('li.me');if(me&&w.posted)me.scrollIntoView({block:'nearest'});}
   $('brdOpen').addEventListener('click',()=>{setPanel(false);open();});
   $('brdX').addEventListener('click',close);
   $('brdPost').addEventListener('click',post);
-  $('brdName').addEventListener('keydown',e=>{if(e.key==='Enter')post();}); // the walking keys already ignore text fields
+  $('brdChange').addEventListener('click',()=>{editing=true;nameIn.value=PASS.get().name;render();nameIn.focus();});
+  sel.addEventListener('change',()=>{form.country=sel.value;render();});
+  nameIn.addEventListener('input',()=>{if(state==='ok')render();});
+  nameIn.addEventListener('keydown',e=>{if(e.key==='Enter')post();}); // the walking keys already ignore text fields
   $('euler').addEventListener('click',e=>{if(e.target.closest('[data-board-post]')){e.preventDefault();setPanel(false);open();}});
   window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!dlg.hidden)close();});
   LANG_HOOKS.push(()=>{if(!dlg.hidden)render();});

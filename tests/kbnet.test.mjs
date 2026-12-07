@@ -132,3 +132,22 @@ test('board asks for the given day', async () => {
   assert.equal(r.status, 200);
   assert.equal(calls[0].url, 'https://api.test/board?day=2026-12-05');
 });
+
+test('posting sends the chosen country, and none when there is none', async () => {
+  const { KBNET, calls } = load({ fetchImpl: () => json(201, { id: 1, rank: 1 }) });
+  await KBNET.post(walk, 'Anna', 'PL');
+  assert.equal(calls[0].body.country, 'PL');
+  await KBNET.post(walk, 'Anna', '');
+  assert.equal('country' in calls[1].body, false);
+});
+
+// The end screen's offline jump check must agree with the server's (walk-spiel-server src/walk.js).
+test('walkJumped matches the server on known walks', () => {
+  const a = html.indexOf("const WALK_LANDS="), b = html.indexOf('\n', html.indexOf('function walkJumped', a));
+  const walkJumped = new Function(`${html.slice(a, b)}\nreturn walkJumped;`)();
+  assert.equal(walkJumped('674532641'), false); // 9 crossings on foot
+  assert.equal(walkJumped('67453261'), true);
+  assert.equal(walkJumped('1234567'), true); // all seven in seven always needs a jump
+  assert.equal(walkJumped('16'), true);
+  assert.equal(walkJumped('5214763'), true);
+});
