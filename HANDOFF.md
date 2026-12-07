@@ -69,7 +69,8 @@ Line numbers are for `index.htm` v76 and will drift. The main script has its own
 
 ## 4. Data and state
 
-- **localStorage:** one key, `kb1736-lang` (language code). Nothing else is stored. No cookies.
+- **localStorage:** `kb1736-lang` (language), `kb1736-time` and `kb1736-landing` (settings), `kb1736-player` (random ID, made on the first post), `kb1736-passport` (`{name, country}` from the last post, so the end screen asks for a name only once). No cookies.
+- **Flags:** `flags/xx.svg`, flag-icons 7.6.0 (MIT, see `flags/LICENSE`), the same 250 codes as the server's `src/countries.js`. Loaded only when shown.
 - **Coordinates:** 1 unit = 1 m. +x east, +z south, +y up. North is −z.
 - **Districts** (`region(x,z)`): `K` Kneiphof, `N` Altstadt & Löbenicht (north bank), `S` Vorstadt (south bank), `L` Lomse.
 - **Bridges** (`BR`, index 0–6 = I–VII), each with a KBI directorate:
