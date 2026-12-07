@@ -151,3 +151,32 @@ test('walkJumped matches the server on known walks', () => {
   assert.equal(walkJumped('16'), true);
   assert.equal(walkJumped('5214763'), true);
 });
+
+test('a blocked /events request pauses only events: the board still loads and posting still works', async () => {
+  const { KBNET, calls } = load({
+    fetchImpl: (url) => {
+      if (url.endsWith('/events')) throw new TypeError('Failed to fetch'); // e.g. an ad blocker
+      if (url.includes('/board')) return json(200, { day: '2026-12-07', entries: [] });
+      return json(201, { id: 1, rank: 1 });
+    },
+  });
+  KBNET.event('load');
+  await wait(80); // the batch is sent and fails
+  assert.equal(calls.filter((c) => c.url.endsWith('/events')).length, 1);
+  assert.equal(KBNET.up(), true);
+  assert.equal(KBNET.up('result'), true);
+  assert.equal(KBNET.up('events'), false);
+  assert.equal((await KBNET.board()).status, 200);
+  assert.equal((await KBNET.post(walk, 'Anna')).status, 201);
+  KBNET.event('begin');
+  await wait(80);
+  assert.equal(calls.filter((c) => c.url.endsWith('/events')).length, 1, 'no more events while paused');
+});
+
+test('a failed /board pauses the board, not posting', async () => {
+  const { KBNET } = load({ fetchImpl: (url) => (url.includes('/board') ? json(500, { error: 'unavailable', quota: false }) : json(201, { id: 1, rank: 1 })) });
+  assert.equal(await KBNET.board(), null);
+  assert.equal(KBNET.up('board'), false);
+  assert.equal(KBNET.up('result'), true);
+  assert.equal((await KBNET.post(walk)).status, 201);
+});
