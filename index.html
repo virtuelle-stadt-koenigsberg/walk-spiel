@@ -4126,8 +4126,9 @@ const ADV=(function(){
   return{render,open,close,tick,drawStars,setDate(s){ADVENT_NOW=()=>new Date(s);greeted=false;seen.clear();render();}};
 })();
 /* ---------------- Server: today's board and event counters (walk-spiel-server) ----------------
-   The game never depends on the server. Every call has a 4 s timeout; any failure closes the board
-   for 5 minutes, and a quota answer closes it until 00:00 UTC (memory only, nothing stored).
+   The game never depends on the server. Every call has a 4 s timeout. A failure pauses only the endpoint
+   that failed (/board, /result or /events) for 5 minutes, and a quota answer until 00:00 UTC (memory only,
+   nothing stored), so a blocked /events request never closes the board.
    KBNET_BASE is the deployed server. Set it to '' to switch the server off: then the board button and the
    post link stay hidden and no request is ever made. For local testing: ?api=http://localhost:8787
    Stored on the device: 'kb1736-player', a random ID, created only when the player first posts a walk, and
@@ -4136,9 +4137,10 @@ const KBNET=(function(){
   const KBNET_BASE='https://walk-spiel-server.thinkpanda.workers.dev';
   let base=KBNET_BASE;
   try{const q=new URLSearchParams(location.search).get('api');if(q&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q))base=q;}catch(_){}
-  let offUntil=0,memId=null;const queue=[],sent=new Set();let flushT=0;
+  const offUntil={};let memId=null;const queue=[],sent=new Set();let flushT=0; // paused until, per endpoint
   const enabled=()=>!!base;
-  const up=()=>enabled()&&Date.now()>=offUntil;
+  const ok=k=>Date.now()>=(offUntil[k]||0);
+  const up=k=>enabled()&&(k?ok(k):ok('board')&&ok('result')); // no argument: the board and posting
   const nextUtcMidnight=()=>{const d=new Date(Date.now());return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1);};
   const pad=n=>String(n).padStart(2,'0');
   function localDay(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -4146,25 +4148,25 @@ const KBNET=(function(){
     catch(_){try{return memId||(memId=crypto.randomUUID());}catch(__){return null;}}}
   // returns {status, body} or null when the server is unavailable
   async function call(path,body,keepalive){
-    if(!up())return null;
+    const k=path.slice(1).split('?')[0];if(!up(k))return null;
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4000);
     try{
       const r=await fetch(base+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'text/plain'}:undefined,body:body?JSON.stringify(body):undefined,
         credentials:'omit',signal:ac.signal,keepalive:!!keepalive});
       let j=null;if(r.status!==204){try{j=await r.json();}catch(_){}}
-      if(r.status>=500){offUntil=j&&j.quota?nextUtcMidnight():Date.now()+300000;return null;}
-      if(r.status===429&&!(j&&j.error==='cap')){offUntil=nextUtcMidnight();return null;} // the free plan's daily request limit
+      if(r.status>=500){offUntil[k]=j&&j.quota?nextUtcMidnight():Date.now()+300000;return null;}
+      if(r.status===429&&!(j&&j.error==='cap')){offUntil[k]=nextUtcMidnight();return null;} // the free plan's daily request limit
       return{status:r.status,body:j};
-    }catch(_){offUntil=Date.now()+300000;return null;}
+    }catch(_){offUntil[k]=Date.now()+300000;return null;}
     finally{clearTimeout(tm);}}
   // event counters: each name at most once a session, sent in one batch at most every 60 s
-  function flush(keepalive){clearTimeout(flushT);flushT=0;if(!queue.length||!up())return;
+  function flush(keepalive){clearTimeout(flushT);flushT=0;if(!queue.length||!up('events'))return;
     const evs=queue.splice(0,20).map(name=>({name,lang:LANG,tier:PHONE?'phone':'rich'}));call('/events',{events:evs},keepalive);}
   function event(name){if(!enabled()||sent.has(name))return;sent.add(name);queue.push(name);if(!flushT)flushT=setTimeout(flush,name==='load'?5000:60000);}
   window.addEventListener('pagehide',()=>flush(true));
   return{enabled,up,localDay,event,
     board:day=>call('/board?day='+encodeURIComponent(day||localDay())),
-    post:(w,name,country)=>{if(!up())return Promise.resolve(null);const id=playerId();if(!id)return Promise.resolve(null);
+    post:(w,name,country)=>{if(!up('result'))return Promise.resolve(null);const id=playerId();if(!id)return Promise.resolve(null);
       const b={player_id:id,day:w.day,seq:w.seq,duration_s:w.duration_s};if(name)b.name=name;if(country)b.country=country;return call('/result',b);}};
 })();
 KBNET.event('load');
@@ -4194,7 +4196,7 @@ const BOARD=(function(){
     // the player's own result, shown even when the server is down
     const you=$('brdYou');you.hidden=!walkDone;
     if(walkDone){you.innerHTML='';const b=document.createElement('b');b.textContent=t('brdYou');you.append(b,' · '+t('brdCross')(walkDone.crossings)+' · '+mmss(walkDone.duration_s)+(walkDone.jumped?' · ✈ '+t('brdJump'):''));}
-    const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up()),pass=PASS.get(),asked=!pass.name||editing;
+    const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up('result')),pass=PASS.get(),asked=!pass.name||editing;
     $('brdForm').hidden=!canPost;$('brdNote').hidden=!canPost;$('brdPost').disabled=busy;
     $('brdFields').hidden=!asked;$('brdAs').hidden=asked;
     if(!asked){const a=$('brdAsTxt');a.textContent='';if(pass.country&&form.country===pass.country)a.appendChild(flag(pass.country));a.appendChild(document.createTextNode(t('brdAs')(pass.name)));}
