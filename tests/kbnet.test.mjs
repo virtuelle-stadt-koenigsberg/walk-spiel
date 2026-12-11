@@ -13,9 +13,11 @@ const SRC = html.slice(start, end);
 
 // Builds a fresh KBNET with stubbed browser globals. `base` overrides KBNET_BASE.
 function load({ base = 'https://api.test', search = '', fetchImpl, storage = new Map(), now = () => Date.now() } = {}) {
-  const calls = [];
+  const calls = [], replaced = [];
   const env = {
-    location: { search },
+    location: { search, href: 'https://1736.koenigsberg.city/' + search, pathname: '/', hash: '' },
+    URL,
+    history: { state: null, replaceState: (st, t, u) => replaced.push(u) },
     localStorage: { getItem: (k) => (storage.has(k) ? storage.get(k) : null), setItem: (k, v) => storage.set(k, String(v)) },
     crypto: { randomUUID: () => '12345678-1234-4123-8123-123456789abc' },
     window: { addEventListener() {} },
@@ -33,7 +35,7 @@ function load({ base = 'https://api.test', search = '', fetchImpl, storage = new
   };
   const src = SRC.replace(/const KBNET_BASE='[^']*';/, `const KBNET_BASE=${JSON.stringify(base)};`);
   const KBNET = new Function(...Object.keys(env), `${src}\nreturn KBNET;`)(...Object.values(env));
-  return { KBNET, calls, storage };
+  return { KBNET, calls, storage, replaced };
 }
 const json = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), { status });
 const walk = { seq: '674532641', duration_s: 300, day: '2026-12-06', posted: false };
@@ -179,4 +181,23 @@ test('a failed /board pauses the board, not posting', async () => {
   assert.equal(KBNET.up('board'), false);
   assert.equal(KBNET.up('result'), true);
   assert.equal((await KBNET.post(walk)).status, 201);
+});
+
+test('?ref= goes with every event of the visit, is never stored, and leaves the address', async () => {
+  const { KBNET, calls, storage, replaced } = load({ search: '?ref=ig-20261213-door13&xmas=1' });
+  KBNET.event('load');
+  KBNET.event('card_shared');
+  await wait(80);
+  assert.deepEqual(calls[0].body.events.map((e) => e.ref), ['ig-20261213-door13', 'ig-20261213-door13']);
+  assert.equal(storage.size, 0);
+  assert.deepEqual(replaced, ['/?xmas=1']);
+});
+
+test('a malformed ?ref= is dropped, and events go without one', async () => {
+  for (const bad of ['?ref=Hello%20World', '?ref=' + 'a'.repeat(41), '?ref=<script>']) {
+    const { KBNET, calls } = load({ search: bad });
+    KBNET.event('load');
+    await wait(80);
+    assert.equal('ref' in calls[0].body.events[0], false, bad);
+  }
 });

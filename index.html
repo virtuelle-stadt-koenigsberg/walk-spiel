@@ -303,6 +303,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 #board img.flag{width:20px;height:15px;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 #brdYou{font-size:15px;margin:6px 0 2px;color:var(--ink)}
 #brdYou b{font-family:var(--display);color:var(--prussian)}
+#brdShareRow{margin:4px 0 6px}#brdShare{background:var(--prussian);color:var(--parchment);border:0;border-radius:2px;padding:6px 14px;font-size:13px}
 #brdFields{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
 #brdFields .cty{display:flex;align-items:center;flex:1 1 140px;min-width:0}
 #brdCountry{flex:1;min-width:0;font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--gold-deep);border-radius:2px;background:#fffaf0;color:var(--ink)}
@@ -379,7 +380,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
   <div id="advListV"><p id="advIntro"></p><ol id="advGrid"></ol></div>
   <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
 <div id="board" hidden role="dialog" aria-labelledby="brdHead"><div class="who"><b id="brdHead"></b><button id="brdX" type="button">×</button></div>
-  <p id="brdYou" hidden></p><p id="brdProv"></p>
+  <p id="brdYou" hidden></p><div id="brdShareRow" hidden><button id="brdShare" type="button"></button></div><p id="brdProv"></p>
   <div id="brdForm" hidden><div id="brdAs" hidden><span id="brdAsTxt"></span><button id="brdChange" type="button"></button></div>
     <div id="brdFields"><input id="brdName" type="text" maxlength="20" autocomplete="off" spellcheck="false"><span class="cty"><img id="brdFlag" class="flag" alt="" hidden><select id="brdCountry"></select></span></div>
     <button id="brdPost" type="button"></button></div><p id="brdNote" hidden></p>
@@ -1385,42 +1386,42 @@ const BOARDI18N={
 en:{brdBtn:'Today’s board',brdTitle:'Today’s bridge board',brdProv:'Provisional: each walk is checked against the map of 1736, but not yet replayed.',brdPostCta:'Post to today’s board',
   brdName:'Your name (optional)',brdNameNote:'Your name is shown to everyone. Leave it empty to appear as a Wanderer.',brdPost:'Post my walk',brdEmpty:'No walks on the board yet today.',
   brdClosed:'The board is closed for now. Your walk still counts here.',brdLoading:'Fetching the board…',brdPosted:n=>`Posted. Your place today: ${n}`,brdCap:'You have posted enough walks for today.',
-  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} crossings`,brdJump:'Crossed the river without a bridge',brdClose:'Close',
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} crossings`,brdJump:'Crossed the river without a bridge',cardShare:'Copy my card',cardShare_t:'Share my card',cardCopied:'Card copied. Paste it anywhere.',cardFail:'Couldn’t copy the card here.',cardAsk:'Can you cross each bridge exactly once?',brdClose:'Close',
   brdYou:'Your walk',brdYouRow:'You',brdCountry:'Country',brdNoCountry:'No flag',brdAs:n=>`Posting as ${n}`,brdChange:'Change',brdKeep:'Your name and flag are kept on this device for next time.'},
 de:{brdBtn:'Tagestafel',brdTitle:'Die Brückentafel von heute',brdProv:'Vorläufig: Jeder Weg wird mit dem Stadtplan von 1736 geprüft, aber noch nicht nachgespielt.',brdPostCta:'Auf die Tagestafel setzen',
   brdName:'Ihr Name (freiwillig)',brdNameNote:'Ihr Name ist für alle sichtbar. Lassen Sie das Feld leer, um als Wanderer zu erscheinen.',brdPost:'Meinen Weg eintragen',brdEmpty:'Heute steht noch kein Weg auf der Tafel.',
   brdClosed:'Die Tafel ist gerade geschlossen. Ihr Weg zählt hier trotzdem.',brdLoading:'Die Tafel wird geholt…',brdPosted:n=>`Eingetragen. Ihr Platz heute: ${n}`,brdCap:'Für heute haben Sie genug Wege eingetragen.',
-  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} Überquerungen`,brdJump:'Ohne Brücke über den Fluss gelangt',brdClose:'Schließen',
+  brdWanderer:n=>`Wanderer ${n}`,brdCross:n=>`${n} Überquerungen`,brdJump:'Ohne Brücke über den Fluss gelangt',cardShare:'Meine Karte kopieren',cardShare_t:'Meine Karte teilen',cardCopied:'Karte kopiert. Fügen Sie sie ein, wo Sie mögen.',cardFail:'Die Karte ließ sich hier nicht kopieren.',cardAsk:'Schaffen Sie jede Brücke genau einmal?',brdClose:'Schließen',
   brdYou:'Ihr Weg',brdYouRow:'Sie',brdCountry:'Land',brdNoCountry:'Keine Flagge',brdAs:n=>`Eintrag als ${n}`,brdChange:'Ändern',brdKeep:'Name und Flagge bleiben für das nächste Mal auf diesem Gerät gespeichert.'},
 fr:{brdBtn:'Tableau du jour',brdTitle:'Le tableau des ponts du jour',brdProv:'Provisoire : chaque promenade est vérifiée sur le plan de 1736, mais pas encore rejouée.',brdPostCta:'Inscrire au tableau du jour',
   brdName:'Votre nom (facultatif)',brdNameNote:'Votre nom est visible de tous. Laissez le champ vide pour apparaître comme Promeneur.',brdPost:'Inscrire ma promenade',brdEmpty:'Aucune promenade au tableau aujourd’hui.',
   brdClosed:'Le tableau est fermé pour le moment. Votre promenade compte quand même ici.',brdLoading:'Chargement du tableau…',brdPosted:n=>`Inscrit. Votre place aujourd’hui : ${n}`,brdCap:'Vous avez inscrit assez de promenades pour aujourd’hui.',
-  brdWanderer:n=>`Promeneur ${n}`,brdCross:n=>`${n} traversées`,brdJump:'A franchi le fleuve sans pont',brdClose:'Fermer',
+  brdWanderer:n=>`Promeneur ${n}`,brdCross:n=>`${n} traversées`,brdJump:'A franchi le fleuve sans pont',cardShare:'Copier ma carte',cardShare_t:'Partager ma carte',cardCopied:'Carte copiée. Collez-la où vous voulez.',cardFail:'Impossible de copier la carte ici.',cardAsk:'Saurez-vous franchir chaque pont une seule fois ?',brdClose:'Fermer',
   brdYou:'Votre promenade',brdYouRow:'Vous',brdCountry:'Pays',brdNoCountry:'Sans drapeau',brdAs:n=>`Inscription au nom de ${n}`,brdChange:'Modifier',brdKeep:'Votre nom et votre drapeau restent enregistrés sur cet appareil pour la prochaine fois.'},
 pl:{brdBtn:'Tablica dnia',brdTitle:'Dzisiejsza tablica mostów',brdProv:'Wstępnie: każdy spacer jest sprawdzany z planem miasta z 1736 roku, ale jeszcze nie odtwarzany.',brdPostCta:'Wpisz na dzisiejszą tablicę',
   brdName:'Twoje imię (opcjonalnie)',brdNameNote:'Twoje imię zobaczą wszyscy. Zostaw puste, aby pojawić się jako Wędrowiec.',brdPost:'Wpisz mój spacer',brdEmpty:'Dziś na tablicy nie ma jeszcze żadnego spaceru.',
   brdClosed:'Tablica jest teraz zamknięta. Twój spacer i tak się tu liczy.',brdLoading:'Pobieranie tablicy…',brdPosted:n=>`Wpisano. Twoje miejsce dziś: ${n}`,brdCap:'Na dziś wpisano już wystarczająco wiele spacerów.',
-  brdWanderer:n=>`Wędrowiec ${n}`,brdCross:n=>`przejścia: ${n}`,brdJump:'Przeprawa przez rzekę bez mostu',brdClose:'Zamknij',
+  brdWanderer:n=>`Wędrowiec ${n}`,brdCross:n=>`przejścia: ${n}`,brdJump:'Przeprawa przez rzekę bez mostu',cardShare:'Skopiuj moją kartę',cardShare_t:'Udostępnij moją kartę',cardCopied:'Karta skopiowana. Wklej ją, gdzie chcesz.',cardFail:'Nie udało się tu skopiować karty.',cardAsk:'Czy przejdziesz każdy most dokładnie raz?',brdClose:'Zamknij',
   brdYou:'Twój spacer',brdYouRow:'Ty',brdCountry:'Kraj',brdNoCountry:'Bez flagi',brdAs:n=>`Wpis jako ${n}`,brdChange:'Zmień',brdKeep:'Imię i flaga zostaną zapamiętane na tym urządzeniu na następny raz.'},
 ru:{brdBtn:'Доска дня',brdTitle:'Сегодняшняя доска мостов',brdProv:'Предварительно: каждая прогулка сверяется с планом города 1736 года, но пока не воспроизводится.',brdPostCta:'Записать на доску дня',
   brdName:'Ваше имя (необязательно)',brdNameNote:'Ваше имя увидят все. Оставьте поле пустым, чтобы появиться как Странник.',brdPost:'Записать мою прогулку',brdEmpty:'Сегодня на доске пока нет прогулок.',
   brdClosed:'Доска сейчас закрыта. Ваша прогулка всё равно засчитана здесь.',brdLoading:'Загрузка доски…',brdPosted:n=>`Записано. Ваше место сегодня: ${n}`,brdCap:'На сегодня вы записали достаточно прогулок.',
-  brdWanderer:n=>`Странник ${n}`,brdCross:n=>`переходов: ${n}`,brdJump:'Перебрался через реку без моста',brdClose:'Закрыть',
+  brdWanderer:n=>`Странник ${n}`,brdCross:n=>`переходов: ${n}`,brdJump:'Перебрался через реку без моста',cardShare:'Скопировать мою карточку',cardShare_t:'Поделиться карточкой',cardCopied:'Карточка скопирована. Вставьте её куда угодно.',cardFail:'Здесь не удалось скопировать карточку.',cardAsk:'Сможете пройти каждый мост ровно один раз?',brdClose:'Закрыть',
   brdYou:'Ваша прогулка',brdYouRow:'Вы',brdCountry:'Страна',brdNoCountry:'Без флага',brdAs:n=>`Запись от имени ${n}`,brdChange:'Изменить',brdKeep:'Имя и флаг сохранятся на этом устройстве до следующего раза.'},
 'zh-Hant':{brdBtn:'今日榜',brdTitle:'今日過橋榜',brdProv:'暫定：每段路線都已對照1736年的城市地圖檢查，但尚未重播驗證。',brdPostCta:'登上今日榜',
   brdName:'你的名字（可不填）',brdNameNote:'名字會公開給所有人看。不填就以「旅人」身分出現。',brdPost:'登記我的路線',brdEmpty:'今天榜上還沒有路線。',
   brdClosed:'榜單暫時關閉。你的路線在這裡照樣算數。',brdLoading:'正在讀取榜單…',brdPosted:n=>`已登記。你今天的名次：第${n}名`,brdCap:'你今天登記的路線已經夠多了。',
-  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`過橋${n}次`,brdJump:'不經橋樑渡過了河',brdClose:'關閉',
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`過橋${n}次`,brdJump:'不經橋樑渡過了河',cardShare:'複製我的卡片',cardShare_t:'分享我的卡片',cardCopied:'卡片已複製，可以貼到任何地方。',cardFail:'這裡無法複製卡片。',cardAsk:'你能每座橋都只走一次嗎？',brdClose:'關閉',
   brdYou:'你的路線',brdYouRow:'你',brdCountry:'國家／地區',brdNoCountry:'不顯示旗幟',brdAs:n=>`以「${n}」登記`,brdChange:'更改',brdKeep:'名字和旗幟會保存在這台裝置上，下次直接使用。'},
 ja:{brdBtn:'今日の番付',brdTitle:'今日の橋の番付',brdProv:'暫定：どの道のりも1736年の市街図と照らし合わせていますが、まだ再生による確認はしていません。',brdPostCta:'今日の番付に載せる',
   brdName:'お名前（任意）',brdNameNote:'お名前は全員に表示されます。空欄なら「旅人」として載ります。',brdPost:'道のりを登録する',brdEmpty:'今日はまだ番付に道のりがありません。',
   brdClosed:'番付はただいま閉じています。ここでの道のりはそのまま有効です。',brdLoading:'番付を取得中…',brdPosted:n=>`登録しました。今日の順位：${n}位`,brdCap:'今日はもう十分に登録しました。',
-  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`${n}回渡橋`,brdJump:'橋を使わずに川を越えました',brdClose:'閉じる',
+  brdWanderer:n=>`旅人 ${n}`,brdCross:n=>`${n}回渡橋`,brdJump:'橋を使わずに川を越えました',cardShare:'カードをコピー',cardShare_t:'カードを共有',cardCopied:'カードをコピーしました。どこにでも貼り付けられます。',cardFail:'ここではカードをコピーできませんでした。',cardAsk:'どの橋もちょうど一度ずつ渡れますか？',brdClose:'閉じる',
   brdYou:'あなたの道のり',brdYouRow:'あなた',brdCountry:'国・地域',brdNoCountry:'旗なし',brdAs:n=>`「${n}」として登録`,brdChange:'変更',brdKeep:'お名前と旗はこの端末に保存され、次回も使われます。'},
 ko:{brdBtn:'오늘의 榜',brdTitle:'오늘의 다리 榜',brdProv:'暫定: 모든 길은 1736년 地圖로 確認하지만, 아직 再生 檢證은 하지 않습니다.',brdPostCta:'오늘의 榜에 올리기',
   brdName:'이름 (選擇)',brdNameNote:'이름은 모두에게 보입니다. 비워 두면 나그네로 나옵니다.',brdPost:'내 길 登錄',brdEmpty:'오늘은 아직 榜에 오른 길이 없습니다.',
   brdClosed:'榜은 只今 닫혀 있습니다. 여기서의 길은 그대로 認定됩니다.',brdLoading:'榜을 불러오는 中…',brdPosted:n=>`登錄했습니다. 오늘 順位: ${n}位`,brdCap:'오늘은 充分히 登錄했습니다.',
-  brdWanderer:n=>`나그네 ${n}`,brdCross:n=>`${n}回 건넘`,brdJump:'다리 없이 江을 건넜습니다',brdClose:'닫기',
+  brdWanderer:n=>`나그네 ${n}`,brdCross:n=>`${n}回 건넘`,brdJump:'다리 없이 江을 건넜습니다',cardShare:'내 카드 複寫',cardShare_t:'내 카드 共有',cardCopied:'카드를 複寫했습니다. 어디에나 붙여 넣으세요.',cardFail:'여기서는 카드를 複寫할 수 없습니다.',cardAsk:'모든 다리를 꼭 한 번씩 건널 수 있습니까?',brdClose:'닫기',
   brdYou:'나의 길',brdYouRow:'나',brdCountry:'國家',brdNoCountry:'旗 없음',brdAs:n=>`登錄 이름: ${n}`,brdChange:'變更',brdKeep:'이름과 旗는 다음番을 위해 이 機器에 保存됩니다.'}
 };
 const T_CHAIN=()=>[MUS,HOR,FAM,GEARI,LOADI18N,ADVENT,SEASI,BOARDI18N];
@@ -4137,6 +4138,10 @@ const KBNET=(function(){
   const KBNET_BASE='https://walk-spiel-server.thinkpanda.workers.dev';
   let base=KBNET_BASE;
   try{const q=new URLSearchParams(location.search).get('api');if(q&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q))base=q;}catch(_){}
+  // the referral tag on links from our posts and shared cards (?ref=ig-20261213-door13, ?ref=card): read from the address,
+  // sent with this visit's events, never stored on the device; then taken out of the address, so a copied link doesn't carry it on
+  let REF=null;try{const u=new URL(location.href),r=(u.searchParams.get('ref')||'').toLowerCase();if(/^[a-z0-9-]{1,40}$/.test(r))REF=r;
+    if(u.searchParams.has('ref')){u.searchParams.delete('ref');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}}catch(_){}
   const offUntil={};let memId=null;const queue=[],sent=new Set();let flushT=0; // paused until, per endpoint
   const enabled=()=>!!base;
   const ok=k=>Date.now()>=(offUntil[k]||0);
@@ -4161,7 +4166,7 @@ const KBNET=(function(){
     finally{clearTimeout(tm);}}
   // event counters: each name at most once a session, sent in one batch at most every 60 s
   function flush(keepalive){clearTimeout(flushT);flushT=0;if(!queue.length||!up('events'))return;
-    const evs=queue.splice(0,20).map(name=>({name,lang:LANG,tier:PHONE?'phone':'rich'}));call('/events',{events:evs},keepalive);}
+    const evs=queue.splice(0,20).map(name=>{const e={name,lang:LANG,tier:PHONE?'phone':'rich'};if(REF)e.ref=REF;return e;});call('/events',{events:evs},keepalive);}
   function event(name){if(!enabled()||sent.has(name))return;sent.add(name);queue.push(name);if(!flushT)flushT=setTimeout(flush,name==='load'?5000:60000);}
   window.addEventListener('pagehide',()=>flush(true));
   return{enabled,up,localDay,event,
@@ -4194,7 +4199,7 @@ const BOARD=(function(){
     nameIn.placeholder=t('brdName');nameIn.setAttribute('aria-label',t('brdName'));$('brdPost').textContent=t('brdPost');$('brdChange').textContent=t('brdChange');
     fillCountries();sel.setAttribute('aria-label',t('brdCountry'));sel.value=form.country;$('brdFlag').hidden=!form.country;if(form.country){$('brdFlag').src='flags/'+form.country.toLowerCase()+'.svg';$('brdFlag').title=cname(form.country);}
     // the player's own result, shown even when the server is down
-    const you=$('brdYou');you.hidden=!walkDone;
+    const you=$('brdYou');you.hidden=!walkDone;$('brdShareRow').hidden=!walkDone;$('brdShare').textContent=t('cardShare');
     if(walkDone){you.innerHTML='';const b=document.createElement('b');b.textContent=t('brdYou');you.append(b,' · '+t('brdCross')(walkDone.crossings)+' · '+mmss(walkDone.duration_s)+(walkDone.jumped?' · ✈ '+t('brdJump'):''));}
     const canPost=!!(walkDone&&!walkDone.posted&&KBNET.up('result')),pass=PASS.get(),asked=!pass.name||editing;
     $('brdForm').hidden=!canPost;$('brdNote').hidden=!canPost;$('brdPost').disabled=busy;
@@ -4212,6 +4217,33 @@ const BOARD=(function(){
       const at=entries.filter(e=>e.crossings<mine.crossings||(e.crossings===mine.crossings&&e.duration_s<=mine.duration_s)).length;
       if(at<entries.length){list.insertBefore(row(mine,true),list.children[at]);mine=null;}}
     if(mine){if(entries.length){const g=document.createElement('li');g.className='gap';g.textContent='⋯';list.appendChild(g);}list.appendChild(row(mine,true));}}
+  /* The result card: spoiler-free (how often each bridge was crossed, never the order), the time, and a link tagged ?ref=card.
+     Phones open the native share sheet, with a picture of the card where the browser can share files; elsewhere the text is copied. */
+  const CARD_URL='https://1736.koenigsberg.city/?ref=card';
+  function cardBits(w){const per=[0,0,0,0,0,0,0];for(const ch of w.seq)per[+ch-1]++;
+    let date=w.day;try{const[y,m,d]=w.day.split('-').map(Number);date=new Intl.DateTimeFormat(LANG,{day:'numeric',month:'short',year:'numeric'}).format(new Date(y,m-1,d));}catch(_){}
+    return{per,date,line:t('brdCross')(w.crossings)+' · '+mmss(w.duration_s)};}
+  function cardText(w){const c=cardBits(w),sq=c.per.map(n=>n===1?'🟩':n===2?'🟨':'🟧').join('');return 'Königsberg 1736 · '+c.date+'\n'+sq+'\n'+c.line+'\n'+t('cardAsk');}
+  function cardImage(w){return new Promise(res=>{try{const c=cardBits(w),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+      const css=getComputedStyle(document.documentElement),disp=css.getPropertyValue('--display').trim()||'Georgia, serif',body=css.getPropertyValue('--body').trim()||'sans-serif';
+      g.fillStyle='#061827';g.fillRect(0,0,W,H);g.strokeStyle='#eec464';g.lineWidth=4;g.strokeRect(48,48,W-96,H-96);g.lineWidth=1.5;g.strokeRect(64,64,W-128,H-128);
+      g.textAlign='center';g.fillStyle='#eec464';g.font='600 96px '+disp;g.fillText('Königsberg 1736',W/2,250);
+      g.fillStyle='#f4ecd8';g.font='400 40px '+body;g.fillText(c.date,W/2,320);
+      const R=['I','II','III','IV','V','VI','VII'],bw=112,gap=20,x0=(W-(7*bw+6*gap))/2;
+      c.per.forEach((n,i)=>{const x=x0+i*(bw+gap);g.fillStyle=n===1?'#3f7a4a':n===2?'#c48a1e':'#b8582f';g.fillRect(x,470,bw,bw);
+        g.fillStyle='#f4ecd8';g.font='600 46px '+disp;g.fillText(R[i],x+bw/2,540);g.font='400 30px '+body;g.fillText('×'+n,x+bw/2,630);});
+      g.fillStyle='#f4ecd8';g.font='600 84px '+disp;g.fillText(c.line,W/2,820);
+      g.font='italic 400 46px '+disp;const q=t('cardAsk');g.fillText(q,W/2,960,W-200);
+      g.fillStyle='#eec464';g.font='400 40px '+body;g.fillText('1736.koenigsberg.city',W/2,1180);
+      cv.toBlob(b=>res(b?new File([b],'koenigsberg-1736.png',{type:'image/png'}):null),'image/png');}catch(_){res(null);}});}
+  function copyText(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).then(()=>true,()=>legacyCopy(txt));return Promise.resolve(legacyCopy(txt));}
+  function legacyCopy(txt){try{const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}catch(_){return false;}}
+  async function share(){const w=walkDone;if(!w)return;const txt=cardText(w);
+    if(KB_TOUCH&&navigator.share){const data={text:txt,url:CARD_URL};
+      try{const f=await cardImage(w);if(f&&navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f];}catch(_){}
+      try{await navigator.share(data);KBNET.event('card_shared');return;}
+      catch(e){if(e&&e.name==='AbortError')return;if(data.files){try{delete data.files;await navigator.share(data);KBNET.event('card_shared');return;}catch(e2){if(e2&&e2.name==='AbortError')return;}}}}
+    const ok=await copyText(txt+'\n'+CARD_URL);if(ok)KBNET.event('card_shared');toast(t(ok?'cardCopied':'cardFail'),3200);}
   async function load(){if(!KBNET.enabled()){state='off';render();return;}state='loading';render();const r=await KBNET.board(walkDone?walkDone.day:undefined);
     if(r&&r.status===200&&r.body&&Array.isArray(r.body.entries)){state='ok';entries=r.body.entries;
       if(FLAGS.has(r.body.country_hint)){hint=r.body.country_hint;if(!form.country&&!PASS.get().country)form.country=hint;}}
@@ -4229,6 +4261,7 @@ const BOARD=(function(){
   $('brdOpen').addEventListener('click',()=>{setPanel(false);open();});
   $('brdX').addEventListener('click',close);
   $('brdPost').addEventListener('click',post);
+  $('brdShare').addEventListener('click',share);
   $('brdChange').addEventListener('click',()=>{editing=true;nameIn.value=PASS.get().name;render();nameIn.focus();});
   sel.addEventListener('change',()=>{form.country=sel.value;render();});
   nameIn.addEventListener('input',()=>{if(state==='ok')render();});
@@ -4236,7 +4269,7 @@ const BOARD=(function(){
   $('euler').addEventListener('click',e=>{if(e.target.closest('[data-board-post]')){e.preventDefault();setPanel(false);open();}});
   window.addEventListener('keydown',e=>{if(e.code==='Escape'&&!dlg.hidden)close();});
   LANG_HOOKS.push(()=>{if(!dlg.hidden)render();});
-  return{open,close,render};
+  return{open,close,render,cardText:()=>walkDone&&cardText(walkDone),cardImage:()=>walkDone?cardImage(walkDone):Promise.resolve(null)}; // the last two for tests
 })();
 /* ---------------- Time of day, snowfall and the Christmas markets ---------------- */
 // The sun follows the player's local clock (or the time they pick), at Königsberg's latitude and today's date.
@@ -4391,7 +4424,7 @@ const KB_SEASON=(function(){
 })();
 window.KB_SEASON=KB_SEASON;
 window.KB_ADV=ADV;
-window.__kb={season:KB_SEASON,advent:ADV,flightStep,GEAR,matAt,GSFX,hookRay,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
+window.__kb={season:KB_SEASON,advent:ADV,BOARD,flightStep,GEAR,matAt,GSFX,hookRay,fireHook,FAMOUS,P,BR,houses,trees,counts,canStand,npcs,horses,HORSE,toggleMount,FRITZ,bodyPen,step(){trackBridges();}};
 });
 </script>
 
