@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advent in Königsberg, door by door</title>
+<meta name="description" content="Twenty-four Advent doors in Königsberg, 1736: a short story for each day, each with its place in the city of Euler's seven bridges.">
+<link rel="canonical" href="https://1736.koenigsberg.city/advent/">
+<meta name="theme-color" content="#061827">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- Open Graph: link previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Königsberger Brückeninstitut">
+<meta property="og:url" content="https://1736.koenigsberg.city/advent/">
+<meta property="og:title" content="Advent in Königsberg, door by door">
+<meta property="og:description" content="Twenty-four Advent doors in Königsberg, 1736: a short story for each day, each with its place in the city of Euler's seven bridges.">
+<meta property="og:image" content="https://1736.koenigsberg.city/og-image.jpg">
+<meta property="og:image:secure_url" content="https://1736.koenigsberg.city/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Green Bridge in Königsberg, 1736, with the Börse and the cathedral beyond">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_TW"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Advent in Königsberg, door by door">
+<meta name="twitter:description" content="Twenty-four Advent doors in Königsberg, 1736: a short story for each day, each with its place in the city of Euler's seven bridges.">
+<meta name="twitter:image" content="https://1736.koenigsberg.city/og-image.jpg">
+<meta name="twitter:image:alt" content="The Green Bridge in Königsberg, 1736, with the Börse and the cathedral beyond">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&display=swap">
+<style>
+/* The Advent archive: the game's parchment door card, one per open door, on the Prussian night. */
+:root{
+  --prussian:#003153; --night:#061827;
+  --gold:#eec464; --gold-deep:#b98a2a; --parchment:#f4ecd8; --ink:#13202c;
+  --muted:rgba(244,236,216,.62); --line:rgba(238,196,100,.32);
+  --display:'Cormorant Garamond','Iowan Old Style',Georgia,serif;
+  --body:'Jost','Avenir Next',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html:lang(zh-Hant){--display:'Cormorant Garamond','Noto Serif TC','PMingLiU',serif}
+html:lang(ja){--display:'Cormorant Garamond','Noto Serif JP','Hiragino Mincho ProN',serif}
+html:lang(ko){--display:'Cormorant Garamond','Noto Serif KR','Batang',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--parchment);font-family:var(--body);line-height:1.5;
+  padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
+main,header,footer{max-width:760px;margin:0 auto}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{margin-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.play{font-size:13.5px;text-decoration:none;border:1px solid var(--line);border-radius:2px;padding:5px 12px}
+.play:hover{border-color:var(--gold)}
+.langs{display:flex;flex-wrap:wrap;gap:4px}
+.langs button{background:none;border:1px solid var(--line);border-radius:2px;padding:4px 9px;font-size:12.5px;color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,7vw,54px);line-height:1.1;margin:0 0 8px;color:var(--gold)}
+#sub{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+#doors{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.door{background:var(--parchment);color:var(--ink);border:2px solid var(--gold-deep);border-radius:4px;padding:16px 18px;
+  display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 20px;scroll-margin-top:16px}
+.door .txt{grid-column:1;min-width:0}
+.door .num{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a5a1e;margin:0}
+.door h2{font-family:var(--display);font-size:25px;line-height:1.2;margin:2px 0 0;color:var(--prussian)}
+.door .place{font-size:12.5px;color:#6d6458;margin:2px 0 10px}
+.door .story{font-family:var(--display);font-size:18.5px;line-height:1.5;margin:0 0 8px;text-wrap:pretty}
+.door .walk{grid-column:1;justify-self:start;align-self:start;display:inline-block;background:var(--prussian);color:var(--parchment);text-decoration:none;border-radius:2px;padding:7px 14px;font-size:13.5px}
+.door .walk:hover,.door .walk:focus-visible{background:#00467a}
+.map{grid-column:2;grid-row:1 / span 2;align-self:start;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border:1px solid rgba(19,32,44,.45);border-radius:2px;background:#dcd6b4}
+.map .plane{position:absolute;width:220%;height:220%}
+.map img{display:block;width:100%;height:100%}
+.map svg{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 3px rgba(255,236,170,.95))}
+@media (max-width:620px){
+  .door{grid-template-columns:1fr}
+  .map{grid-column:1;grid-row:auto;margin:0 0 10px}
+  .door .story{font-size:17.5px}
+}
+.door.today{box-shadow:0 0 0 3px var(--gold)}
+#none{color:var(--muted);font-size:15px}
+footer{margin-top:28px;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="play" id="play" href="../"></a>
+    <div class="langs" role="group" aria-label="Language" id="langs"></div>
+  </div>
+  <h1 id="title">Advent in Königsberg</h1>
+  <p id="sub"></p>
+</header>
+<main>
+  <p id="none" hidden></p>
+  <ol id="doors"></ol>
+</main>
+<footer>© 2026 <a href="https://www.linkedin.com/company/kbi-eu/" target="_blank" rel="noopener">Königsberger Brückeninstitut MTÜ</a></footer>
+<noscript><p style="text-align:center">Königsberg 1736 needs JavaScript. <a href="../">Walk the city</a></p></noscript>
+<script src="doors.js"></script>
+<script>
+/* Advent in Königsberg, door by door: every door whose day has come (adventOpen, the game's own rule), in the player's language.
+   The doors and their strings come from doors.js, the same file the game loads. Nothing is sent and no cookie is set;
+   the only thing stored is the language the player picks, under the game's own key (kb1736-lang). */
+(function(){
+'use strict';
+// same languages and the same first guess as the game (index.html: LANGS and `let LANG`)
+const LANGS=[['en','English'],['de','Deutsch'],['fr','Français'],['pl','Polski'],['ru','Русский'],['zh-Hant','中文'],['ja','日本語'],['ko','韓國語']];
+let LANG='en';
+try{const sv=localStorage.getItem('kb1736-lang');if(sv&&ADVENT[sv])LANG=sv;else{const nl=(navigator.language||'en').toLowerCase();
+  if(nl.startsWith('de'))LANG='de';else if(nl.startsWith('fr'))LANG='fr';else if(nl.startsWith('pl'))LANG='pl';else if(nl.startsWith('ko'))LANG='ko';else if(nl.startsWith('ja'))LANG='ja';else if(nl.startsWith('ru'))LANG='ru';else if(/^zh-(tw|hk|mo|hant)/.test(nl))LANG='zh-Hant';}}catch(_){}
+// the game's lookup, for the ADVENT table: touch wording first (k+'_t'), then English
+const TOUCH=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+function tRaw(k){let v=ADVENT[LANG]&&ADVENT[LANG][k];if(v===undefined)v=ADVENT.en[k];return v;}
+function t(k){if(TOUCH){const v=tRaw(k+'_t');if(v!==undefined)return v;}return tRaw(k);}
+// the referral tag on the link that brought the player here goes on with them into the game; like the game, it is
+// checked, kept in memory only and taken out of the address
+let REF=null;try{const u=new URL(location.href),r=(u.searchParams.get('ref')||'').toLowerCase();if(/^[a-z0-9-]{1,40}$/.test(r))REF=r;
+  if(u.searchParams.has('ref')){u.searchParams.delete('ref');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}}catch(_){}
+const game=door=>{const q=new URLSearchParams();if(door)q.set('door',door);if(REF)q.set('ref',REF);const s=q.toString();return '../'+(s?'?'+s:'');};
+// the city map of the game (map.webp, the same picture as KB_MAP_EMBED) spans these world coordinates, in metres
+const MAPV={x0:-690,x1:810,z0:-500,z1:490},ZOOM=2.2;
+const STAR='<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?4.6:10.5;return (i?'L':'M')+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2);}).join('')+'Z" fill="#f2c94c" stroke="#13202c" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function map(d){const box=el('div','map'),pl=el('div','plane'),img=el('img');
+  const fx=(d.x-MAPV.x0)/(MAPV.x1-MAPV.x0),fz=(d.z-MAPV.z0)/(MAPV.z1-MAPV.z0),cl=v=>Math.min(0,Math.max(100-ZOOM*100,v));
+  pl.style.left=cl(50-fx*ZOOM*100)+'%';pl.style.top=cl(50-fz*ZOOM*100)+'%';
+  img.src='map.webp';img.alt='';img.loading='lazy';img.decoding='async';pl.appendChild(img);
+  const s=document.createElement('span');s.innerHTML=STAR;const sv=s.firstChild;sv.style.left=(fx*100)+'%';sv.style.top=(fz*100)+'%';pl.appendChild(sv);
+  box.appendChild(pl);box.setAttribute('role','img');box.setAttribute('aria-label',t('advShow')+': '+t('adv'+d.n+'P'));return box;}
+function render(){
+  document.documentElement.lang=LANG;
+  document.title=t('advTitle');$('title').textContent=t('advTitle');$('sub').textContent=t('advArch');
+  const play=$('play');play.textContent=t('advPlay');play.href=game(0);
+  const box=$('langs');box.innerHTML='';
+  for(const[code,full]of LANGS){const b=el('button',null,full);b.type='button';b.lang=code;b.setAttribute('aria-pressed',code===LANG);
+    b.addEventListener('click',()=>{LANG=code;try{localStorage.setItem('kb1736-lang',code);}catch(_){}render();});box.appendChild(b);}
+  const now=ADVENT_NOW(),fmt=new Intl.DateTimeFormat(LANG,{day:'numeric',month:'long',year:'numeric'});
+  const list=$('doors');list.innerHTML='';let shown=0;
+  for(const d of [...ADVENT_DOORS].sort((a,b)=>a.n-b.n)){if(!adventOpen(d.n))continue;shown++;
+    const li=el('li','door');li.id='door-'+d.n;
+    if(now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===d.n)li.classList.add('today');
+    // Korean dates in the game's mixed script (12月 1日), as in advSoon and advLocked
+    const tx=el('div','txt'),date=LANG==='ko'?`2026年 12月 ${d.n}日`:fmt.format(new Date(2026,11,d.n));
+    const num=el('p','num',t('advDoor')(d.n)+' · ');const tm=el('time',null,date);tm.dateTime='2026-12-'+String(d.n).padStart(2,'0');num.appendChild(tm);
+    tx.append(num,el('h2',null,t('adv'+d.n+'T')),el('p','place',t('advWhere')+t('adv'+d.n+'P')),el('p','story',t('adv'+d.n+'S')));
+    const a=el('a','walk',t('advWalk'));a.href=game(d.n);
+    li.append(tx,map(d),a);list.appendChild(li);}
+  $('none').hidden=!!shown;$('none').textContent=t('advSoon');
+}
+render();
+// an anchor to a door (#door-5) works once the list is drawn
+if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView();}
+// for testing, like the game's __kb.advent.setDate
+window.__advent={setDate(s){ADVENT_NOW=()=>new Date(s);render();}};
+})();
+</script>
+</body>
+</html>
