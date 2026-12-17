@@ -277,6 +277,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 #advT{font-family:var(--display);font-size:22px;margin:2px 0 0;color:var(--prussian)}
 #advP{font-size:12px;color:#6d6458;margin:2px 0 8px}
 #advS{font-family:var(--display);font-size:18px;line-height:1.45;margin:0 0 10px;text-wrap:pretty}
+#advXc{font-size:14px;line-height:1.5;margin:0 0 12px;padding:8px 10px;border:1px solid rgba(185,138,42,.55);background:rgba(238,196,100,.12)}
 #advR{font-size:11.5px;line-height:1.45;color:#6d6458;font-style:italic;border-top:1px solid rgba(185,138,42,.4);padding-top:8px;margin:0 0 12px}
 #advent .trow{display:flex;justify-content:space-between;gap:10px}
 #advent .trow button{background:var(--prussian);color:var(--parchment);border:0;border-radius:2px;padding:6px 14px;font-size:13px}
@@ -377,7 +378,7 @@ body:has(#talk:not([hidden])) #toast{top:calc(200px + env(safe-area-inset-top,0p
 </div>
 <div id="advent" hidden role="dialog" aria-labelledby="advHead"><div class="who"><b id="advHead"></b><button id="advX" type="button">×</button></div>
   <div id="advListV"><p id="advIntro"></p><ol id="advGrid"></ol></div>
-  <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
+  <div id="advDoorV" hidden><span id="advNum"></span><h3 id="advT"></h3><p id="advP"></p><p id="advS"></p><p id="advXc" hidden></p><p id="advR"></p><div class="trow"><button id="advBack" type="button"></button><button id="advMap" type="button"></button></div></div></div>
 <div id="board" hidden role="dialog" aria-labelledby="brdHead"><div class="who"><b id="brdHead"></b><button id="brdX" type="button">×</button></div>
   <p id="brdYou" hidden></p><p id="brdProv"></p>
   <div id="brdForm" hidden><div id="brdAs" hidden><span id="brdAsTxt"></span><button id="brdChange" type="button"></button></div>
@@ -1002,7 +1003,7 @@ en:{advBtn:'Advent calendar',advTitle:'Advent in Königsberg',advIntro:'One door
   adv23T:'The Kneiphof end of the Honey Bridge',adv23P:'Kneiphof · Honey Bridge',
   adv23S:'The fourth Sunday of Advent. The traveller from Danzig is back, on his way home for Christmas, and he has seen Herr Euler’s answer. “The walk cannot be done,” he reads from his notes. “Count the bridges at each piece of land. If more than two lands have an odd number, there is no such walk.” Herr Euler calls it a new geometry, where only what is joined to what matters. The two boys grin at each other. “We know,” says Immanuel.',
   adv24T:'The candlelit windows of the Dom',adv24P:'Kneiphof · Cathedral',
-  adv24S:'Christmas Eve. The Dom’s windows glow with candles, and half the city has come: the cantor, the baker from the Sackheim, the apple-seller, the carpenter in his Sunday coat. The boys tell the carpenter he was right. With an eighth bridge only two lands would be odd, and the walk could begin at one and end at the other. He nods as if he had always known. In a few years Herr Euler’s answer will be printed in St Petersburg, and the world will learn from our seven bridges. And Immanuel? Many years from now, people will come to Königsberg because of him. Merry Christmas.'},
+  adv24S:'Christmas Eve. The Dom’s windows glow with candles, and half the city has come: the cantor, the baker from the Sackheim, the apple-seller, the carpenter in his Sunday coat. The boys tell the carpenter he was right. With an eighth bridge only two lands would be odd, and the walk could begin at one and end at the other. He nods as if he had always known. In a few years Herr Euler’s answer will be printed in St Petersburg, and the world will learn from our seven bridges. And Immanuel? Many years from now, people will come to Königsberg because of him. Merry Christmas.',iceName:'The ice path',iceSub:'Over the frozen Old Pregel · Christmas 1736',xcDoor:'<b>The Christmas walk.</b> Tonight the Old Pregel has frozen between the Löbenicht and the Lomse, and lanterns mark a path over the ice: the carpenter’s eighth bridge. Cross all seven bridges and the ice, each exactly once, and end your walk at the Dom for the midnight service. “Start a new walk” in the menu begins the count.',xcProg:n=>`Christmas walk: ${n} of 8`,xcBroken:'That one was crossed before. The Christmas walk is over for this round: start a new walk to try again.',xcToDom:'All eight crossings, each once! Now to the Dom for the midnight service.',xcWrongEnd:'All eight crossings, each once, but the service is at the Dom, on the Kneiphof. Can you plan a walk that ends there?',xcDone:'<b>Merry Christmas!</b><br>You crossed every bridge and the ice exactly once and reached the Dom in time for the midnight service. Herr Euler would approve.',xcAll7:'<b>All seven bridges, each exactly once.</b><br>With the ice to help. Herr Euler would call it an eighth bridge.'},
 de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heiligabend öffnet sich jeden Morgen eine Tür. Jede hat ihren Ort in der Stadt: Achten Sie auf die Laterne und den goldenen Stern auf der Karte.',
   advSoon:'Die erste Tür öffnet sich am 1. Dezember.',advLocked:n=>`Öffnet am ${n}. Dezember`,advDoor:n=>`Tür ${n}`,advAll:'Alle Türen',advClose:'Schließen',advWhere:'Ort: ',advShow:'Auf der Karte zeigen',
   advGreet:n=>`<b>Advent · Tür ${n} ist offen</b><br>Suchen Sie sie in der Stadt: Der goldene Stern auf der Karte zeigt den Weg.`,
@@ -1054,7 +1055,7 @@ de:{advBtn:'Adventskalender',advTitle:'Advent in Königsberg',advIntro:'Bis Heil
   adv23T:'Das kneiphöfsche Ende der Honigbrücke',adv23P:'Kneiphof · Honigbrücke',
   adv23S:'Der vierte Advent. Der Reisende aus Danzig ist wieder da, auf dem Heimweg zu Weihnachten, und er hat Herrn Eulers Antwort gesehen. „Der Weg ist unmöglich“, liest er aus seinen Notizen vor. „Zählt die Brücken an jedem Stück Land. Haben mehr als zwei Länder eine ungerade Zahl, gibt es keinen solchen Weg.“ Herr Euler nennt es eine neue Geometrie, in der nur zählt, was mit was verbunden ist. Die beiden Jungen grinsen einander an. „Wissen wir“, sagt Immanuel.',
   adv24T:'Die Kerzenfenster des Doms',adv24P:'Kneiphof · Dom',
-  adv24S:'Heiligabend. Die Fenster des Doms leuchten von Kerzen, und die halbe Stadt ist gekommen: der Kantor, der Bäcker vom Sackheim, die Apfelfrau, der Zimmermann im Sonntagsrock. Die Jungen sagen dem Zimmermann, dass er recht hatte. Mit einer achten Brücke wären nur zwei Länder ungerade, und der Weg könnte im einen beginnen und im anderen enden. Er nickt, als hätte er es immer gewusst. In ein paar Jahren wird Herrn Eulers Antwort in Sankt Petersburg gedruckt, und die Welt wird von unseren sieben Brücken lernen. Und Immanuel? In vielen Jahren werden Menschen seinetwegen nach Königsberg kommen. Frohe Weihnachten.'},
+  adv24S:'Heiligabend. Die Fenster des Doms leuchten von Kerzen, und die halbe Stadt ist gekommen: der Kantor, der Bäcker vom Sackheim, die Apfelfrau, der Zimmermann im Sonntagsrock. Die Jungen sagen dem Zimmermann, dass er recht hatte. Mit einer achten Brücke wären nur zwei Länder ungerade, und der Weg könnte im einen beginnen und im anderen enden. Er nickt, als hätte er es immer gewusst. In ein paar Jahren wird Herrn Eulers Antwort in Sankt Petersburg gedruckt, und die Welt wird von unseren sieben Brücken lernen. Und Immanuel? In vielen Jahren werden Menschen seinetwegen nach Königsberg kommen. Frohe Weihnachten.',iceName:'Der Eisweg',iceSub:'Über den zugefrorenen Alten Pregel · Weihnachten 1736',xcDoor:'<b>Der Weihnachtsspaziergang.</b> Heute Nacht ist der Alte Pregel zwischen dem Löbenicht und der Lomse zugefroren, und Laternen säumen einen Weg über das Eis: die achte Brücke des Zimmermanns. Überqueren Sie alle sieben Brücken und das Eis, jedes genau einmal, und beenden Sie Ihren Spaziergang am Dom, zur Christmette. „Neuer Spaziergang“ im Menü beginnt die Zählung.',xcProg:n=>`Weihnachtsspaziergang: ${n} von 8`,xcBroken:'Hier ging es schon einmal hinüber. Der Weihnachtsspaziergang ist für diese Runde vorbei: Beginnen Sie einen neuen Spaziergang und versuchen Sie es noch einmal.',xcToDom:'Alle acht Übergänge, jeder einmal! Jetzt zum Dom, zur Christmette.',xcWrongEnd:'Alle acht Übergänge, jeder einmal, aber die Christmette ist im Dom, auf dem Kneiphof. Finden Sie einen Spaziergang, der dort endet?',xcDone:'<b>Frohe Weihnachten!</b><br>Sie haben jede Brücke und das Eis genau einmal überquert und den Dom rechtzeitig zur Christmette erreicht. Herr Euler wäre zufrieden.',xcAll7:'<b>Alle sieben Brücken, jede genau einmal.</b><br>Mit Hilfe des Eises. Herr Euler würde es eine achte Brücke nennen.'},
 fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntro:'Une porte s’ouvre chaque matin jusqu’à la veille de Noël. Chacune a sa place dans la ville : cherchez la lanterne et l’étoile dorée sur la carte.',
   advSoon:'La première porte s’ouvre le 1er décembre.',advLocked:n=>`S’ouvre le ${n===1?'1er':n} décembre`,advDoor:n=>`Porte ${n}`,advAll:'Toutes les portes',advClose:'Fermer',advWhere:'Où : ',advShow:'Voir sur la carte',
   advGreet:n=>`<b>Avent · la porte ${n} est ouverte</b><br>Trouvez-la dans la ville : l’étoile dorée sur la carte montre le chemin.`,
@@ -1106,7 +1107,7 @@ fr:{advBtn:'Calendrier de l’Avent',advTitle:'L’Avent à Königsberg',advIntr
   adv23T:'Le bout du Pont du Miel, côté Kneiphof',adv23P:'Kneiphof · Pont du Miel',
   adv23S:'Quatrième dimanche de l’Avent. Le voyageur de Dantzig est de retour, en route vers chez lui pour Noël, et il a vu la réponse de M. Euler. « La promenade est impossible », lit-il dans ses notes. « Comptez les ponts de chaque terre. Si plus de deux terres en ont un nombre impair, une telle promenade n’existe pas. » M. Euler parle d’une géométrie nouvelle, où seul compte ce qui est relié à quoi. Les deux garçons échangent un sourire. « On le savait », dit Immanuel.',
   adv24T:'Les fenêtres illuminées de la cathédrale',adv24P:'Kneiphof · Cathédrale',
-  adv24S:'Veille de Noël. Les fenêtres de la cathédrale brillent de chandelles, et la moitié de la ville est venue : le cantor, le boulanger du Sackheim, la marchande de pommes, le charpentier dans son habit du dimanche. Les garçons disent au charpentier qu’il avait raison. Avec un huitième pont, seules deux terres seraient impaires, et la promenade pourrait commencer dans l’une et finir dans l’autre. Il hoche la tête comme s’il l’avait toujours su. Dans quelques années, la réponse de M. Euler sera imprimée à Saint-Pétersbourg, et le monde apprendra de nos sept ponts. Et Immanuel ? Dans bien des années, on viendra à Königsberg à cause de lui. Joyeux Noël.'},
+  adv24S:'Veille de Noël. Les fenêtres de la cathédrale brillent de chandelles, et la moitié de la ville est venue : le cantor, le boulanger du Sackheim, la marchande de pommes, le charpentier dans son habit du dimanche. Les garçons disent au charpentier qu’il avait raison. Avec un huitième pont, seules deux terres seraient impaires, et la promenade pourrait commencer dans l’une et finir dans l’autre. Il hoche la tête comme s’il l’avait toujours su. Dans quelques années, la réponse de M. Euler sera imprimée à Saint-Pétersbourg, et le monde apprendra de nos sept ponts. Et Immanuel ? Dans bien des années, on viendra à Königsberg à cause de lui. Joyeux Noël.',iceName:'Le chemin de glace',iceSub:'Sur le Vieux Pregel gelé · Noël 1736',xcDoor:'<b>La promenade de Noël.</b> Cette nuit, le Vieux Pregel a gelé entre le Löbenicht et la Lomse, et des lanternes balisent un chemin sur la glace : le huitième pont du charpentier. Franchissez les sept ponts et la glace, chacun une seule fois, et terminez votre promenade à la cathédrale pour la messe de minuit. « Nouvelle promenade » dans le menu lance le décompte.',xcProg:n=>`Promenade de Noël : ${n} sur 8`,xcBroken:'Ce passage a déjà été franchi. La promenade de Noël s’arrête là pour cette fois : commencez une nouvelle promenade pour réessayer.',xcToDom:'Les huit traversées, chacune une fois ! Maintenant, à la cathédrale pour la messe de minuit.',xcWrongEnd:'Les huit traversées, chacune une fois, mais la messe est à la cathédrale, sur le Kneiphof. Saurez-vous tracer une promenade qui s’y termine ?',xcDone:'<b>Joyeux Noël !</b><br>Chaque pont et la glace franchis une seule fois, et la cathédrale atteinte à temps pour la messe de minuit. M. Euler approuverait.',xcAll7:'<b>Les sept ponts, chacun une seule fois.</b><br>Avec l’aide de la glace. M. Euler l’appellerait un huitième pont.'},
 pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigilii każdego ranka otwierają się kolejne drzwi. Każde mają swoje miejsce w mieście: szukaj latarni i złotej gwiazdy na mapie.',
   advSoon:'Pierwsze drzwi otworzą się 1 grudnia.',advLocked:n=>`Otwarte od ${n} grudnia`,advDoor:n=>`Drzwi ${n}`,advAll:'Wszystkie drzwi',advClose:'Zamknij',advWhere:'Gdzie: ',advShow:'Pokaż na mapie',
   advGreet:n=>`<b>Adwent · drzwi ${n} są otwarte</b><br>Znajdź je w mieście: złota gwiazda na mapie wskaże drogę.`,
@@ -1158,7 +1159,7 @@ pl:{advBtn:'Kalendarz adwentowy',advTitle:'Adwent w Królewcu',advIntro:'Do Wigi
   adv23T:'Knipawski koniec Mostu Miodowego',adv23P:'Knipawa · Most Miodowy',
   adv23S:'Czwarta niedziela Adwentu. Podróżny z Gdańska wrócił, w drodze do domu na święta, i widział odpowiedź pana Eulera. „Takiego spaceru nie da się odbyć” — czyta ze swoich notatek. — „Policzcie mosty przy każdym kawałku lądu. Jeśli więcej niż dwa lądy mają liczbę nieparzystą, takiego spaceru nie ma”. Pan Euler nazywa to nową geometrią, w której liczy się tylko to, co z czym jest połączone. Dwaj chłopcy uśmiechają się do siebie. „Wiemy” — mówi Immanuel.',
   adv24T:'Rozświetlone okna katedry',adv24P:'Knipawa · Katedra',
-  adv24S:'Wigilia. Okna katedry jaśnieją od świec, a przyszła połowa miasta: kantor, piekarz z Sackheimu, sprzedawczyni jabłek, cieśla w odświętnym surducie. Chłopcy mówią cieśli, że miał rację. Z ósmym mostem tylko dwa lądy byłyby nieparzyste i spacer mógłby się zacząć w jednym, a skończyć w drugim. Kiwa głową, jakby zawsze to wiedział. Za kilka lat odpowiedź pana Eulera zostanie wydrukowana w Petersburgu i świat będzie się uczył od naszych siedmiu mostów. A Immanuel? Za wiele lat ludzie będą przyjeżdżać do Królewca z jego powodu. Wesołych Świąt.'},
+  adv24S:'Wigilia. Okna katedry jaśnieją od świec, a przyszła połowa miasta: kantor, piekarz z Sackheimu, sprzedawczyni jabłek, cieśla w odświętnym surducie. Chłopcy mówią cieśli, że miał rację. Z ósmym mostem tylko dwa lądy byłyby nieparzyste i spacer mógłby się zacząć w jednym, a skończyć w drugim. Kiwa głową, jakby zawsze to wiedział. Za kilka lat odpowiedź pana Eulera zostanie wydrukowana w Petersburgu i świat będzie się uczył od naszych siedmiu mostów. A Immanuel? Za wiele lat ludzie będą przyjeżdżać do Królewca z jego powodu. Wesołych Świąt.',iceName:'Ścieżka po lodzie',iceSub:'Przez zamarzniętą Starą Pregołę · Boże Narodzenie 1736',xcDoor:'<b>Wigilijny spacer.</b> Tej nocy Stara Pregoła zamarzła między Löbenichtem a Lomse, a latarnie wyznaczają ścieżkę po lodzie: ósmy most cieśli. Przejdź wszystkie siedem mostów i lód, każdy dokładnie raz, i zakończ spacer przy katedrze, na pasterce. „Nowy spacer” w menu zaczyna liczenie.',xcProg:n=>`Wigilijny spacer: ${n} z 8`,xcBroken:'To przejście już było. Wigilijny spacer tym razem się nie udał: zacznij nowy spacer, by spróbować jeszcze raz.',xcToDom:'Wszystkie osiem przejść, każde raz! Teraz do katedry na pasterkę.',xcWrongEnd:'Wszystkie osiem przejść, każde raz, ale pasterka jest w katedrze, na Kneiphofie. Czy wytyczysz spacer, który tam się kończy?',xcDone:'<b>Wesołych Świąt!</b><br>Każdy most i lód przebyte dokładnie raz, a katedra osiągnięta w samą porę na pasterkę. Pan Euler byłby zadowolony.',xcAll7:'<b>Wszystkie siedem mostów, każdy dokładnie raz.</b><br>Z pomocą lodu. Pan Euler nazwałby go ósmym mostem.'},
 ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёнигсберге',advIntro:'До Сочельника каждое утро открывается новая дверь. У каждой своё место в городе: ищите фонарь и золотую звезду на карте.',
   advSoon:'Первая дверь откроется 1 декабря.',advLocked:n=>`Откроется ${n} декабря`,advDoor:n=>`Дверь ${n}`,advAll:'Все двери',advClose:'Закрыть',advWhere:'Где: ',advShow:'Показать на карте',
   advGreet:n=>`<b>Адвент · дверь ${n} открыта</b><br>Найдите её в городе: золотая звезда на карте укажет путь.`,
@@ -1210,7 +1211,7 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv23T:'Кнайпхофский конец Медового моста',adv23P:'Кнайпхоф · Медовый мост',
   adv23S:'Четвёртое воскресенье Адвента. Путешественник из Данцига вернулся — он едет домой на Рождество — и видел ответ господина Эйлера. «Такая прогулка невозможна», — читает он из своих записей. — «Сосчитайте мосты у каждого куска земли. Если больше чем у двух земель их нечётное число, такой прогулки нет». Господин Эйлер называет это новой геометрией, где важно лишь, что с чем соединено. Мальчики переглядываются и улыбаются. «Мы знаем», — говорит Иммануил.',
   adv24T:'Окна собора в свечах',adv24P:'Кнайпхоф · Собор',
-  adv24S:'Сочельник. Окна собора светятся свечами, и пришла половина города: кантор, пекарь из Закхайма, яблочница, плотник в праздничном кафтане. Мальчики говорят плотнику, что он был прав. С восьмым мостом нечётными были бы только две земли, и прогулка могла бы начаться в одной и закончиться в другой. Он кивает, будто всегда это знал. Через несколько лет ответ господина Эйлера напечатают в Петербурге, и мир будет учиться у наших семи мостов. А Иммануил? Через много лет люди будут приезжать в Кёнигсберг ради него. С Рождеством.'},
+  adv24S:'Сочельник. Окна собора светятся свечами, и пришла половина города: кантор, пекарь из Закхайма, яблочница, плотник в праздничном кафтане. Мальчики говорят плотнику, что он был прав. С восьмым мостом нечётными были бы только две земли, и прогулка могла бы начаться в одной и закончиться в другой. Он кивает, будто всегда это знал. Через несколько лет ответ господина Эйлера напечатают в Петербурге, и мир будет учиться у наших семи мостов. А Иммануил? Через много лет люди будут приезжать в Кёнигсберг ради него. С Рождеством.',iceName:'Ледяная тропа',iceSub:'Через замёрзший Старый Прегель · Рождество 1736',xcDoor:'<b>Рождественская прогулка.</b> Этой ночью Старый Прегель замёрз между Лёбенихтом и Ломзе, и фонари отмечают тропу по льду: восьмой мост плотника. Пройдите все семь мостов и лёд, каждый ровно один раз, и закончите прогулку у собора, к полуночной службе. Кнопка «Новая прогулка» в меню начинает отсчёт.',xcProg:n=>`Рождественская прогулка: ${n} из 8`,xcBroken:'Этот переход уже был. Рождественская прогулка на этот раз не удалась: начните новую прогулку, чтобы попробовать снова.',xcToDom:'Все восемь переходов, каждый по разу! Теперь к собору, на полуночную службу.',xcWrongEnd:'Все восемь переходов, каждый по разу, но служба — в соборе, на Кнайпхофе. Сможете проложить прогулку, которая закончится там?',xcDone:'<b>С Рождеством!</b><br>Каждый мост и лёд пройдены ровно один раз, и вы успели в собор к полуночной службе. Господин Эйлер одобрил бы.',xcAll7:'<b>Все семь мостов, каждый ровно один раз.</b><br>С помощью льда. Господин Эйлер назвал бы его восьмым мостом.'},
 'zh-Hant':{advBtn:'降臨節日曆',advTitle:'柯尼斯堡的降臨節',advIntro:'直到平安夜，每天早上都會開啟一扇門。每扇門都在城中某處：請留意燈籠，以及地圖上的金星。',
   advSoon:'第一扇門將於12月1日開啟。',advLocked:n=>`12月${n}日開啟`,advDoor:n=>`第${n}扇門`,advAll:'所有的門',advClose:'關閉',advWhere:'地點：',advShow:'在地圖上顯示',
   advGreet:n=>`<b>降臨節・第${n}扇門已開啟</b><br>到城中找它吧：地圖上的金星會為你指路。`,
@@ -1262,7 +1263,7 @@ ru:{advBtn:'Адвент-календарь',advTitle:'Адвент в Кёни�
   adv23T:'蜂蜜橋靠克奈普霍夫的橋頭',adv23P:'克奈普霍夫・蜂蜜橋',
   adv23S:'降臨節第四主日。那位但澤的旅人又來了，這次是回家過聖誕，而且他看過了歐拉先生的答案。「這樣的散步是走不成的。」他照著筆記念道，「數一數每塊陸地有幾座橋。只要有超過兩塊陸地的橋數是奇數，就不存在這樣的走法。」歐拉先生說，這是一種新的幾何：只在乎什麼連著什麼。兩個男孩相視而笑。「我們早就知道了。」伊曼努爾說。',
   adv24T:'大教堂的燭光窗戶',adv24P:'克奈普霍夫・大教堂',
-  adv24S:'平安夜。大教堂的窗戶透出燭光，半座城的人都來了：領唱、薩克海姆的麵包師、賣蘋果的老婦人，還有穿著禮拜天外套的木匠。男孩們告訴木匠，他說對了。只要多一座第八座橋，就只剩兩塊陸地是奇數，散步就可以從其中一塊出發，在另一塊結束。木匠點點頭，彷彿他早就知道。再過幾年，歐拉先生的答案會在聖彼得堡付印，全世界都會從我們的七座橋學到東西。那伊曼努爾呢？許多年以後，人們會因為他而來到柯尼斯堡。聖誕快樂。'},
+  adv24S:'平安夜。大教堂的窗戶透出燭光，半座城的人都來了：領唱、薩克海姆的麵包師、賣蘋果的老婦人，還有穿著禮拜天外套的木匠。男孩們告訴木匠，他說對了。只要多一座第八座橋，就只剩兩塊陸地是奇數，散步就可以從其中一塊出發，在另一塊結束。木匠點點頭，彷彿他早就知道。再過幾年，歐拉先生的答案會在聖彼得堡付印，全世界都會從我們的七座橋學到東西。那伊曼努爾呢？許多年以後，人們會因為他而來到柯尼斯堡。聖誕快樂。',iceName:'冰上小徑',iceSub:'橫越結冰的舊普雷格爾河・1736年聖誕',xcDoor:'<b>聖誕漫步。</b>今夜，舊普雷格爾河在勒貝尼希特與洛姆塞之間結了冰，燈籠沿著冰面標出一條小徑：這就是木匠說的第八座橋。走過全部七座橋和這條冰徑，每一處剛好一次，最後在大教堂結束，趕上午夜彌撒。在選單按「重新開始漫步」就會開始計算。',xcProg:n=>`聖誕漫步：${n}／8`,xcBroken:'這裡已經走過了。這一輪聖誕漫步沒有成功：重新開始漫步，再試一次吧。',xcToDom:'八處都走過了，每處一次！現在去大教堂參加午夜彌撒。',xcWrongEnd:'八處都走過了，每處一次，可是彌撒在克奈普霍夫島上的大教堂。你能規劃一條在那裡結束的路線嗎？',xcDone:'<b>聖誕快樂！</b><br>每座橋和冰徑都剛好走了一次，也及時趕到大教堂參加午夜彌撒。歐拉先生也會點頭稱許。',xcAll7:'<b>七座橋，每座剛好一次。</b><br>靠的是冰面幫忙。歐拉先生會說，那是第八座橋。'},
 ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルクの待降節',advIntro:'クリスマスイブまで、毎朝ひとつずつ扉が開きます。どの扉も街のどこかにあります。ランタンと、地図の金の星を探してください。',
   advSoon:'最初の扉は12月1日に開きます。',advLocked:n=>`12月${n}日に開きます`,advDoor:n=>`${n}番目の扉`,advAll:'すべての扉',advClose:'閉じる',advWhere:'場所：',advShow:'地図で見る',
   advGreet:n=>`<b>待降節・${n}番目の扉が開きました</b><br>街で探してみましょう。地図の金の星が道しるべです。`,
@@ -1314,7 +1315,7 @@ ja:{advBtn:'アドベントカレンダー',advTitle:'ケーニヒスベルク�
   adv23T:'蜂蜜橋のクナイプホーフ側のたもと',adv23P:'クナイプホーフ・蜂蜜橋',
   adv23S:'待降節第四主日。ダンツィヒの旅人が、クリスマスに家へ帰る途中でまたやって来ました。オイラー先生の答えを見てきたのです。「その散歩はできない」と、彼はメモを読み上げます。「それぞれの土地の橋を数えよ。奇数の土地が二つより多ければ、そのような散歩はない」。オイラー先生はこれを、何と何がつながっているかだけが大事な、新しい幾何学と呼んでいます。二人の少年は顔を見合わせてにやりとします。「知ってたよ」とイマヌエル。',
   adv24T:'ろうそくに輝く大聖堂の窓',adv24P:'クナイプホーフ・大聖堂',
-  adv24S:'クリスマスイブ。大聖堂の窓がろうそくの光に輝き、町の半分の人が集まっています。カントル、ザックハイムのパン屋、りんご売りのおばあさん、晴れ着の棟梁。少年たちは棟梁に、あなたは正しかったと伝えます。八つ目の橋があれば奇数の土地は二つだけになり、散歩は一方で始めてもう一方で終えられるのです。棟梁は、はじめから知っていたかのようにうなずきます。数年後、オイラー先生の答えはサンクトペテルブルクで印刷され、世界は私たちの七つの橋から学ぶことになります。そしてイマヌエルは？ ずっと先、人々は彼に会いにケーニヒスベルクへやって来るでしょう。メリークリスマス。'},
+  adv24S:'クリスマスイブ。大聖堂の窓がろうそくの光に輝き、町の半分の人が集まっています。カントル、ザックハイムのパン屋、りんご売りのおばあさん、晴れ着の棟梁。少年たちは棟梁に、あなたは正しかったと伝えます。八つ目の橋があれば奇数の土地は二つだけになり、散歩は一方で始めてもう一方で終えられるのです。棟梁は、はじめから知っていたかのようにうなずきます。数年後、オイラー先生の答えはサンクトペテルブルクで印刷され、世界は私たちの七つの橋から学ぶことになります。そしてイマヌエルは？ ずっと先、人々は彼に会いにケーニヒスベルクへやって来るでしょう。メリークリスマス。',iceName:'氷の道',iceSub:'凍った旧プレーゲル川を渡る・1736年のクリスマス',xcDoor:'<b>クリスマスの散歩。</b>今夜、旧プレーゲル川はレーベニヒトとロムゼのあいだで凍り、氷の上にランタンが道を示しています。大工の言った「八つ目の橋」です。七つの橋と氷の道をどれもちょうど一度ずつ渡り、真夜中のミサに間に合うよう大聖堂で散歩を終えてください。メニューの「最初から歩き直す」で数え始めます。',xcProg:n=>`クリスマスの散歩：${n}／8`,xcBroken:'ここはもう渡っています。今回のクリスマスの散歩はここまでです。最初から歩き直して、もう一度挑戦してください。',xcToDom:'八つすべてを一度ずつ渡りました！ さあ、真夜中のミサへ大聖堂に向かいましょう。',xcWrongEnd:'八つすべてを一度ずつ渡りましたが、ミサはクナイプホーフの大聖堂です。そこで終わる散歩を考えられますか？',xcDone:'<b>メリー・クリスマス！</b><br>どの橋も氷の道もちょうど一度ずつ渡り、真夜中のミサに間に合いました。オイラー先生も認めてくださるでしょう。',xcAll7:'<b>七つの橋を、どれもちょうど一度ずつ。</b><br>氷の助けを借りて。オイラー先生なら、それを八つ目の橋と呼ぶでしょう。'},
 ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advIntro:'聖誕前夜까지 每日 아침 門이 하나씩 열립니다. 門마다 都市 안에 자리가 있습니다. 燈籠과 地圖 위의 金빛 별을 찾으십시오.',
   advSoon:'첫 番째 門은 12月 1日에 열립니다.',advLocked:n=>`12月 ${n}日에 열립니다`,advDoor:n=>`${n}番 門`,advAll:'모든 門',advClose:'닫기',advWhere:'場所: ',advShow:'地圖에서 보기',
   advGreet:n=>`<b>待臨節 · ${n}番 門이 열렸습니다</b><br>都市에서 찾아보십시오. 地圖 위의 金빛 별이 길을 알려 줍니다.`,
@@ -1366,7 +1367,7 @@ ko:{advBtn:'待臨節 달력',advTitle:'쾨니히스베르크의 待臨節',advI
   adv23T:'蜜橋의 크나이프호프 쪽 끝',adv23P:'크나이프호프 · 蜜橋',
   adv23S:'待臨節 넷째 主日입니다. 단치히의 나그네가 聖誕節을 쇠러 집에 가는 길에 다시 왔습니다. 오일러 先生의 答을 보고 온 것입니다. 「그런 散策은 不可能하다.」 그가 메모를 읽습니다. 「땅마다 다리를 세어라. 다리 數가 奇數인 땅이 둘보다 많으면, 그런 散策은 없다.」 오일러 先生은 이것을 무엇이 무엇과 이어져 있는지만 重要한 새로운 幾何學이라고 부릅니다. 두 少年은 서로 보며 씩 웃습니다. 「알고 있었어요.」 임마누엘이 말합니다.',
   adv24T:'촛불 밝힌 大聖堂의 窓',adv24P:'크나이프호프 · 大聖堂',
-  adv24S:'聖誕前夜입니다. 大聖堂의 窓마다 촛불이 빛나고, 都市의 折半이 모였습니다. 칸토르, 자크하임의 빵집 主人, 沙果 파는 할머니, 主日 外套를 입은 都木手. 少年들은 都木手에게 그가 옳았다고 말합니다. 여덟째 다리가 있으면 奇數인 땅은 둘뿐이어서, 散策을 한쪽에서 始作해 다른 쪽에서 끝낼 수 있습니다. 그는 처음부터 알았다는 듯 고개를 끄덕입니다. 몇 年 뒤 오일러 先生의 答은 상트페테르부르크에서 印刷되고, 世上은 우리 일곱 다리에서 배우게 될 것입니다. 그리고 임마누엘은? 먼 훗날 사람들이 그를 보러 쾨니히스베르크에 올 것입니다. 즐거운 聖誕節 되십시오.'}};
+  adv24S:'聖誕前夜입니다. 大聖堂의 窓마다 촛불이 빛나고, 都市의 折半이 모였습니다. 칸토르, 자크하임의 빵집 主人, 沙果 파는 할머니, 主日 外套를 입은 都木手. 少年들은 都木手에게 그가 옳았다고 말합니다. 여덟째 다리가 있으면 奇數인 땅은 둘뿐이어서, 散策을 한쪽에서 始作해 다른 쪽에서 끝낼 수 있습니다. 그는 처음부터 알았다는 듯 고개를 끄덕입니다. 몇 年 뒤 오일러 先生의 答은 상트페테르부르크에서 印刷되고, 世上은 우리 일곱 다리에서 배우게 될 것입니다. 그리고 임마누엘은? 먼 훗날 사람들이 그를 보러 쾨니히스베르크에 올 것입니다. 즐거운 聖誕節 되십시오.',iceName:'얼음 길',iceSub:'얼어붙은 舊 프레겔江을 건너 · 1736年 聖誕',xcDoor:'<b>聖誕 散策.</b> 오늘 밤 舊 프레겔江이 뢰베니히트와 롬제 사이에서 얼어붙었고, 燈籠이 얼음 위로 길을 밝힙니다. 木手가 말한 여덟째 다리입니다. 일곱 다리와 얼음 길을 모두 꼭 한 번씩 건너고, 子正 彌撒에 맞춰 大聖堂에서 散策을 마치십시오. 메뉴의 「새 散策」을 누르면 세기 始作합니다.',xcProg:n=>`聖誕 散策: ${n}/8`,xcBroken:'이곳은 이미 건넜습니다. 이番 聖誕 散策은 여기까지입니다. 새 散策으로 다시 挑戰하십시오.',xcToDom:'여덟 곳을 모두 한 번씩 건넜습니다! 이제 子正 彌撒을 드리러 大聖堂으로 가십시오.',xcWrongEnd:'여덟 곳을 모두 한 번씩 건넜지만, 彌撒은 크나이프호프의 大聖堂에서 열립니다. 그곳에서 끝나는 散策을 찾을 수 있습니까?',xcDone:'<b>즐거운 聖誕節 되십시오!</b><br>모든 다리와 얼음 길을 꼭 한 번씩 건너, 子正 彌撒에 맞춰 大聖堂에 到着했습니다. 오일러 先生도 認定할 것입니다.',xcAll7:'<b>일곱 다리를 모두 꼭 한 번씩.</b><br>얼음의 도움을 받아서. 오일러 先生이라면 그것을 여덟째 다리라 부를 것입니다.'}};
 // The door calendar follows the player's local date; ADVENT_NOW can be moved for testing (window.__kb.advent.setDate)
 let ADVENT_NOW=()=>new Date();
 function adventOpen(n){const d=ADVENT_NOW();return d.getFullYear()>2026||(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=n);}
@@ -1551,7 +1552,7 @@ const BR=[
   {num:'VII',name:'Schmiedebrücke',   en:"Blacksmiths' Bridge", dir:'Operations',     x:-120, z:-95.3,                ux:0,uz:1, L:48, W:7, rail:'#3a3a3e', river:'old', ends:'Kneiphof and the Altstadt'}
 ];
 BR.forEach((b,i)=>{b.i=i;b.hA=groundH(b.x-b.ux*b.L/2,b.z-b.uz*b.L/2);b.hB=groundH(b.x+b.ux*b.L/2,b.z+b.uz*b.L/2);b.inside=false;b.entry=0;});
-const deckY=(b,t)=>b.hA+(b.hB-b.hA)*(t/b.L+0.5)+1.7*Math.cos(Math.PI*t/b.L);
+const deckY=(b,t)=>b.ice?Math.max(WATER_Y+0.3,groundH(b.x+b.ux*t,b.z+b.uz*t)):b.hA+(b.hB-b.hA)*(t/b.L+0.5)+1.7*Math.cos(Math.PI*t/b.L);
 function bLocal(b,x,z){const dx=x-b.x,dz=z-b.z;return{t:dx*b.ux+dz*b.uz,s:-dx*b.uz+dz*b.ux};}
 
 /* Landmarks: footprints for collision, lot exclusion and labels */
@@ -1587,6 +1588,12 @@ function kbMarketSeason(d){const y=d.getFullYear(),m=d.getMonth();if(m===0&&d.ge
   const x=new Date(y,11,25),a4=new Date(y,11,25-(x.getDay()||7)),a1=new Date(y,11,a4.getDate()-21);return d>=a1;} // first Sunday of Advent to Epiphany
 const KB_SNOW=KB_Q.has('snow')?KB_Q.get('snow')!=='0':[11,0,1].includes(new Date().getMonth());
 const KB_XMAS=KB_Q.has('xmas')?KB_Q.get('xmas')!=='0':kbMarketSeason(new Date());
+/* Door 24, the frozen Pregel: from Christmas Eve until the snow goes (end of February), the Old Pregel is frozen between the Löbenicht and
+   the Lomse, and a lantern-lit path crosses the ice. It is the carpenter's "eighth bridge" from the door stories: with it only the Kneiphof
+   and the Vorstadt have an odd number of crossings, so a walk over every bridge and the ice exactly once is possible, from one to the other.
+   It walks like a bridge (bridgeAt) but is not one of the seven: it never counts on the tally or the board. ?ice=1|0 forces it, for testing. */
+const ICE={x:390,z:polyZ(CH[1].pts,390),ux:0,uz:1,L:66,W:6,ice:true,inside:false,entry:0,
+  on:KB_Q.has('ice')?KB_Q.get('ice')!=='0':adventOpen(24)&&KB_SNOW};
 // winter: snow settles on every upward-facing surface (less on the trodden paving, none on the water)
 if(KB_SNOW){const S=THREE.ShaderChunk;
   S.common+='\n#ifdef STANDARD\nvarying vec3 vSnowW;\nvarying vec3 vSnowN;\n#endif\n';
@@ -2150,6 +2157,16 @@ await nextFrame();
   });
   [deck,rails,post,pier].forEach(m=>{m.instanceMatrix.needsUpdate=true;});
 })();
+// Door 24: the frozen Old Pregel, a sheet of snow-dusted ice, the swept path across it and lanterns on both sides
+if(ICE.on){const g=new THREE.Group(),y=WATER_Y;
+  const sheet=new THREE.Mesh(new THREE.BoxGeometry(46,0.12,ICE.L+4),lambert({color:'#dfeaf0',roughness:0.35}));sheet.position.set(ICE.x,y+0.1,ICE.z);sheet.receiveShadow=true;g.add(sheet);
+  const path=new THREE.Mesh(new THREE.BoxGeometry(ICE.W-0.6,0.12,ICE.L),lambert({color:'#9fbfcf',roughness:0.15}));path.position.set(ICE.x,y+0.2,ICE.z);path.receiveShadow=true;g.add(path);
+  const iron=lambert({color:'#2b2b2b',roughness:0.6}),glow=new THREE.MeshBasicMaterial({color:'#ffd27a'}),straw=lambert({color:'#c9a85a'});
+  for(let t=-ICE.L/2+3;t<=ICE.L/2-3;t+=7.5)for(const sg of[-1,1]){const x=ICE.x+sg*(ICE.W/2+0.2),z=ICE.z+t;
+    const p=new THREE.Mesh(new THREE.BoxGeometry(0.1,1.5,0.1),iron);p.position.set(x,y+0.95,z);g.add(p);
+    const l=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.3,0.24),glow);l.position.set(x,y+1.85,z);g.add(l);
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.34,0.2,8),straw);b.position.set(x,y+0.3,z);g.add(b);} // a straw wisp round each post's foot
+  scene.add(g);}
 
 await nextFrame();
 /* ---------------- Landmarks ---------------- */
@@ -2638,7 +2655,7 @@ await nextFrame();
 const P={x:40,z:138,y:0,yaw:Math.atan2(-90,168),pitch:0.06};
 P.y=groundH(P.x,P.z)+1.7;
 const keys={};let started=false,everStarted=false;
-function bridgeAt(x,z){for(const b of BR){const l=bLocal(b,x,z);if(Math.abs(l.t)<=b.L/2&&Math.abs(l.s)<=b.W/2-0.45)return{b,t:l.t};}return null;}
+function bridgeAt(x,z){if(ICE.on){const l=bLocal(ICE,x,z);if(Math.abs(l.t)<=ICE.L/2&&Math.abs(l.s)<=ICE.W/2-0.4)return{b:ICE,t:l.t};}for(const b of BR){const l=bLocal(b,x,z);if(Math.abs(l.t)<=b.L/2&&Math.abs(l.s)<=b.W/2-0.45)return{b,t:l.t};}return null;}
 function canStand(x,z,rad){
   if(wallG(x,z)>WALL.limit)return false;
   if(bridgeAt(x,z)||pierAt(x,z))return true;
@@ -3436,7 +3453,7 @@ function splash(){GEAR.hooks=[null,null];GEAR.air=false;GEAR.vx=GEAR.vy=GEAR.vz=
   const d=Math.hypot(best.x-P.x,best.z-P.z);let ax=P.x,az=P.z;
   for(let k=1;k<=60;k++){const f=k/60,x=P.x+(best.x-P.x)*f,z=P.z+(best.z-P.z)*f;if(sdWater(x,z)>-1.2)break;ax=x;az=z;}
   const da=Math.hypot(ax-P.x,az-P.z);GEAR.swim={x0:P.x,z0:P.z,ax,az,x1:best.x,z1:best.z,t:0,d1:Math.min(7,Math.max(1.2,da/3.2)),f0:P.feet,land:Math.max(groundH(best.x,best.z),groundH(ax,az))};
-  for(const b of BR)b.inside=false;toast(t('gSplash'),3200);}
+  for(const b of BR)b.inside=false;ICE.inside=false;toast(t('gSplash'),3200);}
 // three phases: swim to the waterline (eye just above the water), climb straight up out of the river, then step onto the bank
 function swimStep(dt,time){const s=GEAR.swim;s.t+=dt;const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,sm=k=>k*k*(3-2*k);
   const T1=s.d1,T2=T1+0.8,T3=T2+0.6,wy=WATER_Y-1.2+Math.sin(time*4.5)*0.07;
@@ -3616,18 +3633,32 @@ function updateHUD(){const distinct=counts.filter(c=>c>0).length;$('distinct').t
   $('euler').innerHTML=msg;}
 let toastTimer=0;
 function toast(html,ms){const el=$('toast');el.innerHTML=html;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),ms||2600);}
-function crossed(b){if(solved)return; // the puzzle is solved: the tally stays at seven until a new walk
+function crossed(b){const xc=xcCross(b.i);if(solved){if(xc)toast(`<b>${b.num} · ${bName(b)}</b><br>`+xc,4200);return;} // the puzzle is solved: the tally stays at seven until a new walk
   counts[b.i]++;total++;if(counts[b.i]===2&&broken<0&&!allDone)broken=b.i;
   const distinct=counts.filter(c=>c>0).length;
   if(!allDone){const now=performance.now();if(!walkSeq.length)walkT0=now;walkSeq.push(b.i+1);
     if(distinct===7){const seq=walkSeq.join('');walkDone={seq,crossings:seq.length,jumped:walkJumped(seq),duration_s:Math.round((now-walkT0)/1000),day:KBNET.localDay(),posted:false};}}
-  if(distinct===7&&!allDone){KBNET.event('all7');if(total===7)KBNET.event('solved7');allDone=true;setTimeout(()=>setPanel(true),1200);setTimeout(()=>BOARD.open(),1600);if(total===7){solved=true;toast(t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);}
-  else toast(`<b>${b.num} · ${bName(b)}</b><br>${counts[b.i]===1?t('first'):t('nth')(counts[b.i])} · ${bDir(b)}`);
+  if(distinct===7&&!allDone){KBNET.event('all7');if(total===7)KBNET.event('solved7');allDone=true;setTimeout(()=>setPanel(true),1200);setTimeout(()=>BOARD.open(),1600);if(total===7){solved=true;toast(ICE.on&&XC.n[7]>0?t('xcAll7'):t('tAll7'),7000);}else toast(total===8?t('tAll8'):t('tAllN')(total),5200);if(xc)setTimeout(()=>toast(xc,4200),7200);}
+  else toast(`<b>${b.num} · ${bName(b)}</b><br>${counts[b.i]===1?t('first'):t('nth')(counts[b.i])} · ${bDir(b)}`+(xc?'<br>'+xc:''),xc?3600:undefined);
   updateHUD();}
-function trackBridges(){for(const b of BR){const l=bLocal(b,P.x,P.z);const inside=Math.abs(l.t)<b.L/2&&Math.abs(l.s)<b.W/2+0.6&&(P.feet===undefined||P.feet-deckY(b,clamp(l.t,-b.L/2,b.L/2))<2.5);
+/* The Christmas walk (Door 24): every bridge and the ice exactly once, ending at the Dom. It keeps its own count beside the tally,
+   from the start of the walk ("Start a new walk" begins it again), and never touches the tally or the board. */
+const XC={n:[0,0,0,0,0,0,0,0],broken:false,all:false,done:false};
+function xcReset(){XC.n.fill(0);XC.broken=XC.all=XC.done=false;}
+// returns a line for the crossing toast, or ''
+function xcCross(i){if(!ICE.on||XC.done||XC.broken)return '';XC.n[i]++;const k=XC.n.filter(c=>c>0).length;
+  if(XC.n[i]>1){XC.broken=true;return t('xcBroken');}
+  if(k<8)return t('xcProg')(k);
+  XC.all=true;if(region(P.x,P.z)==='K')return t('xcToDom');XC.broken=true;return t('xcWrongEnd');}
+function xcTick(){if(!XC.all||XC.broken||XC.done)return;const d=ADVENT_DOORS.find(q=>q.n===24);
+  if(Math.hypot(P.x-d.x,P.z-d.z)<16){XC.done=true;KBNET.event('xmas_walk');setTimeout(()=>toast(t('xcDone'),9000),400);}}
+function trackIce(){if(!ICE.on)return;const l=bLocal(ICE,P.x,P.z),inside=Math.abs(l.t)<ICE.L/2&&Math.abs(l.s)<ICE.W/2+0.6&&(P.feet===undefined||P.feet-deckY(ICE,0)<2.5);
+  if(inside&&!ICE.inside){ICE.inside=true;ICE.entry=Math.sign(l.t)||1;}
+  else if(!inside&&ICE.inside){ICE.inside=false;const ex=Math.sign(l.t);if(ex!==0&&ex!==ICE.entry&&Math.abs(l.t)>ICE.L/2-12){const x=xcCross(7);toast('<b>'+t('iceName')+'</b>'+(x?'<br>'+x:''),x?4200:2600);}}}
+function trackBridges(){trackIce();for(const b of BR){const l=bLocal(b,P.x,P.z);const inside=Math.abs(l.t)<b.L/2&&Math.abs(l.s)<b.W/2+0.6&&(P.feet===undefined||P.feet-deckY(b,clamp(l.t,-b.L/2,b.L/2))<2.5);
   if(inside&&!b.inside){b.inside=true;b.entry=Math.sign(l.t)||1;}
   else if(!inside&&b.inside){b.inside=false;const ex=Math.sign(l.t);if(ex!==0&&ex!==b.entry&&Math.abs(l.t)>b.L/2-12)crossed(b);}}}
-$('reset').addEventListener('click',()=>{counts.fill(0);total=0;broken=-1;allDone=false;solved=false;walkSeq=[];walkT0=0;walkDone=null;updateHUD();toast(t('newWalk'));});
+$('reset').addEventListener('click',()=>{xcReset();counts.fill(0);total=0;broken=-1;allDone=false;solved=false;walkSeq=[];walkT0=0;walkDone=null;updateHUD();toast(t('newWalk'));});
 // the corner counter: one chip per bridge, and the panel that opens from it or from the menu button
 {const chips=$('chips');BR.forEach(b=>{const i=document.createElement('i');i.textContent=b.num;chips.appendChild(i);b.chip=i;});}
 function setPanel(open){$('hud').classList.toggle('open',open);for(const id of['pill','hudMenu'])$(id).setAttribute('aria-expanded',open);if(open){$('ctrlHint').textContent=$('hint').textContent;$('ctrlHint').hidden=isTouch;}}
@@ -3639,7 +3670,8 @@ if(window.innerWidth<700){$('listToggle').setAttribute('aria-expanded','false');
 /* Place label */
 let lastPlace='';
 function updatePlace(onB){let name,sub;const L=I18N[LANG];
-  if(onB){name=bName(onB.b);sub=bSub(onB.b);onB.b.li.classList.add('here');}
+  if(onB&&onB.b.ice){name=t('iceName');sub=t('iceSub');}
+  else if(onB){name=bName(onB.b);sub=bSub(onB.b);onB.b.li.classList.add('here');}
   else if((function(){const W=WALLI18N[LANG]||WALLI18N.en;for(const q of GATES)if(Math.hypot(P.x-q.x,P.z-q.z)<48){name=W.gates[q.key];sub=W.gateSub[q.key];return true;}
     if(wallG(P.x,P.z)>0.958){[name,sub]=W.wall;return true;}return false;})()){}
   else if((function(){const Mk=MKT[LANG]||MKT.en;for(const m of MARKETS)for(const q of m.st)if(Math.hypot(P.x-q.x,P.z-q.z)<10){name=(Mk.n||{})[q.who]||LAT_NAMES[q.who];sub=YEARS[q.who]+' · '+Mk.e[q.who];return true;}
@@ -3856,6 +3888,9 @@ function drawMap(){const W=mapC.width,H=mapC.height;if(!W)return;const big=$('ma
   const sx=VW/(MAP.x1-MAP.x0),sz=VH/(MAP.z1-MAP.z0),ox=big?0:W/2-(P.x-MAP.x0)*sx,oz=big?0:H/2-(P.z-MAP.z0)*sz,X=x=>(x-MAP.x0)*sx+ox,Z=z=>(z-MAP.z0)*sz+oz,u=big?W/240:W/150;
   mctx.save();if(!big){mctx.clearRect(0,0,W,H);mctx.beginPath();mctx.arc(W/2,H/2,W/2,0,7);mctx.clip();mctx.fillStyle='#7d9150';mctx.fillRect(0,0,W,H);}
   mctx.drawImage(base,ox,oz,VW,VH);
+  if(ICE.on){const b=ICE,ax=b.x-b.ux*b.L*.42,az=b.z-b.uz*b.L*.42,bx=b.x+b.ux*b.L*.42,bz=b.z+b.uz*b.L*.42;mctx.lineCap='butt';
+    mctx.strokeStyle='#cfe3ee';mctx.lineWidth=Math.max(4,b.W*sx+2*u);mctx.beginPath();mctx.moveTo(X(ax),Z(az));mctx.lineTo(X(bx),Z(bz));mctx.stroke();
+    mctx.strokeStyle='#e2b44a';mctx.setLineDash([2*u,3*u]);mctx.lineWidth=Math.max(1.5,u);mctx.beginPath();mctx.moveTo(X(ax),Z(az));mctx.lineTo(X(bx),Z(bz));mctx.stroke();mctx.setLineDash([]);}
   for(const b of BR){const c=counts[b.i];const ax=b.x-b.ux*b.L*.42,az=b.z-b.uz*b.L*.42,bx=b.x+b.ux*b.L*.42,bz=b.z+b.uz*b.L*.42;
     mctx.lineCap='butt';mctx.strokeStyle='#13202c';mctx.lineWidth=Math.max(5,b.W*sx+3*u);mctx.beginPath();mctx.moveTo(X(ax),Z(az));mctx.lineTo(X(bx),Z(bz));mctx.stroke();
     mctx.strokeStyle=c>1?'#9a6fb0':c>0?'#e2b44a':'#f4ecd8';mctx.lineWidth=Math.max(3,b.W*sx+1*u);mctx.beginPath();mctx.moveTo(X(ax),Z(az));mctx.lineTo(X(bx),Z(bz));mctx.stroke();
@@ -4050,7 +4085,7 @@ function frame(){requestAnimationFrame(frame);const rawDt=clock.getDelta();const
    if(mv!==isMoving){isMoving=mv;document.body.classList.toggle('moving',mv);if(mv&&$('hud').classList.contains('open')&&!allDone)setPanel(false);}
    if(Math.abs(op-hudOp)>0.004){hudOp=op;const card=$('pill'),mw=$('mapwrap'),mb=$('hudMenu');const coast=op>0.27&&op<1;card.style.transition=mw.style.transition=mb.style.transition=coast?'none':'';mb.style.opacity=op<1?Math.max(op,0.3).toFixed(3):'';
      const f=(1-op)/0.73,mop=1-0.3*f;card.style.opacity=op<1?Math.max(op,0.3).toFixed(3):'';mw.style.opacity=op<1&&!mw.classList.contains('big')?mop.toFixed(3):'';}}
-  if(started){updatePlace(onB);if(window.KB_ADV)KB_ADV.tick();mapTick+=dt;if(mapTick>1/20){mapTick=0;drawMap();}}
+  if(started){updatePlace(onB);xcTick();if(window.KB_ADV)KB_ADV.tick();mapTick+=dt;if(mapTick>1/20){mapTick=0;drawMap();}}
   renderer.shadowMap.needsUpdate=true; // shadows every frame (half-rate shadows looked steppy while moving)
   renderer.render(scene,camera);if(POST)POST.render();}
 let ambTick=0;
@@ -4102,7 +4137,7 @@ const ADV=(function(){
       if(ok)b.addEventListener('click',()=>show(n));li.appendChild(b);grid.appendChild(li);}
     $('advListV').hidden=!!cur;$('advDoorV').hidden=!cur;
     if(cur){$('advNum').textContent=t('advDoor')(cur);$('advT').textContent=t('adv'+cur+'T');$('advP').textContent=t('advWhere')+t('adv'+cur+'P');
-      $('advS').textContent=t('adv'+cur+'S');$('advR').textContent=t('advReal');$('advBack').textContent=t('advAll');$('advMap').textContent=t('advShow');}
+      $('advS').textContent=t('adv'+cur+'S');$('advXc').hidden=!(cur===24&&ICE.on);$('advXc').innerHTML=t('xcDoor');$('advR').textContent=t('advReal');$('advBack').textContent=t('advAll');$('advMap').textContent=t('advShow');}
     for(const d of ADVENT_DOORS)if(d.mesh)d.mesh.visible=adventOpen(d.n);}
   function open(n){cur=n&&avail(n)?n:0;if(cur)KBNET.event('advent_door');render();dlg.hidden=false;if(document.pointerLockElement)try{document.exitPointerLock();}catch(_){}}
   function show(n){cur=n;render();}
